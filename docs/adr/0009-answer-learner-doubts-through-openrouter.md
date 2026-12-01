@@ -48,3 +48,12 @@ Rejected for now. A doubt is short-lived. Storage adds a collection, a privacy q
 - The helper is off until an operator creates the secret and sets `OPENROUTER_SECRET`. The steps are in `cloud/environment-variables.md`.
 - The rate limit is per instance, so the worst case is the limit times `MAX_INSTANCES`. Set a credit limit on the OpenRouter key as the hard cap.
 - Model ids change over time. Update `lib/assistant/models.ts` when OpenRouter retires a model.
+
+## Later addition: room for a model that thinks
+
+Some models always think before they answer, for example Gemini 4 Hydrogen. OpenRouter counts the thinking tokens against `max_tokens`. With the 1,200-token cap, the thinking used most of the budget, and the answer stopped mid-sentence.
+
+- A model row in `lib/assistant/models.ts` can set `thinkingTokens`. The server adds this number to the answer cap.
+- For such a model, the server also sends `reasoning: { effort: 'low' }`. Low effort keeps the wait and the cost small.
+- Gemini 4 Hydrogen gets 2,000 tokens. On 2026-12-01, it used about 1,000 thinking tokens at low effort for a 250-word answer.
+- The answer itself stays near 1,200 tokens. The worst case for one question is the cap plus the allowance.

@@ -37,9 +37,11 @@ describe('DoubtAssistant', () => {
     render(<DoubtAssistant enabled />);
     fireEvent.click(screen.getByRole('button', { name: /Ask Pip/ }));
     fireEvent.change(screen.getByLabelText('Model'), {
-      target: { value: 'google/gemini-4-neon' },
+      target: { value: 'google/gemini-4-hydrogen' },
     });
-    expect(window.localStorage.getItem('loop-ready-assistant-model')).toBe('google/gemini-4-neon');
+    expect(window.localStorage.getItem('loop-ready-assistant-model')).toBe(
+      'google/gemini-4-hydrogen',
+    );
   });
 
   it('sends the question with the page path and shows the streamed answer', async () => {

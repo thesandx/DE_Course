@@ -114,6 +114,31 @@ describe('streamAnswer', () => {
     expect(init?.signal).toBeInstanceOf(AbortSignal);
   });
 
+  it('asks a thinking model for low effort and adds room for the thinking', async () => {
+    fetchMock.mockResolvedValue(sse(['data: {"choices":[{"delta":{"content":"Hi"}}]}', '']));
+    await streamAnswer('google/gemini-4-hydrogen', MESSAGES, new AbortController().signal);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject({
+      max_tokens: 3_200,
+      reasoning: { effort: 'low' },
+    });
+  });
+
+  it('keeps the plain answer cap for a model that needs no thinking room', async () => {
+    fetchMock.mockResolvedValue(sse(['data: {"choices":[{"delta":{"content":"Hi"}}]}', '']));
+    await streamAnswer(
+      'deepseek/deepseek-v4.1-flash',
+      MESSAGES,
+      new AbortController().signal,
+      false,
+      {
+        maxTokens: 500,
+      },
+    );
+    const body: unknown = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(body).toMatchObject({ max_tokens: 500 });
+    expect(body).not.toHaveProperty('reasoning');
+  });
+
   it('asks for no web search unless the learner turned it on', async () => {
     fetchMock.mockResolvedValue(sse(['data: {"choices":[{"delta":{"content":"Hi"}}]}', '']));
     await streamAnswer('m', MESSAGES, new AbortController().signal);

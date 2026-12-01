@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { ModelMessage } from '@/lib/assistant/chat';
+import { thinkingTokensFor } from '@/lib/assistant/models';
 import {
   mergeSources,
   sourcesFromAnnotations,
@@ -139,6 +140,9 @@ export async function streamAnswer(
     throw new AssistantError('not_configured', 'OPENROUTER_API_KEY is not set');
   }
 
+  // A model that must think spends part of `max_tokens` on it. Give it room,
+  // and ask for low effort so the learner does not wait long for the first word.
+  const thinkingTokens = thinkingTokensFor(model);
   const response = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
@@ -152,7 +156,8 @@ export async function streamAnswer(
       model,
       messages,
       stream: true,
-      max_tokens: options.maxTokens ?? MAX_ANSWER_TOKENS,
+      max_tokens: (options.maxTokens ?? MAX_ANSWER_TOKENS) + thinkingTokens,
+      ...(thinkingTokens > 0 && { reasoning: { effort: 'low' } }),
       ...(webSearch && { plugins: [WEB_SEARCH_PLUGIN] }),
     }),
     signal: AbortSignal.any([signal, AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS)]),
