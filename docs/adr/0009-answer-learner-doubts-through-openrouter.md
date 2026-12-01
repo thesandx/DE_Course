@@ -51,9 +51,10 @@ Rejected for now. A doubt is short-lived. Storage adds a collection, a privacy q
 
 ## Later addition: room for a model that thinks
 
-Some models always think before they answer, for example Gemini 4 Hydrogen. OpenRouter counts the thinking tokens against `max_tokens`. With the 1,200-token cap, the thinking used most of the budget, and the answer stopped mid-sentence.
+Some models always think before they answer. OpenRouter counts the thinking tokens against `max_tokens`. On 2026-12-01, Gemini 4 Hydrogen used about 1,150 of the 1,200 tokens to think, and the answer stopped after 36 words.
 
 - A model row in `lib/assistant/models.ts` can set `thinkingTokens`. The server adds this number to the answer cap.
 - For such a model, the server also sends `reasoning: { effort: 'low' }`. Low effort keeps the wait and the cost small.
-- Gemini 4 Hydrogen gets 2,000 tokens. On 2026-12-01, it used about 1,000 thinking tokens at low effort for a 250-word answer.
+- At low effort and a 3,200-token cap, Hydrogen used about 1,000 thinking tokens and finished a 250-word answer.
+- Gemini 4 Neon gets 2,000 tokens as a precaution. OpenRouter blocks Neon on the account, so nobody could measure it. Gemini 4 Argon did not think at all, so the family is not uniform. Measure each model before you give it an allowance.
 - The answer itself stays near 1,200 tokens. The worst case for one question is the cap plus the allowance.

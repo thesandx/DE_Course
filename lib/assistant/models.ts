@@ -7,10 +7,6 @@
  * 2026-12-01, image input included. The owner chose these four. To offer
  * another model, add a row here; nothing else changes.
  *
- * Gemini 4 Hydrogen stands in for Gemini 4 Neon. The Neon id is correct, but
- * OpenRouter answers 403 "is banned" for it on the owner's account. When the
- * account can call Neon again, change this row's id back to `google/gemini-4-neon`.
- *
  * Pure and free of server imports, so the dropdown in the browser reads it too.
  */
 
@@ -45,12 +41,14 @@ export const ASSISTANT_MODELS: readonly AssistantModel[] = [
     images: true,
   },
   {
-    id: 'google/gemini-4-hydrogen',
-    label: 'Gemini 4 Hydrogen',
-    note: 'fast',
+    id: 'google/gemini-4-neon',
+    label: 'Gemini 4 Neon',
+    note: 'newest Gemini',
     images: true,
-    // Measured 2026-12-01: about 1,000 thinking tokens at low effort for a
-    // 250-word answer, and over 2,500 at the default effort.
+    // Neon itself could not be measured: on 2026-12-01 OpenRouter answered 403
+    // "is banned" for it on the owner's account. Its sibling Gemini 4 Hydrogen
+    // used about 1,000 thinking tokens at low effort for a 250-word answer, and
+    // cut answers off at the plain cap. Measure Neon once it answers.
     thinkingTokens: 2_000,
   },
   {

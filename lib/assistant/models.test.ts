@@ -14,7 +14,7 @@ describe('assistant models', () => {
   });
 
   it('gives thinking room only to a model that needs it', () => {
-    expect(thinkingTokensFor('google/gemini-4-hydrogen')).toBe(2_000);
+    expect(thinkingTokensFor('google/gemini-4-neon')).toBe(2_000);
     expect(thinkingTokensFor(DEFAULT_MODEL_ID)).toBe(0);
     expect(thinkingTokensFor('not/a-model')).toBe(0);
   });

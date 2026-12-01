@@ -116,7 +116,7 @@ describe('streamAnswer', () => {
 
   it('asks a thinking model for low effort and adds room for the thinking', async () => {
     fetchMock.mockResolvedValue(sse(['data: {"choices":[{"delta":{"content":"Hi"}}]}', '']));
-    await streamAnswer('google/gemini-4-hydrogen', MESSAGES, new AbortController().signal);
+    await streamAnswer('google/gemini-4-neon', MESSAGES, new AbortController().signal);
     expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject({
       max_tokens: 3_200,
       reasoning: { effort: 'low' },
