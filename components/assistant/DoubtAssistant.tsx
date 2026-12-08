@@ -52,6 +52,14 @@ function suggestionsFor(path: string): readonly string[] {
       'Check my notes for mistakes',
     ];
   }
+  if (path.startsWith('/de/labs/')) {
+    return [
+      'What does this lab teach me?',
+      'A command failed. How do I debug it?',
+      'Explain this output line by line',
+      'How would an interviewer ask about this?',
+    ];
+  }
   if (path.startsWith('/gcp/labs/')) {
     return [
       'What does this lab teach me?',

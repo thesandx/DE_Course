@@ -11,6 +11,7 @@ import { TextHighlighter } from '@/components/notes/TextHighlighter';
 import { ToolIcon } from '@/components/notes/ToolIcon';
 import { buttonStyles } from '@/components/ui/Button';
 import { getLesson } from '@/lib/course/catalog';
+import { dockerLabPlan, getDockerLab } from '@/lib/course/labs';
 import { LESSON_XP, lessonId } from '@/lib/course/progress';
 import { trackNumber } from '@/lib/course/track-style';
 import { env } from '@/lib/env';
@@ -56,6 +57,10 @@ export default async function LessonPage({ params }: Props) {
   const finished = track.lessons.filter((item) => isDone(item.slug)).length;
   const left = track.lessons.length - finished;
   const lessonHref = (slug: string): string => `/de/tracks/${trackSlug}/${slug}`;
+  // The first step of the track's Docker lab that practises this lesson, if any.
+  const lab = getDockerLab(trackSlug);
+  const labSteps = lab === undefined ? [] : dockerLabPlan(lab).steps;
+  const labStep = labSteps.findIndex((step) => step.lessons.includes(lessonSlug));
 
   const stats = [
     { label: 'Duration', value: `${lesson.minutes} min` },
@@ -210,6 +215,24 @@ export default async function LessonPage({ params }: Props) {
                 <Icon name="arrow-right" className="size-4" />
               </Link>
             </nav>
+
+            {lab !== undefined && labStep >= 0 && (
+              <Link
+                href={`/de/labs/${trackSlug}#step-${labStep + 1}`}
+                className="bg-surface border-line rounded-card shadow-card hover:border-line-strong flex items-center gap-3 border p-4"
+              >
+                <span className="bg-night text-gold rounded-input inline-grid size-9 shrink-0 place-items-center">
+                  <Icon name="terminal" className="size-4.5" />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-small font-semibold">Practise it in Docker</span>
+                  <span className="text-small text-ink-soft">
+                    Step {labStep + 1} of the track lab: {labSteps[labStep]?.title}
+                  </span>
+                </span>
+                <Icon name="arrow-right" className="size-4 shrink-0" />
+              </Link>
+            )}
 
             <a
               href="#notes"

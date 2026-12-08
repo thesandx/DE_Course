@@ -17,6 +17,7 @@ import {
   TRACKS,
 } from '@/lib/course/catalog';
 import { COMPANY_META } from '@/lib/course/company-meta';
+import { DOCKER_LABS, dockerLabId } from '@/lib/course/labs';
 import { problemId, type ProgressRecord } from '@/lib/course/progress';
 import { agoLabel, CALENDAR_WEEKS, type LearnerSummary, WEEKLY_GOAL } from '@/lib/course/summary';
 import { trackStyle } from '@/lib/course/track-style';
@@ -124,6 +125,9 @@ export function Dashboard({ name, progress, summary, today }: DashboardProps) {
 
   const weekly = Math.min(summary.solvedThisWeek, WEEKLY_GOAL);
   const weeklyLeft = WEEKLY_GOAL - weekly;
+  const labsDone = DOCKER_LABS.filter(
+    (lab) => progress.done[dockerLabId(lab.track)] !== undefined,
+  ).length;
   const continueHref = next ? `/de/tracks/${next.track.slug}/${next.lesson.slug}` : '/de/problems';
 
   return (
@@ -554,6 +558,26 @@ export function Dashboard({ name, progress, summary, today }: DashboardProps) {
           </section>
 
           <section
+            aria-labelledby="labs-heading"
+            className="bg-surface border-line rounded-card shadow-card flex flex-col gap-3 border p-6"
+          >
+            <p className="eyebrow text-ink-faint flex items-center gap-1.5">
+              <Icon name="terminal" className="size-4" />
+              Hands-on
+            </p>
+            <h2 id="labs-heading" className="text-heading">
+              Docker labs
+            </h2>
+            <p className="text-small text-ink-soft">
+              {labsDone} of {DOCKER_LABS.length} done. Each track has one lab that runs on your own
+              machine, with real images and the output to expect.
+            </p>
+            <Link href="/de/labs" className={buttonStyles({ variant: 'secondary', block: true })}>
+              Open the Docker labs
+            </Link>
+          </section>
+
+          <section
             aria-labelledby="recent-heading"
             className="bg-surface border-line rounded-card shadow-card flex flex-col gap-4 border p-6"
           >
@@ -572,11 +596,19 @@ export function Dashboard({ name, progress, summary, today }: DashboardProps) {
                       aria-hidden="true"
                       className={cn(
                         'size-2 shrink-0 rounded-full',
-                        item.kind === 'problem' ? 'bg-easy-bar' : 'bg-gold',
+                        item.kind === 'problem'
+                          ? 'bg-easy-bar'
+                          : item.kind === 'lab'
+                            ? 'bg-iris'
+                            : 'bg-gold',
                       )}
                     />
                     <Link href={item.href} className="min-w-0 flex-1 hover:underline">
-                      {item.kind === 'problem' ? 'Solved ' : 'Finished lesson '}
+                      {item.kind === 'problem'
+                        ? 'Solved '
+                        : item.kind === 'lab'
+                          ? 'Finished lab '
+                          : 'Finished lesson '}
                       <span className="font-semibold">{item.title}</span>
                     </Link>
                     <span className="text-ink-faint shrink-0 font-mono">

@@ -49,6 +49,7 @@ const FOOTER_LINKS = [
   { href: '/', label: 'All courses' },
   { href: '/de/companies/uber', label: 'Uber loop guide' },
   { href: '/de/mock', label: 'Timed mock loops' },
+  { href: '/de/labs', label: 'Docker labs' },
   { href: '/gcp/practice/mock', label: 'GCP mock exam' },
   { href: '/k8s/practice/cheatsheet', label: 'kubectl cheatsheet' },
   { href: '/design', label: 'Design system' },
