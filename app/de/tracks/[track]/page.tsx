@@ -16,6 +16,7 @@ import {
   trackProgress,
   TRACKS,
 } from '@/lib/course/catalog';
+import { breakStepsLabel, DOCKER_LAB_XP, dockerLabId, getDockerLab } from '@/lib/course/labs';
 import { lessonId, problemId } from '@/lib/course/progress';
 import { trackNumber, trackStyle } from '@/lib/course/track-style';
 import { courseVideo, videoCaptionsHref, videoPosterHref } from '@/lib/course/videos';
@@ -57,6 +58,8 @@ export default async function TrackPage({ params }: Props) {
   const video = courseVideo('de', slug);
   const videoUrl = video === undefined ? null : await getCourseVideoUrl('de', slug);
   const stats = trackProgress(track, progress.done);
+  const lab = getDockerLab(slug);
+  const labDone = progress.done[dockerLabId(slug)] !== undefined;
   const problems = problemsForTrack(slug);
   const firstOpen =
     track.lessons.find((lesson) => progress.done[lessonId(slug, lesson.slug)] === undefined) ??
@@ -171,6 +174,29 @@ export default async function TrackPage({ params }: Props) {
             aria-labelledby="problems-heading"
             className="flex min-w-0 flex-col gap-3 lg:col-span-5"
           >
+            {lab !== undefined && (
+              <Link
+                href={`/de/labs/${slug}`}
+                className="bg-night-soft text-on-night rounded-card shadow-card hover:shadow-raised flex items-center gap-4 p-4 transition-shadow"
+              >
+                <span
+                  aria-hidden="true"
+                  className="bg-night-raised rounded-input inline-grid size-11 shrink-0 place-items-center"
+                >
+                  <Icon name="terminal" className="text-gold size-5" />
+                </span>
+                <span className="flex min-w-0 grow flex-col gap-0.5">
+                  <span className="eyebrow text-on-night-soft">
+                    Docker lab · {labDone ? 'Done' : `+${DOCKER_LAB_XP} XP`}
+                  </span>
+                  <span className="font-semibold">{lab.title}</span>
+                  <span className="text-small text-on-night-soft">
+                    ~{lab.minutes} min on your machine · {breakStepsLabel(lab)}
+                  </span>
+                </span>
+                <Icon name="arrow-right" className="size-5 shrink-0" />
+              </Link>
+            )}
             {STORY_BANK_TRACKS.has(slug) && (
               <Link
                 href="/de/stories"

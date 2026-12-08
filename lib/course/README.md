@@ -37,6 +37,7 @@ A learner joins each course separately. Each course keeps its own tracker in `le
 | `runnables/`                                                                    | The runnable editor of each SQL and coding problem. See [Runnable problems](#runnable-problems).   |
 | `mock.ts`, `mock-slots.ts`                                                      | The timed mock loops and the questions each round asks. See [Timed mock loops](#timed-mock-loops). |
 | `mock-score.ts`, `mock-session.ts`                                              | Mock scores and verdicts, and the mock session as pure steps.                                      |
+| `labs/`                                                                         | The Docker lab of each track. See [Docker labs](#docker-labs).                                     |
 
 The types are in [`types/course.ts`](../../types/course.ts).
 
@@ -158,6 +159,31 @@ Each problem of kind `sql` or `coding` has a runnable editor. The learner runs c
 
 To add a company loop, give the guide's rounds a `mock`. To add a general loop, add it to `GENERAL_LOOPS` in `mock.ts`, then update the loop count in the facts of the DE course in `courses.ts`. A test checks the count.
 
+## Docker labs
+
+Each DE track has one hands-on lab at `/de/labs/<track>`. The list of all labs is at `/de/labs`. The learner runs the lab in Docker on their own machine: Docker Desktop with WSL on Windows, or Docker on Linux or macOS. [ADR-0020](../../docs/adr/0020-run-de-labs-in-the-learners-own-docker.md) gives the reasons.
+
+| File              | What it holds                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `labs/<track>.ts` | One lab: the scenario, the images, the files, the steps and the cleanup.              |
+| `labs/index.ts`   | All labs in study order, the lab id and XP, the setup and files steps, the script.    |
+| `labs/shared.ts`  | The lab folder, the Compose project name and the commands that prove nothing is left. |
+
+The page builds two steps for every lab. The first step checks Docker, makes the folder `~/de-labs/<track>` and pulls the images. The second step writes every file with a quoted heredoc, so the learner needs no download. The page also offers the same files as one script at `/api/de-lab-files/<track>`.
+
+A lab is worth 100 XP (`lab:<track>`). It is always open, and it does not count toward loop readiness. The ticks stay in the browser. The lab is saved only when the learner finishes it, and the finish button stays locked until every cleanup step is ticked.
+
+### Rules for a lab
+
+1. Run the lab end to end in real Docker before you write its checks. Copy each `check` from the real output. When a number changes from run to run, give a range and say why.
+2. Pin every image to a fixed tag. Never use `latest`. List every image in `images`, with the reason the lab needs it. The tests check the Compose file and every Dockerfile.
+3. Start `compose.yaml` with `name: delab-<track>`. Every container, volume, network and built image then carries the project name, and `verify` finds what is left.
+4. Publish a browser page only on a port from 18000 to 18999. Each port belongs to one lab.
+5. Give each step `shell` and `check`. Give each step after the first at least one lesson slug of the track. Give at least one step `kind: 'break'`.
+6. Remove everything in `cleanup`: containers, volumes and locally built images. Set `verify` to `verifyNothingLeft('<track>')`.
+7. When the product does not run on a laptop, such as Snowflake or a cloud, use the closest open stand-in and say in `standIn` what it cannot show.
+8. Do not write a line that is exactly `EOF` in a file. Write prose in the dialect below, and write `shell` as plain text. In a template literal, write `\\` for a backslash and `\${` for a literal `${`.
+
 ## The prose dialect
 
 All prose fields (`body`, `prompt`, `answer`, `overview`, `focus`) use this dialect. It is a strict subset of Markdown with two changes, so content can live inside TypeScript template literals without escapes.
@@ -194,7 +220,7 @@ A `##` section of a DE lesson is a topic entry. It opens the lesson at `#section
 
 ## Progress and XP
 
-Item ids are `lesson:<track>:<lesson>` and `problem:<slug>`. A lesson is worth 40 XP. A problem is worth 20, 40 or 60 XP for easy, medium or hard. Do not rename a slug after release: progress records store the id, and a renamed item loses its completions.
+Item ids are `lesson:<track>:<lesson>`, `problem:<slug>` and `lab:<track>`. A lesson is worth 40 XP. A problem is worth 20, 40 or 60 XP for easy, medium or hard. A Docker lab is worth 100 XP. Do not rename a slug after release: progress records store the id, and a renamed item loses its completions.
 
 ## Add a course
 

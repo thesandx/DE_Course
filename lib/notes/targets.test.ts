@@ -4,6 +4,7 @@ import { PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { getLab } from '@/lib/course/gcp/catalog';
 import { allStations } from '@/lib/course/gcp/catalog';
 import { allLessons as allK8sLessons } from '@/lib/course/k8s/catalog';
+import { DOCKER_LABS } from '@/lib/course/labs';
 import { noteKeyForPath, noteKeys, noteTarget } from '@/lib/notes/targets';
 
 describe('noteTarget', () => {
@@ -14,6 +15,7 @@ describe('noteTarget', () => {
       ),
       ...PROBLEMS.map((problem) => noteKeys.problem(problem.slug)),
       ...TRACKS.map((track) => noteKeys.track(track.slug)),
+      ...DOCKER_LABS.map((lab) => noteKeys.deLab(lab.track)),
       ...allStations().map(({ station }) => noteKeys.station(station.slug)),
       ...allStations()
         .filter(({ station }) => getLab(station.slug) !== undefined)
@@ -47,6 +49,8 @@ describe('noteTarget', () => {
     expect(noteTarget('k8s:lesson:workloads')).toBeUndefined();
     expect(noteTarget('de:track:no-such-track')).toBeUndefined();
     expect(noteTarget('de:track:sql:extra')).toBeUndefined();
+    expect(noteTarget('de:lab:no-such-track')).toBeUndefined();
+    expect(noteTarget('de:lab:sql:extra')).toBeUndefined();
   });
 });
 
@@ -74,6 +78,13 @@ describe('noteKeyForPath', () => {
       kind: 'track',
       title: track.title,
       href: `/de/tracks/${track.slug}`,
+    });
+    expect(noteKeyForPath(`/de/labs/${track.slug}`)).toBe(noteKeys.deLab(track.slug));
+    expect(noteTarget(noteKeys.deLab(track.slug))).toMatchObject({
+      course: 'de',
+      kind: 'lab',
+      group: track.title,
+      href: `/de/labs/${track.slug}`,
     });
     expect(noteKeyForPath(`/de/problems/${problem.slug}?tab=x`)).toBe(
       noteKeys.problem(problem.slug),

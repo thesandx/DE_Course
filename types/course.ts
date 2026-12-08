@@ -117,3 +117,82 @@ export interface CompanyGuide {
   /** How much each track counts toward readiness for this loop. Weights need not sum to 1. */
   weights: Readonly<Record<string, number>>;
 }
+
+/**
+ * A file that a Docker lab writes into the learner's lab folder: a Compose
+ * file, a Dockerfile, SQL, Python or sample data. The page writes every file
+ * with a quoted heredoc, so the learner needs no download.
+ */
+export interface DockerLabFile {
+  /**
+   * The path inside the lab folder, such as "compose.yaml" or "dags/rides.py".
+   * Letters, digits, dots, dashes, underscores and "/" between folders.
+   */
+  name: string;
+  /** One line on what the file holds. Inline markers only. */
+  about: string;
+  /** The file's text. It must not hold a line that is exactly "EOF". */
+  content: string;
+}
+
+/** One step of a Docker lab: why, the commands, and the output to expect. */
+export interface DockerLabStep {
+  title: string;
+  /**
+   * `do` (the default) builds or measures something. `break` breaks it on
+   * purpose, so the learner sees the failure that an interviewer asks about.
+   */
+  kind?: 'do' | 'break';
+  /** Why the step matters and what to look for. Course Markdown dialect. */
+  body: string;
+  /** The slugs of the track's lessons that the step practises. */
+  lessons: readonly string[];
+  /** A question to answer before running the commands. Inline markers only. */
+  predict?: string;
+  /** Commands for the WSL terminal, run from the lab folder. Plain text. */
+  shell?: string;
+  /** The output to expect, and what it means. Course Markdown dialect. */
+  check?: string;
+  /** Where to see the result in a browser on localhost. Course Markdown dialect. */
+  ui?: string;
+}
+
+/** A pinned container image that a lab pulls, and why the lab needs it. */
+export interface DockerLabImage {
+  /** The full reference with a fixed tag, such as "postgres:18.7". Never "latest". */
+  ref: string;
+  why: string;
+}
+
+/**
+ * The hands-on lab of one DE track. The learner runs it in Docker on their
+ * own machine (WSL on Windows, or Linux or macOS), in the folder
+ * `~/de-labs/<track>`, as the Compose project `delab-<track>`. The lab counts
+ * only once every cleanup step is ticked. The rules are in
+ * `lib/course/README.md` > Docker labs.
+ */
+export interface DockerLab {
+  /** The track slug. Each track has exactly one lab. */
+  track: string;
+  title: string;
+  /** The situation the lab puts the learner in. */
+  scenario: string;
+  minutes: number;
+  images: readonly DockerLabImage[];
+  /** The memory Docker needs while the lab runs, in GB. */
+  memoryGb: number;
+  /** The browser pages the lab opens on localhost. */
+  ports: readonly { port: number; what: string }[];
+  /**
+   * For a lab whose product cannot run on a laptop (Snowflake, a cloud, a
+   * conversation): what stands in for it, and what the stand-in cannot show.
+   * Course Markdown dialect.
+   */
+  standIn?: string;
+  files: readonly DockerLabFile[];
+  steps: readonly DockerLabStep[];
+  /** The cleanup steps. Mandatory: the lab cannot be finished without them. */
+  cleanup: readonly DockerLabStep[];
+  /** Commands that prove nothing the lab made is left. */
+  verify: string;
+}

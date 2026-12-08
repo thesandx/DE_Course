@@ -2,7 +2,7 @@
  * Which pages take notes, and the stable key each note is stored under.
  *
  * A note belongs to one chapter: a DE lesson, a DE problem, a DE track's home
- * page, a GCP station, a GCP lab or a Kubernetes lesson. Its key names the chapter, such as `de:lesson:sql:window-functions`,
+ * page, a DE Docker lab, a GCP station, a GCP lab or a Kubernetes lesson. Its key names the chapter, such as `de:lesson:sql:window-functions`,
  * and is the Firestore document id under the learner's notebook. The server
  * accepts only keys that resolve here, so a learner has at most one note per
  * chapter and the notebook stays bounded by the catalogue.
@@ -15,6 +15,7 @@ import { getLesson, getProblem, getTrack } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
 import { allStations, getLab } from '@/lib/course/gcp/catalog';
 import { getLesson as getK8sLesson, lessonHref, portCode } from '@/lib/course/k8s/catalog';
+import { getDockerLab } from '@/lib/course/labs';
 
 export type NoteKind = 'lesson' | 'problem' | 'track' | 'station' | 'lab';
 
@@ -87,6 +88,19 @@ export function noteTarget(key: string): NoteTarget | undefined {
       href: `/de/tracks/${first}`,
     };
   }
+  if (course === 'de' && kind === 'lab' && second === undefined) {
+    const track = getTrack(first);
+    const lab = getDockerLab(first);
+    if (track === undefined || lab === undefined) return undefined;
+    return {
+      key,
+      course: 'de',
+      kind: 'lab',
+      title: `Docker lab: ${lab.title}`,
+      group: track.title,
+      href: `/de/labs/${first}`,
+    };
+  }
   if (course === 'gcp' && (kind === 'station' || kind === 'lab') && second === undefined) {
     const ref = stationRef(first);
     if (ref === undefined) return undefined;
@@ -135,6 +149,8 @@ export function noteKeyForPath(path: string): string | undefined {
     key = `de:lesson:${first}:${second}`;
   } else if (course === 'de' && section === 'tracks' && first !== undefined) {
     key = `de:track:${first}`;
+  } else if (course === 'de' && section === 'labs' && first !== undefined) {
+    key = `de:lab:${first}`;
   } else if (course === 'de' && section === 'problems' && first !== undefined) {
     key = `de:problem:${first}`;
   } else if (course === 'gcp' && section === 'lines' && second !== undefined && second !== 'boss') {
@@ -157,6 +173,7 @@ export const noteKeys = {
   lesson: (track: string, lesson: string): string => `de:lesson:${track}:${lesson}`,
   problem: (slug: string): string => `de:problem:${slug}`,
   track: (slug: string): string => `de:track:${slug}`,
+  deLab: (track: string): string => `de:lab:${track}`,
   station: (slug: string): string => `gcp:station:${slug}`,
   lab: (slug: string): string => `gcp:lab:${slug}`,
   k8sLesson: (port: string, lesson: string): string => `k8s:lesson:${port}:${lesson}`,

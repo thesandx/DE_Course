@@ -23,6 +23,7 @@ import {
   portCode,
   PORTS,
 } from '@/lib/course/k8s/catalog';
+import { DOCKER_LABS } from '@/lib/course/labs';
 import { type Block, parseMarkdown, stripInline } from '@/lib/course/markdown';
 import { sectionAnchor } from '@/lib/course/search';
 import { trackStyle } from '@/lib/course/track-style';
@@ -123,6 +124,26 @@ function deIndex(): SearchEntry[] {
         });
       });
     }
+  }
+  for (const lab of DOCKER_LABS) {
+    const track = TRACKS.find((item) => item.slug === lab.track);
+    entries.push({
+      id: `lab:${lab.track}`,
+      kind: 'lab',
+      title: `Docker lab: ${lab.title}`,
+      context: track?.title ?? 'Docker labs',
+      href: `/de/labs/${lab.track}`,
+      dot: trackStyle(lab.track).fill,
+      detail: `Hands-on lab in Docker · about ${lab.minutes} minutes`,
+      keywords: [
+        'lab',
+        'hands-on',
+        'docker',
+        ...lab.images.map((image) => image.ref.split(':')[0] ?? image.ref),
+        ...lab.steps.map((step) => step.title),
+        ...termsOf(...lab.steps.map((step) => step.body)),
+      ],
+    });
   }
   for (const problem of PROBLEMS) {
     const trackTitle = TRACKS.find((track) => track.slug === problem.track)?.title ?? '';
@@ -422,7 +443,7 @@ export const SEARCH_EXAMPLES: Readonly<Record<CourseSlug, readonly string[]>> = 
 
 /** What a course's search finds, for the heading and the placeholder. */
 export const SEARCH_SCOPE: Readonly<Record<CourseSlug, string>> = {
-  de: 'topic, lesson or problem',
+  de: 'topic, lesson, problem or lab',
   gcp: 'service, station or concept',
   k8s: 'object, command or lesson',
 };

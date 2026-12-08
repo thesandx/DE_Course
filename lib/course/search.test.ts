@@ -6,6 +6,7 @@ import { getCompany, getLesson, getProblem, getTrack } from './catalog';
 import { COURSE_SLUGS } from './courses';
 import { getLab, getLine, getStation } from './gcp/catalog';
 import { getLesson as getK8sLesson, getPort, hasDrill } from './k8s/catalog';
+import { getDockerLab } from './labs';
 import { createSearcher, normalize, queryWords, sectionAnchor } from './search';
 import { browseEntries, SEARCH_EXAMPLES, searchIndex } from './search-index';
 
@@ -27,6 +28,7 @@ function resolves(href: string): boolean {
     }
     if (section === 'problems') return getProblem(a) !== undefined;
     if (section === 'companies') return getCompany(a) !== undefined;
+    if (section === 'labs' && parts.length === 3) return getDockerLab(a) !== undefined;
   }
   if (course === 'gcp') {
     if (section === 'practice') return ['flashcards', 'sprint', 'mock'].includes(a);

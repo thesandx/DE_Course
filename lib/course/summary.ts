@@ -6,6 +6,7 @@
  */
 
 import { getLesson, getProblem, PROBLEMS, totalXp } from '@/lib/course/catalog';
+import { getDockerLab } from '@/lib/course/labs';
 import {
   activityGrid,
   bestStreak,
@@ -23,7 +24,7 @@ export const CALENDAR_WEEKS = 16;
 
 export interface RecentItem {
   id: string;
-  kind: 'lesson' | 'problem';
+  kind: 'lesson' | 'problem' | 'lab';
   title: string;
   href: string;
   day: string;
@@ -73,6 +74,10 @@ function describe(
   if (kind === 'problem' && first !== undefined) {
     const problem = getProblem(first);
     return problem && { kind, title: problem.title, href: `/de/problems/${first}` };
+  }
+  if (kind === 'lab' && first !== undefined) {
+    const lab = getDockerLab(first);
+    return lab && { kind, title: lab.title, href: `/de/labs/${first}` };
   }
   return undefined;
 }

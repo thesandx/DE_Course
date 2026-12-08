@@ -7,6 +7,7 @@
 
 import { COMPANIES } from '@/lib/course/companies';
 import { COMPANY_META, COMPANY_SLUGS } from '@/lib/course/company-meta';
+import { DOCKER_LAB_XP, getDockerLab } from '@/lib/course/labs';
 import { type DoneMap, LESSON_XP, lessonId, PROBLEM_XP, problemId } from '@/lib/course/progress';
 import * as ai from '@/lib/course/tracks/ai';
 import * as architecture from '@/lib/course/tracks/architecture';
@@ -92,10 +93,13 @@ export function xpForItem(itemId: string): number {
     const problem = getProblem(first);
     return problem === undefined ? 0 : PROBLEM_XP[problem.difficulty];
   }
+  if (kind === 'lab' && first !== undefined && second === undefined) {
+    return getDockerLab(first) === undefined ? 0 : DOCKER_LAB_XP;
+  }
   return 0;
 }
 
-/** True when the id names a lesson or problem that exists. The API accepts nothing else. */
+/** True when the id names a lesson, problem or Docker lab that exists. The API accepts nothing else. */
 export function isKnownItem(itemId: string): boolean {
   return xpForItem(itemId) > 0;
 }
