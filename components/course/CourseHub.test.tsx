@@ -24,7 +24,7 @@ describe('CourseHub', () => {
   it('offers every open course to a new learner', () => {
     render(<CourseHub name="Sandeep" joined={[]} activity={NO_ACTIVITY} today="2026-11-01" />);
     expect(screen.getByRole('heading', { name: 'Choose a course' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(4);
     // The Cloud Architect course is not open: no join button, one link to its plan.
     expect(screen.getAllByText('Opening later')).toHaveLength(1);
     expect(screen.getByRole('link', { name: /See what it will cover/ })).toHaveAttribute(
@@ -52,7 +52,7 @@ describe('CourseHub', () => {
       'href',
       '/gcp',
     );
-    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(3);
     expect(screen.getByText('Study streak')).toBeInTheDocument();
   });
 

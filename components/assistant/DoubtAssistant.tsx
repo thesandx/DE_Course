@@ -77,6 +77,15 @@ function suggestionsFor(path: string): readonly string[] {
       'Check my notes for mistakes',
     ];
   }
+  if (/^\/spotlight\/acts\/[^/]+\/[^/]+$/.test(path) && !/\/(drill|mission)$/.test(path)) {
+    return [
+      'Explain this lesson in simple words',
+      'Rewrite my answer in simpler words',
+      'Give me a script to practise',
+      'How do I say this in a meeting?',
+      'Check my notes for mistakes',
+    ];
+  }
   const chapter =
     /^\/(de\/tracks\/[^/]+\/[^/]+|gcp\/lines\/[^/]+\/[^/]+)$/.test(path) && !path.endsWith('/boss');
   return [

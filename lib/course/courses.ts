@@ -14,7 +14,7 @@
  */
 
 /** The courses a learner can enroll in. Each one keeps its own tracker. */
-export const COURSE_SLUGS = ['de', 'gcp', 'k8s'] as const;
+export const COURSE_SLUGS = ['de', 'gcp', 'k8s', 'spotlight'] as const;
 
 export type CourseSlug = (typeof COURSE_SLUGS)[number];
 
@@ -93,6 +93,20 @@ export const COURSES: readonly CourseInfo[] = [
     learn: { href: '/k8s/ports', label: 'Ports' },
     practice: { href: '/k8s/practice', label: 'Drills' },
     facts: ['14 ports', '45 lessons', '76 incidents'],
+  },
+  {
+    slug: 'spotlight',
+    title: 'Spotlight: speak on global tech stages',
+    short: 'Talk',
+    tagline: 'Simple English, world-class stage',
+    summary:
+      'Eight acts from your first recorded take to a keynote: plain global English, pace and word stress, answer-first structure, stories, boardroom answers, hosting and the main stage. A studio listens to you, counts your fillers, plays model lines to copy and lets you interview an AI guest.',
+    status: 'open',
+    hue: 10,
+    href: '/spotlight',
+    learn: { href: '/spotlight/acts', label: 'Acts' },
+    practice: { href: '/spotlight/studio', label: 'Studio' },
+    facts: ['8 acts', '25 lessons', '8 studio rooms'],
   },
   {
     slug: 'gcp-architect',

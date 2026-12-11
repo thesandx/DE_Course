@@ -7,6 +7,7 @@ The platform has these courses:
 - **DE** (`/de`): the senior data engineering course. Its tracks, lessons, problems and loop guides are in this folder.
 - **GCP** (`/gcp`): GCP Professional Data Engineer exam prep, as a metro map game. Its content and rules are in [`gcp/`](./gcp/README.md).
 - **K8s** (`/k8s`): Kubernetes for data engineers, as a voyage through ports. Its content and rules are in [`k8s/`](./k8s/README.md).
+- **Spotlight** (`/spotlight`): speaking simple, clear English on global tech stages, as a theatre season in acts, with a studio of practice rooms. Its content and rules are in [`spotlight/`](./spotlight/README.md).
 
 A learner joins each course separately. Each course keeps its own tracker in `learners/{uid}`.
 
@@ -31,6 +32,7 @@ A learner joins each course separately. Each course keeps its own tracker in `le
 | `search.ts`                                                                     | Search matching and ranking. Safe for client components.                                           |
 | `gcp/`                                                                          | The GCP course. See [`gcp/README.md`](./gcp/README.md).                                            |
 | `k8s/`                                                                          | The Kubernetes course. See [`k8s/README.md`](./k8s/README.md).                                     |
+| `spotlight/`                                                                    | The Spotlight speaking course. See [`spotlight/README.md`](./spotlight/README.md).                 |
 | `videos/`                                                                       | The explainer videos of the courses. See [Explainer videos](#explainer-videos).                    |
 | `story-bank.ts`                                                                 | The schema of a behavioral story, shared by the API route and the editor.                          |
 | `story-bank-themes.ts`                                                          | The story themes, the STAR fields and the strength checks. No zod.                                 |
@@ -192,18 +194,18 @@ A lab is worth 100 XP (`lab:<track>`). It is always open, and it does not count 
 
 All prose fields (`body`, `prompt`, `answer`, `overview`, `focus`) use this dialect. It is a strict subset of Markdown with two changes, so content can live inside TypeScript template literals without escapes.
 
-| Write                                 | For                                                                    |
-| ------------------------------------- | ---------------------------------------------------------------------- |
-| `## Heading`, `### Heading`           | Section headings. Do not use `#`: the page has its own h1.             |
-| A blank line                          | A new paragraph.                                                       |
-| `- item` or `1. item`                 | Lists. Indent a wrapped line under its item.                           |
-| `«code»`                              | Inline code. Do not use backticks.                                     |
-| `**bold**`                            | Bold text.                                                             |
-| `[text](/de/tracks/<track>/<lesson>)` | A link to a page of the site. It opens in the same tab.                |
-| `[text](https://…)`                   | A link to another site. It opens in a new tab.                         |
-| `~~~sql` … `~~~`                      | A code block. Use `~~~text` for diagrams; they show no language label. |
-| `\| a \| b \|` rows                   | A table. The second row is the rule row (`\|---\|---\|`).              |
-| `> [!senior] Title` then `> ` lines   | A callout. The kinds are `senior`, `trap`, `tip` and `example`.        |
+| Write                                 | For                                                                         |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `## Heading`, `### Heading`           | Section headings. Do not use `#`: the page has its own h1.                  |
+| A blank line                          | A new paragraph.                                                            |
+| `- item` or `1. item`                 | Lists. Indent a wrapped line under its item.                                |
+| `«code»`                              | Inline code. Do not use backticks.                                          |
+| `**bold**`                            | Bold text.                                                                  |
+| `[text](/de/tracks/<track>/<lesson>)` | A link to a page of the site. It opens in the same tab.                     |
+| `[text](https://…)`                   | A link to another site. It opens in a new tab.                              |
+| `~~~sql` … `~~~`                      | A code block. Use `~~~text` for diagrams; they show no language label.      |
+| `\| a \| b \|` rows                   | A table. The second row is the rule row (`\|---\|---\|`).                   |
+| `> [!senior] Title` then `> ` lines   | A callout. The kinds are `senior`, `trap`, `tip`, `example` and `remember`. |
 
 Do not write backticks or `${` anywhere in content: they end or break the template literal.
 
@@ -222,7 +224,7 @@ Each course has a search page at `/<slug>/search`. The top bar opens it: a searc
 
 The index is built on the server from the catalogue and sent to the page. The page filters it in the browser, so results change on each keystroke. An entry holds the title, where the item sits, and the terms inside it: headings, **bold** terms, «code» and table headers. The full text of a lesson does not ship. So a term that a learner will search for must be marked in the text, as a heading, bold or code.
 
-A `##` section of a DE lesson is a topic entry. It opens the lesson at `#section-<n>`, which `Prose sectioned` sets. A GCP concept opens its station at `#concept-<n>`, and a GCP lab opens at `/gcp/labs/<station>`. A Kubernetes lesson opens at its page, and its lab opens at `#lab` on that page.
+A `##` section of a DE lesson is a topic entry. It opens the lesson at `#section-<n>`, which `Prose sectioned` sets. A GCP concept opens its station at `#concept-<n>`, and a GCP lab opens at `/gcp/labs/<station>`. A Kubernetes or Spotlight lesson opens at its page, and its lab opens at `#lab` on that page. A Spotlight act is an `act` entry, and a studio room is a `drill` entry.
 
 ## Progress and XP
 
@@ -235,16 +237,16 @@ Item ids are `lesson:<track>:<lesson>`, `problem:<slug>` and `lab:<track>`. A le
 3. Add an entry to `COURSE_RULES` in `rules.ts`. The server refuses every item id that `isKnownItem` does not accept.
 4. Add a case to `hubStats` in `hub.ts` and a shell stats function in `shell-stats.ts`.
 5. Add a `require<Course>Learner` function to `services/learner.service.ts`.
-6. Add the pages under `app/<slug>/`. Each page passes `course="<slug>"` to `CompleteButton` or `useRecordProgress`.
+6. Add the pages under `app/<slug>/`. Each page passes `course="<slug>"` to `CompleteButton` or `useRecordProgress`. Add the course's page counts to `SIDEBAR_COUNTS` in `components/layout/AppShell.tsx`, and its pages to Pip's context in `lib/assistant/context.ts`.
 7. Add the course's paths to `tabsFor` in `lib/navigation.ts` if its learn and practice links differ.
 8. Add the course to search: a builder and a case in `searchIndex`, and entries in `SEARCH_EXAMPLES` and `SEARCH_SCOPE`, all in `search-index.ts`. Add `app/<slug>/search/page.tsx`, which renders `CourseSearchScreen`. The top bar links to it. Extend `resolves` in `search.test.ts` for the course's paths.
 9. Run `pnpm validate` and `pnpm test:e2e`.
 
 ## Explainer videos
 
-Each GCP station, each DE track and each Kubernetes port has one explainer video of one to three minutes. The station page, the track page and the port page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
+Each GCP station, each DE track, each Kubernetes port and each Spotlight act has one explainer video of one to three minutes. The station page, the track page, the port page and the act page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
 
-A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `de` or `k8s`.
+A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `de`, `k8s` or `spotlight`.
 
 | Part                             | Where                                                  |
 | -------------------------------- | ------------------------------------------------------ |
@@ -256,7 +258,7 @@ A video has three parts, and each part lives in a different place. `<course>` is
 
 [`services/course-video.service.ts`](../../services/course-video.service.ts) signs a read URL for the MP4 file. When the file is not in the bucket, the page shows no player. The reasons are in [ADR-0013](../../docs/adr/0013-make-station-videos-with-simcraft-and-keep-them-in-the-bucket.md).
 
-Do not edit `videos/gcp.ts`, `videos/de.ts` or `videos/k8s.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
+Do not edit `videos/gcp.ts`, `videos/de.ts`, `videos/k8s.ts` or `videos/spotlight.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
 
 ### Rules for a video
 

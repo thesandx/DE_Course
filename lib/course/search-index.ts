@@ -26,6 +26,18 @@ import {
 import { DOCKER_LABS } from '@/lib/course/labs';
 import { type Block, parseMarkdown, stripInline } from '@/lib/course/markdown';
 import { sectionAnchor } from '@/lib/course/search';
+import {
+  actCode,
+  actHref,
+  ACTS,
+  DOJO as REWRITE_DOJO,
+  hasDrill as hasStageDrill,
+  incidentsFor as stageIncidentsFor,
+  lessonHref as spotlightLessonHref,
+  PHRASE_GROUPS,
+  ROOMS,
+} from '@/lib/course/spotlight/catalog';
+import { roomHref } from '@/lib/course/spotlight/rooms';
 import { trackStyle } from '@/lib/course/track-style';
 import type { SearchEntry } from '@/types/search';
 
@@ -403,10 +415,132 @@ function k8sIndex(): SearchEntry[] {
   return entries;
 }
 
+function spotlightIndex(): SearchEntry[] {
+  const entries: SearchEntry[] = [];
+  for (const act of ACTS) {
+    const dot = hueStyle(act.hue).fill;
+    const href = actHref(act.slug);
+    const code = actCode(act);
+    entries.push({
+      id: `act:${act.slug}`,
+      kind: 'act',
+      title: act.title,
+      context: `${code} · ${act.tag}`,
+      href,
+      dot,
+      detail: act.story,
+      keywords: act.lessons.map((lesson) => lesson.title),
+    });
+    for (const lesson of act.lessons) {
+      entries.push({
+        id: `lesson:${act.slug}:${lesson.slug}`,
+        kind: 'lesson',
+        title: lesson.title,
+        context: `${code} · ${act.title}`,
+        href: spotlightLessonHref(act.slug, lesson.slug),
+        dot,
+        detail: stripInline(lesson.pain),
+        keywords: [
+          ...termsOf(lesson.body, lesson.fix, lesson.note ?? ''),
+          ...lesson.files.map((file) => file.name),
+        ],
+      });
+      if (lesson.lab.length > 0) {
+        entries.push({
+          id: `lab:${act.slug}:${lesson.slug}`,
+          kind: 'lab',
+          title: `Practice: ${lesson.title}`,
+          context: `${code} · ${act.title}`,
+          href: `${spotlightLessonHref(act.slug, lesson.slug)}#lab`,
+          dot,
+          detail: `Speaking practice · ${lesson.lab.length} steps out loud`,
+          keywords: ['practice', 'speak', ...termsOf(...lesson.lab.map((step) => step.text))],
+        });
+      }
+    }
+    entries.push({
+      id: `mission:${act.slug}`,
+      kind: 'drill',
+      title: `Mission: ${act.mission.title}`,
+      context: `${code} · ${act.title}`,
+      href: `${href}/mission`,
+      dot,
+      detail: act.mission.brief,
+      keywords: ['mission', ...termsOf(...act.mission.tasks)],
+    });
+    if (hasStageDrill(act.slug)) {
+      entries.push({
+        id: `drill:${act.slug}`,
+        kind: 'drill',
+        title: `Stage drill: ${act.title}`,
+        context: `${code} · ${act.title}`,
+        href: `${href}/drill`,
+        dot,
+        detail: 'Read what a speaker said and find what went wrong.',
+        keywords: ['incident', 'stage', ...stageIncidentsFor(act.slug).map((item) => item.title)],
+      });
+    }
+  }
+  for (const room of ROOMS) {
+    entries.push({
+      id: `room:${room.id}`,
+      kind: 'drill',
+      title: room.title,
+      context: 'Studio',
+      href: roomHref(room.id),
+      dot: 'bg-brand',
+      detail: room.blurb,
+      keywords: ['studio', 'practice', room.id],
+    });
+  }
+  const drills: readonly { slug: string; title: string; detail: string; keywords?: string[] }[] = [
+    { slug: 'flashcards', title: 'Flashcards', detail: 'Flashcards for every act.' },
+    {
+      slug: 'sprint',
+      title: 'Phrase sprint',
+      detail: 'A 60-second drill: pick the phrase that fits each moment on stage.',
+    },
+    {
+      slug: 'dojo',
+      title: 'Rewrite dojo',
+      detail: 'Rewrite each line in simple, strong English.',
+      keywords: REWRITE_DOJO.map((task) => task.task),
+    },
+    {
+      slug: 'phrases',
+      title: 'Phrase bank',
+      detail: 'Ready phrases for every moment, and the habits to swap out.',
+      keywords: PHRASE_GROUPS.flatMap((group) => [
+        group.group,
+        ...group.items.map((item) => item.phrase),
+      ]),
+    },
+    {
+      slug: 'exam',
+      title: 'Final show',
+      detail: '20 questions from every act: lesson checks, predictions and stage incidents.',
+    },
+  ];
+  for (const drill of drills) {
+    entries.push({
+      id: `practice:${drill.slug}`,
+      kind: 'drill',
+      title: drill.title,
+      context: 'Studio',
+      href: `/spotlight/studio/${drill.slug}`,
+      dot: 'bg-brand',
+      detail: drill.detail,
+      keywords: ['practice', 'drill', ...(drill.keywords ?? [])],
+    });
+  }
+  return entries;
+}
+
 const BUILDERS: Readonly<Record<CourseSlug, () => SearchEntry[]>> = {
   de: deIndex,
   gcp: gcpIndex,
   k8s: k8sIndex,
+  spotlight: spotlightIndex,
 };
 
 const cache = new Map<CourseSlug, readonly SearchEntry[]>();
@@ -420,10 +554,14 @@ export function searchIndex(course: CourseSlug): readonly SearchEntry[] {
   return built;
 }
 
-/** The top-level entries to browse before the learner types: tracks, lines or ports. */
+/** The top-level entries to browse before the learner types: tracks, lines, ports or acts. */
 export function browseEntries(course: CourseSlug): readonly SearchEntry[] {
   return searchIndex(course).filter(
-    (entry) => entry.kind === 'track' || entry.kind === 'line' || entry.kind === 'port',
+    (entry) =>
+      entry.kind === 'track' ||
+      entry.kind === 'line' ||
+      entry.kind === 'port' ||
+      entry.kind === 'act',
   );
 }
 
@@ -439,6 +577,7 @@ export const SEARCH_EXAMPLES: Readonly<Record<CourseSlug, readonly string[]>> = 
     'VPC Service Controls',
   ],
   k8s: ['rolling update', 'NetworkPolicy', 'readiness probe', 'Helm', 'CrashLoopBackOff', 'Spark'],
+  spotlight: ['fillers', 'needful', 'word stress', 'answer first', 'panel', 'keynote'],
 };
 
 /** What a course's search finds, for the heading and the placeholder. */
@@ -446,4 +585,5 @@ export const SEARCH_SCOPE: Readonly<Record<CourseSlug, string>> = {
   de: 'topic, lesson, problem or lab',
   gcp: 'service, station or concept',
   k8s: 'object, command or lesson',
+  spotlight: 'skill, phrase or lesson',
 };

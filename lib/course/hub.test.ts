@@ -14,7 +14,13 @@ import { applyCourseCompletion, EMPTY_LEARNER } from './progress';
 describe('the course list', () => {
   it('has an open entry for every course a learner can join', () => {
     for (const slug of COURSE_SLUGS) expect(getCourse(slug).status).toBe('open');
-    expect(COURSES.map((course) => course.slug)).toEqual(['de', 'gcp', 'k8s', 'gcp-architect']);
+    expect(COURSES.map((course) => course.slug)).toEqual([
+      'de',
+      'gcp',
+      'k8s',
+      'spotlight',
+      'gcp-architect',
+    ]);
     expect(isCourseSlug('k8s')).toBe(true);
     expect(isCourseSlug('rust')).toBe(false);
     expect(isCourseSlug('gcp-architect')).toBe(false);

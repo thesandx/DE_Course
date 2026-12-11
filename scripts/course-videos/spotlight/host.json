@@ -1,0 +1,114 @@
+{
+  "station": "host",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "You host the company podcast, and the energy drops at once.",
+          "device": "big",
+          "text": "The energy drops at once"
+        },
+        {
+          "say": "Hosting is a different skill. The guest is the star, not you.",
+          "device": "card",
+          "label": "The truth",
+          "head": "The guest is the star",
+          "headmark": "star",
+          "headmark_at": "star"
+        },
+        {
+          "say": "This act has three tools: the opening, open questions, and running the room.",
+          "device": "list",
+          "label": "Act 6 · Talk show",
+          "items": ["Open the show", "Open questions", "Run the room"],
+          "items_at": ["opening", "questions", "room"]
+        }
+      ]
+    },
+    {
+      "title": "Open the show",
+      "check": {
+        "prompt": "What comes first when you open a show?",
+        "options": ["A hook", "The guest's full CV", "The rules of the session"],
+        "answer": 0,
+        "why": "Start with a hook, then name, role, one impressive detail and why today. Twenty seconds in all."
+      },
+      "beats": [
+        {
+          "say": "First: twenty seconds that make people lean in.",
+          "device": "big",
+          "text": "Twenty seconds to win them"
+        },
+        {
+          "say": "A hook, then the guest: name, role, one impressive detail, and why today.",
+          "device": "card",
+          "label": "The intro",
+          "head": "Hook, then the guest",
+          "headmark": "Hook",
+          "headmark_at": "hook"
+        }
+      ]
+    },
+    {
+      "title": "Open questions",
+      "beats": [
+        {
+          "say": "Second: your list is a safety net, not a script.",
+          "device": "big",
+          "text": "A safety net, not a script"
+        },
+        {
+          "say": "Ask how and what questions. Then listen for the gold and follow it.",
+          "device": "card",
+          "label": "Listening",
+          "head": "Listen for the gold",
+          "headmark": "gold",
+          "headmark_at": "gold"
+        }
+      ]
+    },
+    {
+      "title": "Run the room",
+      "beats": [
+        {
+          "say": "Third: give every panel speaker airtime by name.",
+          "device": "big",
+          "text": "Everyone gets airtime"
+        },
+        {
+          "say": "Interrupt politely, keep time, and close with one takeaway from each speaker.",
+          "device": "card",
+          "label": "The close",
+          "head": "One takeaway each",
+          "headmark": "takeaway",
+          "headmark_at": "takeaway"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of hosting.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Open with a hook, follow the gold, and close with a takeaway from each guest.",
+          "device": "list",
+          "label": "Talk show",
+          "items": ["Open with a hook", "Follow the gold", "Close with takeaways"],
+          "items_at": ["hook", "gold", "close"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

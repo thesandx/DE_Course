@@ -1,0 +1,126 @@
+{
+  "station": "structure",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "A VP asks a simple question, and you tell the whole history.",
+          "device": "big",
+          "text": "So… is that a yes?"
+        },
+        {
+          "say": "After forty seconds she cuts in and asks: yes or no?",
+          "device": "card",
+          "label": "The pain",
+          "head": "Yes or no?",
+          "headmark": "Yes",
+          "headmark_at": "yes"
+        },
+        {
+          "say": "This act has three tools: answer first, maps and signposts, and plain explanations.",
+          "device": "list",
+          "label": "Act 3 · Whiteboard",
+          "items": ["Answer first", "Maps and signposts", "Explain to non-tech"],
+          "items_at": ["answer", "maps", "explanations"]
+        }
+      ]
+    },
+    {
+      "title": "Answer first",
+      "check": {
+        "prompt": "The VP asks if the migration ends by March. What do you say first?",
+        "options": [
+          "Yes, or no, then the reasons",
+          "The history of the project",
+          "What the vendor did"
+        ],
+        "answer": 0,
+        "why": "Bottom line up front: the answer first, then two or three reasons, then stop."
+      },
+      "beats": [
+        {
+          "say": "First: bottom line up front.",
+          "device": "big",
+          "text": "Bottom line up front"
+        },
+        {
+          "say": "Give the answer, then two or three reasons, then stop.",
+          "device": "card",
+          "label": "The pyramid",
+          "head": "Answer, reasons, stop",
+          "headmark": "stop",
+          "headmark_at": "stop"
+        }
+      ]
+    },
+    {
+      "title": "Maps and signposts",
+      "beats": [
+        {
+          "say": "Second: tell them where you are going.",
+          "device": "big",
+          "text": "Give the audience a map"
+        },
+        {
+          "say": "Three things: the problem, what we built, and what is next.",
+          "device": "card",
+          "label": "The map",
+          "head": "Say the map at the start",
+          "headmark": "map",
+          "headmark_at": "things"
+        },
+        {
+          "say": "That was the problem. Now, what we built.",
+          "device": "card",
+          "label": "Signposts",
+          "head": "Mark every turn",
+          "headmark": "turn",
+          "headmark_at": "Now"
+        }
+      ]
+    },
+    {
+      "title": "Explain to non-tech",
+      "beats": [
+        {
+          "say": "Third: translate tech into business impact.",
+          "device": "big",
+          "text": "Tech is the how"
+        },
+        {
+          "say": "Give one analogy, then the impact: time, money, risk or customers.",
+          "device": "card",
+          "label": "Leaders buy",
+          "head": "The so what",
+          "headmark": "so what",
+          "headmark_at": "impact"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the whiteboard room.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Answer first, give a map, and turn every fact into impact.",
+          "device": "list",
+          "label": "Whiteboard room",
+          "items": ["Answer first", "Give a map", "Show the impact"],
+          "items_at": ["answer", "map", "impact"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

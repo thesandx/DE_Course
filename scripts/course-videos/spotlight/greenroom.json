@@ -1,0 +1,126 @@
+{
+  "station": "greenroom",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "You have never heard yourself speak English for two minutes.",
+          "device": "big",
+          "text": "Two minutes, no stopping"
+        },
+        {
+          "say": "So you try to fix everything at once, and nothing changes.",
+          "device": "card",
+          "label": "The pain",
+          "head": "Fix everything, change nothing",
+          "headmark": "change nothing",
+          "headmark_at": "nothing"
+        },
+        {
+          "say": "This act has three steps: record a baseline, hear the verdict, and set a daily workout.",
+          "device": "list",
+          "label": "Act 0 · Green room",
+          "items": ["Your baseline take", "The coach's verdict", "A daily workout"],
+          "items_at": ["baseline", "verdict", "workout"]
+        }
+      ]
+    },
+    {
+      "title": "Your baseline take",
+      "check": {
+        "prompt": "Why record a baseline take?",
+        "options": [
+          "To measure, then compare each week",
+          "To post it online",
+          "To learn new words"
+        ],
+        "answer": 0,
+        "why": "What you measure, you can improve. You compare every new take with the first one."
+      },
+      "beats": [
+        {
+          "say": "First: record two minutes on one topic.",
+          "device": "big",
+          "text": "Two minutes, one topic"
+        },
+        {
+          "say": "Measure your speed, your fillers and your score.",
+          "device": "card",
+          "label": "The Mic Lab",
+          "head": "Speed, fillers, score",
+          "headmark": "fillers",
+          "headmark_at": "fillers"
+        },
+        {
+          "say": "Every week, record again and compare.",
+          "device": "card",
+          "label": "The habit",
+          "head": "Record again, compare",
+          "headmark": "compare",
+          "headmark_at": "compare"
+        }
+      ]
+    },
+    {
+      "title": "The coach's verdict",
+      "beats": [
+        {
+          "say": "Second: some advice was made for native speakers.",
+          "device": "big",
+          "text": "Made for native speakers"
+        },
+        {
+          "say": "Keep what works in any language. Change what does not fit. Drop the weak claims.",
+          "device": "card",
+          "label": "The verdict",
+          "head": "Keep, change, drop, add",
+          "headmark": "Keep",
+          "headmark_at": "Keep"
+        }
+      ]
+    },
+    {
+      "title": "The daily workout",
+      "beats": [
+        {
+          "say": "Third: twenty minutes a day beats two hours on Sunday.",
+          "device": "big",
+          "text": "Small and daily wins"
+        },
+        {
+          "say": "Same order every day: warm up, one drill, one take. Aim for one hundred XP.",
+          "device": "card",
+          "label": "The routine",
+          "head": "Same order, every day",
+          "headmark": "every day",
+          "headmark_at": "every"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the green room.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Record a baseline. Keep what fits a second language. Train every day.",
+          "device": "list",
+          "label": "Green room",
+          "items": ["Record a baseline", "Keep what fits you", "Train every day"],
+          "items_at": ["baseline", "fits", "every"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

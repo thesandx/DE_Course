@@ -9,6 +9,12 @@ import { getLesson as getK8sLesson, getPort, hasDrill } from './k8s/catalog';
 import { getDockerLab } from './labs';
 import { createSearcher, normalize, queryWords, sectionAnchor } from './search';
 import { browseEntries, SEARCH_EXAMPLES, searchIndex } from './search-index';
+import {
+  getAct,
+  getLesson as getSpotlightLesson,
+  hasDrill as hasStageDrill,
+} from './spotlight/catalog';
+import { getRoom } from './spotlight/rooms';
 
 /** True when an entry's link names an item that exists. */
 function resolves(href: string): boolean {
@@ -52,6 +58,21 @@ function resolves(href: string): boolean {
     if (section === 'ports' && b === 'drill') return hasDrill(a);
     if (section === 'ports' && parts.length === 4) {
       const lesson = getK8sLesson(a, b)?.lesson;
+      if (lesson === undefined) return false;
+      return fragment === undefined || (fragment === 'lab' && lesson.lab.length > 0);
+    }
+  }
+  if (course === 'spotlight') {
+    if (section === 'studio' && parts.length === 3) {
+      return (
+        ['flashcards', 'sprint', 'dojo', 'phrases', 'exam'].includes(a) || getRoom(a) !== undefined
+      );
+    }
+    if (section === 'acts' && parts.length === 3) return getAct(a) !== undefined;
+    if (section === 'acts' && b === 'mission') return getAct(a) !== undefined;
+    if (section === 'acts' && b === 'drill') return hasStageDrill(a);
+    if (section === 'acts' && parts.length === 4) {
+      const lesson = getSpotlightLesson(a, b)?.lesson;
       if (lesson === undefined) return false;
       return fragment === undefined || (fragment === 'lab' && lesson.lab.length > 0);
     }

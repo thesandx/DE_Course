@@ -8,6 +8,7 @@ import { type CourseSlug, getCourse } from '@/lib/course/courses';
 import { CARDS, LINES } from '@/lib/course/gcp/catalog';
 import { INCIDENTS, PORTS } from '@/lib/course/k8s/catalog';
 import type { ShellStats } from '@/lib/course/shell-stats';
+import { ACTS, ROOMS } from '@/lib/course/spotlight/catalog';
 import { env } from '@/lib/env';
 import { cn } from '@/lib/utils';
 
@@ -52,6 +53,7 @@ const FOOTER_LINKS = [
   { href: '/de/labs', label: 'Docker labs' },
   { href: '/gcp/practice/mock', label: 'GCP mock exam' },
   { href: '/k8s/practice/cheatsheet', label: 'kubectl cheatsheet' },
+  { href: '/spotlight/studio/mic', label: 'Spotlight Mic Lab' },
   { href: '/design', label: 'Design system' },
 ] as const;
 
@@ -111,6 +113,8 @@ const SIDEBAR_COUNTS: Readonly<Record<string, number>> = {
   '/gcp/practice': CARDS.length,
   '/k8s/ports': PORTS.length,
   '/k8s/practice': INCIDENTS.length,
+  '/spotlight/acts': ACTS.length,
+  '/spotlight/studio': ROOMS.length,
 };
 
 export function AppShell({
