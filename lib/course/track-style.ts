@@ -40,6 +40,7 @@ const STYLES: readonly Omit<TrackStyle, 'number'>[] = [
   { fill: 'bg-track-17', rail: 'border-l-track-17', edge: 'border-t-track-17' },
   { fill: 'bg-track-18', rail: 'border-l-track-18', edge: 'border-t-track-18' },
   { fill: 'bg-track-19', rail: 'border-l-track-19', edge: 'border-t-track-19' },
+  { fill: 'bg-track-20', rail: 'border-l-track-20', edge: 'border-t-track-20' },
 ];
 
 export function trackStyle(slug: string): TrackStyle {

@@ -16,6 +16,7 @@ import * as cloud from '@/lib/course/tracks/cloud';
 import * as databases from '@/lib/course/tracks/databases';
 import * as dbt from '@/lib/course/tracks/dbt';
 import * as dsa from '@/lib/course/tracks/dsa';
+import * as governance from '@/lib/course/tracks/governance';
 import * as lakehouse from '@/lib/course/tracks/lakehouse';
 import * as modeling from '@/lib/course/tracks/modeling';
 import * as orchestration from '@/lib/course/tracks/orchestration';
@@ -45,6 +46,7 @@ const MODULES = [
   snowflakeDatabricks,
   cloud,
   quality,
+  governance,
   architecture,
   systemDesign,
   ai,

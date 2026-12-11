@@ -16,7 +16,7 @@
         {
           "say": "Four patterns come up most: Lambda and Kappa, medallion layers, the outbox, and data mesh.",
           "device": "list",
-          "label": "Track 15 · Architecture patterns",
+          "label": "Track 16 · Architecture patterns",
           "items": ["Lambda and Kappa", "Medallion layers", "The outbox", "Data mesh"],
           "items_at": ["Lambda", "medallion", "outbox", "mesh"]
         }

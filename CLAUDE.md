@@ -91,7 +91,7 @@ pnpm dev              # dev server, hot reload
 pnpm build            # production build (also generates types tsc needs)
 pnpm validate         # typecheck + lint + format:check + test with coverage floor  ← the gate
 pnpm test:watch       # tests in watch mode
-pnpm test:emulator    # start the Firestore emulator and run the suites that need it (Java 21+)
+pnpm test:emulator    # start the Firestore emulator and run the suites that need it (Java 21+, or 25+ for gcloud)
 pnpm test:e2e         # Playwright smoke tests against the built server (run pnpm build first)
 pnpm db:emulator      # just the emulator, for `pnpm dev` against local data
 pnpm db:deploy        # push firestore.rules and firestore.indexes.json

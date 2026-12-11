@@ -86,6 +86,7 @@
   --color-track-17: #e0564f;
   --color-track-18: #b7791f;
   --color-track-19: #4a7c8c;
+  --color-track-20: #9c4f7a;
 
   /* Study calendar — four steps from empty to busy */
   --color-heat-0: #f1ebe3;
@@ -369,6 +370,7 @@
     --color-track-16: #7c97ef;
     --color-track-18: #d9a441;
     --color-track-19: #6fa3b5;
+    --color-track-20: #c77da6;
 
     /* Study calendar: empty is a dim well, busy glows. */
     --color-heat-0: #26224a;

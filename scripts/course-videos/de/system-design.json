@@ -20,7 +20,7 @@
         {
           "say": "You need three things: a framework, the building blocks, and correctness.",
           "device": "list",
-          "label": "Track 16 · Data system design",
+          "label": "Track 17 · Data system design",
           "items": ["A framework", "The building blocks", "Correctness"],
           "items_at": ["framework", "blocks", "correctness"]
         }

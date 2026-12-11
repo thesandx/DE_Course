@@ -11,6 +11,7 @@ import { LAB as cloud } from '@/lib/course/labs/cloud';
 import { LAB as databases } from '@/lib/course/labs/databases';
 import { LAB as dbt } from '@/lib/course/labs/dbt';
 import { LAB as dsa } from '@/lib/course/labs/dsa';
+import { LAB as governance } from '@/lib/course/labs/governance';
 import { LAB as lakehouse } from '@/lib/course/labs/lakehouse';
 import { LAB as modeling } from '@/lib/course/labs/modeling';
 import { LAB as orchestration } from '@/lib/course/labs/orchestration';
@@ -44,6 +45,7 @@ export const DOCKER_LABS: readonly DockerLab[] = [
   snowflakeDatabricks,
   cloud,
   quality,
+  governance,
   architecture,
   systemDesign,
   ai,

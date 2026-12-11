@@ -19,7 +19,7 @@ import {
   xpForItem,
 } from './catalog';
 import { COMPANY_META, COMPANY_SLUGS } from './company-meta';
-import { parseMarkdown } from './markdown';
+import { parseInline, parseMarkdown } from './markdown';
 import { LESSON_XP, lessonId, PROBLEM_XP, problemId } from './progress';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -44,9 +44,9 @@ function proseFields(): Array<[string, string]> {
 }
 
 describe('catalogue integrity', () => {
-  it('has nineteen tracks with unique, URL-safe slugs', () => {
+  it('has twenty tracks with unique, URL-safe slugs', () => {
     const slugs = TRACKS.map((track) => track.slug);
-    expect(slugs).toHaveLength(19);
+    expect(slugs).toHaveLength(20);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) expect(slug).toMatch(SLUG);
   });
@@ -125,6 +125,42 @@ describe('catalogue integrity', () => {
       expect(text.includes('`'), `${label}: backtick`).toBe(false);
       expect(parseMarkdown(text).length, label).toBeGreaterThan(0);
     }
+  });
+});
+
+/** True when a course link names a DE track, lesson or problem that exists. */
+function linkResolves(href: string): boolean {
+  const [course, section, first = '', second, ...rest] = href.split('/').filter(Boolean);
+  if (course !== 'de' || rest.length > 0) return false;
+  if (section === 'tracks') {
+    return second === undefined
+      ? getTrack(first) !== undefined
+      : getLesson(first, second) !== undefined;
+  }
+  if (section === 'problems') return second === undefined && getProblem(first) !== undefined;
+  return false;
+}
+
+describe('links between lessons', () => {
+  it('points every link inside the site at a DE track, lesson or problem that exists', () => {
+    const broken: string[] = [];
+    for (const [label, text] of proseFields()) {
+      // A paragraph wraps over several source lines, and so can a link.
+      for (const run of parseInline(text.replace(/\n\s*/g, ' '))) {
+        if (run.kind === 'link' && run.href.startsWith('/') && !linkResolves(run.href)) {
+          broken.push(`${label} → ${run.href}`);
+        }
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
+  it('links the governance track to the lessons it builds on, instead of repeating them', () => {
+    const governance = getTrack('governance');
+    const links = (governance?.lessons ?? []).flatMap((lesson) =>
+      parseInline(lesson.body.replace(/\n\s*/g, ' ')).filter((run) => run.kind === 'link'),
+    );
+    expect(links.length).toBeGreaterThanOrEqual(10);
   });
 });
 

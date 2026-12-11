@@ -1523,6 +1523,215 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
       },
     ],
   },
+  governance: {
+    slug: 'governance',
+    duration: 89.72,
+    chapters: [
+      {
+        title: 'The problem',
+        start: 0.33,
+      },
+      {
+        title: 'Owners and the catalog',
+        start: 16.25,
+      },
+      {
+        title: 'Classify, then mask',
+        start: 29.57,
+      },
+      {
+        title: 'Audit trails',
+        start: 47.32,
+      },
+      {
+        title: 'Quality and retention',
+        start: 65.25,
+      },
+      {
+        title: 'Recap',
+        start: 76.62,
+      },
+    ],
+    cues: [
+      {
+        start: 0.49,
+        end: 4.75,
+        text: 'An auditor asks: who can see this column, and who read it last month?',
+      },
+      {
+        start: 4.78,
+        end: 7.59,
+        text: 'At senior level, you must prove control of the data.',
+      },
+      {
+        start: 7.61,
+        end: 9.54,
+        text: 'Hope is not an answer.',
+      },
+      {
+        start: 9.56,
+        end: 12.64,
+        text: 'Four steps: own the data, classify and mask it,',
+      },
+      {
+        start: 12.66,
+        end: 16.39,
+        text: 'audit every read, and set quality and retention.',
+      },
+      {
+        start: 16.41,
+        end: 19.2,
+        text: 'First: every table needs a named owner.',
+      },
+      {
+        start: 19.22,
+        end: 23.73,
+        text: 'A data steward answers for its meaning, its quality, and who may use it.',
+      },
+      {
+        start: 23.75,
+        end: 29.71,
+        text: 'A catalog lets people find a table, trust it, and ask for access in one place.',
+      },
+      {
+        start: 29.73,
+        end: 32.82,
+        text: 'Second: you cannot protect what you have not tagged.',
+      },
+      {
+        start: 32.84,
+        end: 37.58,
+        text: 'Give each column a class: public, internal, confidential, or restricted.',
+      },
+      {
+        start: 37.6,
+        end: 39.32,
+        text: 'Then a policy reads the tag.',
+      },
+      {
+        start: 39.34,
+        end: 41.35,
+        text: 'Support sees the last four digits.',
+      },
+      {
+        start: 41.38,
+        end: 43.24,
+        text: 'Fraud sees all of it.',
+      },
+      {
+        start: 43.26,
+        end: 47.47,
+        text: 'And a row policy shows each region only its own rows.',
+      },
+      {
+        start: 47.48,
+        end: 50.8,
+        text: 'Third: an audit trail proves who did what, and when.',
+      },
+      {
+        start: 50.82,
+        end: 56.31,
+        text: 'Log every read of sensitive data, every grant and revoke, and every schema change.',
+      },
+      {
+        start: 56.33,
+        end: 60.42,
+        text: 'Keep the log append only, and out of reach of the people it watches.',
+      },
+      {
+        start: 60.44,
+        end: 65.39,
+        text: 'Each quarter, review the grants, and remove access that nobody used.',
+      },
+      {
+        start: 65.42,
+        end: 67.73,
+        text: 'Last: quality and retention.',
+      },
+      {
+        start: 67.75,
+        end: 71.94,
+        text: 'Give each table a quality score that its owner can see and act on.',
+      },
+      {
+        start: 71.96,
+        end: 76.77,
+        text: 'Delete data when its time is up, except when a legal hold says keep it.',
+      },
+      {
+        start: 76.78,
+        end: 79.1,
+        text: 'Quick recap of data governance.',
+      },
+      {
+        start: 79.12,
+        end: 80.84,
+        text: 'An owner for every table.',
+      },
+      {
+        start: 80.86,
+        end: 81.94,
+        text: 'Tag, then mask.',
+      },
+      {
+        start: 81.96,
+        end: 83.31,
+        text: 'Audit every read.',
+      },
+      {
+        start: 83.33,
+        end: 86.39,
+        text: 'Score quality, and expire data on time.',
+      },
+      {
+        start: 86.41,
+        end: 89.5,
+        text: 'Now start the first lesson below.',
+      },
+    ],
+    checks: [
+      {
+        at: 29.27,
+        prompt: 'A table has no owner, and a column looks wrong. Who fixes it?',
+        options: [
+          'Whoever saw it first',
+          'Nobody, and that is the problem',
+          'The platform team, always',
+        ],
+        answers: [1],
+        why: 'Governance starts with a named owner. Without one, a problem has no home.',
+      },
+      {
+        at: 47.02,
+        prompt: 'Analysts count riders by email domain, but must not see emails. What fits best?',
+        options: [
+          'Give them the raw table',
+          'A masking policy that keeps the domain',
+          'Delete the email column',
+        ],
+        answers: [1],
+        why: 'Mask the value and keep what the analysis needs. The raw table stays with the few who need it.',
+      },
+      {
+        at: 64.95,
+        prompt: 'An engineer has admin rights on the audit log. What is wrong?',
+        options: [
+          'Nothing, admins need it',
+          'They can edit the record of their own actions',
+          'The log gets too big',
+        ],
+        answers: [1],
+        why: 'The people that the log watches must not be able to change it.',
+      },
+      {
+        at: 76.32,
+        prompt: "A rider's data is past its delete date, but a lawsuit names them. What do you do?",
+        options: ['Delete it on schedule', 'Keep it until the hold is released', 'Keep it forever'],
+        answers: [1],
+        why: 'A legal hold stops the delete. When the hold is released, the normal delete runs.',
+      },
+    ],
+  },
   lakehouse: {
     slug: 'lakehouse',
     duration: 87.96,
