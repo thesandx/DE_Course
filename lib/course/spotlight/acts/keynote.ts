@@ -169,6 +169,118 @@ export const act: SpotlightAct = {
       ],
     },
     {
+      slug: 'body-language',
+      title: 'Body language the camera sees',
+      pain: "Your words are clear and your voice is steady. But in the recording you lean on one leg, touch your face when you think, and your hands stay below the desk. On a video call people see a small box with a tense face and no hands. They read it as 'not sure'.",
+      fix: 'So you check **five signals** on your own video: **base**, **eyes**, **hands**, **face** and **stillness**. Fix one each week. Every Mic Lab video take shows the same five beside the player.',
+      body: `
+        Your body tells the audience how sure you are before your first word. You can't watch yourself live, so you watch the recording.
+
+        | Signal | Looks sure | Looks unsure |
+        |---|---|---|
+        | **Base** | Weight on both feet; seated, back off the chair, forearms on the desk | Leaning on one leg, swaying, slumping into the chair |
+        | **Eyes** | One thought, one person; on a call, the lens for key points | The floor, the ceiling, your own face on the screen |
+        | **Hands** | Open, visible, between waist and shoulders, still between gestures | Hidden, in pockets, touching your face or hair, clicking a pen |
+        | **Face** | A real smile at the start and the end; eyebrows up for a question | One frozen face for the whole talk |
+        | **Stillness** | Head still on a key point; a nod while you listen | Nodding while you talk, rocking, a bouncing knee |
+
+        ### Gestures that help a listener
+
+        - **Count** on your fingers when you say "three things".
+        - **Size**: show big and small with the space between your hands.
+        - **Time**: the past on the audience's left, the future on their right.
+        - Then let your hands **rest**. A gesture that never stops is noise.
+
+        ### On a video call
+
+        - Frame yourself from the middle of the chest up, so your hands are in the picture when you gesture.
+        - Camera at eye level, light in front of you.
+        - Look at the lens for the key point and the ask, then back at faces to read the room.
+
+        > [!remember]
+        > Watch your video once with the sound off. Count one signal at a time.
+      `,
+      note: '**Where the popular story is off.** "93% of communication is body language and tone." Albert Mehrabian\'s 1967 studies used single words said in a tone that disagreed with the word, about liking or disliking. He says the numbers do not apply to normal talk. And "power poses": a 2015 replication with 200 people found no effect on hormones. Body language matters because it helps people trust your words, not because it replaces them.',
+      bridge: [
+        ['Hands below the desk on a call', 'Hands in the frame, still between gestures'],
+        ['Looking at your own face on the screen', 'Looking at the lens for the key point'],
+        ['Nodding while you speak', 'Head still on the key point; nod while you listen'],
+      ],
+      files: [
+        {
+          name: 'video_check.txt',
+          text: 'Video check, take of ____ (date)\nBase: _ / 2\nEyes: _ / 2\nHands: _ / 2\nFace: _ / 2\nStillness: _ / 2\nThis week I fix: ____',
+        },
+      ],
+      lab: [
+        {
+          text: 'Record a 60-second take on video in the [Mic Lab](/spotlight/studio/mic). Watch it with the sound off, and score each signal 0, 1 or 2 in the video check above.',
+          result: 'Most people score lowest on hands or stillness the first time.',
+          record: true,
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'The lens.',
+          predict: {
+            prompt: 'On a video call, where do you look when you say the key number?',
+            options: [
+              'At the camera lens',
+              'At your own face in the preview',
+              "At the other person's video tile",
+              'At your notes',
+            ],
+            answers: [0],
+            why: 'To the other person, the lens is your eyes. Look at it for key points, then back at faces to read the room.',
+          },
+        },
+        {
+          text: 'Gesture drill: say each line with the gesture in brackets, then let your hands rest.',
+          script:
+            'We have three risks. // (count on your fingers)\nThe first one is small, / the second one is big. // (size)\nLast year it took a week; / now it takes an hour. // (time)',
+          result: 'Each gesture matches its word, then the hands are still.',
+        },
+        {
+          text: 'Break it: sit as you do on a call and say the opening with your hands below the desk. Then say it again with your hands in the frame, counting the three parts. Record both.',
+          script:
+            'Thanks for joining. / Three things today: // the problem, / what we built, / and what we need. //',
+          result: 'With the hands in the frame and counting, the three parts are easier to follow.',
+          record: true,
+          breakIt: true,
+        },
+        {
+          text: 'At work: in your next video call, put the camera at eye level and your hands in the frame. Look at the lens for your key point.',
+          result: 'Write down one moment when someone answered you faster than usual.',
+          realWorld: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt: 'You watch your take with the sound off. What are you checking?',
+          options: [
+            'Your body signals: base, eyes, hands, face and stillness',
+            'Your pace in words a minute',
+            'Your word stress',
+            'Your filler count',
+          ],
+          answers: [0],
+          why: 'Without the sound, you see only what your body says. That is the point.',
+        },
+        {
+          type: 'choice',
+          prompt: "Which gesture helps a listener follow 'three things'?",
+          options: [
+            'Counting on your fingers',
+            'Hands in your pockets',
+            'Pointing at the audience',
+            'Clicking a pen',
+          ],
+          answers: [0],
+          why: 'Counting shows the structure, so people know where they are in the talk.',
+        },
+      ],
+    },
+    {
       slug: 'rehearse',
       title: 'Rehearse like a pro',
       pain: 'You "rehearse" by reading your slides silently on the metro. On stage, the words don\'t come out the way they sounded in your head.',
@@ -248,6 +360,7 @@ export const act: SpotlightAct = {
     tasks: [
       'Build the keynote: headline, villain, hero, three parts, proof, demo, surprise, close',
       'Do all five rehearsal runs',
+      'Score one rehearsal video on the five body signals, and fix the lowest one',
       'Deliver it to an audience of at least three people, and record it',
       'Take five questions using pause, point, proof, stop',
       'Run the Mic Lab on the recording and beat your Act 0 baseline on at least three numbers',
@@ -257,5 +370,5 @@ export const act: SpotlightAct = {
       'Sample results card\nBaseline (Act 0): 168 wpm · 6.5 fillers/min · score 54\nKeynote:          134 wpm · 1.4 fillers/min · score 86\nQ&A: five questions, one "I don\'t know yet, I\'ll send it Friday" (sent)\nNext: submit the talk to a meetup or an internal tech day',
   },
   cooldown:
-    "Final cool-down\nWhat I can do now that I couldn't in Act 0: ___\nMy numbers, then → now: ___\nMy next stage (meetup, conference, podcast): ___",
+    "Final cool-down\nWhat I can do now that I couldn't in Act 0: ___\nMy numbers, then → now: ___\nMy body signal that improved most: ___\nMy next stage (meetup, conference, podcast): ___",
 };
