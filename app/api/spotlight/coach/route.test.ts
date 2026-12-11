@@ -45,7 +45,22 @@ function post(body: unknown): Request {
   });
 }
 
-const REWRITE = { mode: 'rewrite', transcript: SAMPLE_TAKE, model: DEFAULT_MODEL_ID };
+const FEEDBACK = {
+  mode: 'feedback',
+  topic: 'Who I am and what I build',
+  transcript: SAMPLE_TAKE,
+  stats: {
+    seconds: 22,
+    wpm: 160,
+    fillersPerMinute: 8.2,
+    hedgesPer100: 8.8,
+    indiaPhrases: 5,
+    score: 15,
+  },
+  earlier: [],
+  turns: [],
+  model: DEFAULT_MODEL_ID,
+};
 const GUEST = {
   mode: 'guest',
   guest: 0,
@@ -57,18 +72,18 @@ describe('POST /api/spotlight/coach', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     requireUser.mockResolvedValue(USER);
-    streamAnswer.mockImplementation(() => Promise.resolve(new Response('1) REWRITE: ...').body));
+    streamAnswer.mockImplementation(() => Promise.resolve(new Response('1) PACE: ...').body));
   });
 
-  it('streams the coach rewrite as plain text', async () => {
-    const response = await POST(post(REWRITE));
+  it('streams the feedback on a take as plain text', async () => {
+    const response = await POST(post(FEEDBACK));
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toMatch(/text\/plain/);
-    expect(await response.text()).toBe('1) REWRITE: ...');
+    expect(await response.text()).toBe('1) PACE: ...');
     const [model, messages, , webSearch, options] = streamAnswer.mock.calls[0] ?? [];
     expect(model).toBe(DEFAULT_MODEL_ID);
     expect(webSearch).toBe(false);
-    expect(options).toMatchObject({ maxTokens: 900 });
+    expect(options).toMatchObject({ maxTokens: 1200 });
     expect(JSON.stringify(messages)).toContain('Myself Arjun');
   });
 
@@ -83,22 +98,22 @@ describe('POST /api/spotlight/coach', () => {
     const error = new Error('Sign in to continue.');
     error.name = 'UnauthenticatedError';
     requireUser.mockRejectedValue(error);
-    expect((await POST(post(REWRITE))).status).toBe(401);
+    expect((await POST(post(FEEDBACK))).status).toBe(401);
     expect(streamAnswer).not.toHaveBeenCalled();
   });
 
   it('refuses a bad body', async () => {
-    expect((await POST(post({ ...REWRITE, transcript: 'too short' }))).status).toBe(400);
-    expect((await POST(post({ ...REWRITE, model: 'some/expensive-model' }))).status).toBe(400);
+    expect((await POST(post({ ...FEEDBACK, transcript: 'too short' }))).status).toBe(400);
+    expect((await POST(post({ ...FEEDBACK, model: 'some/expensive-model' }))).status).toBe(400);
     expect((await POST(post({ ...GUEST, guest: 99 }))).status).toBe(400);
-    expect((await POST(post({ ...REWRITE, extra: true }))).status).toBe(400);
+    expect((await POST(post({ ...FEEDBACK, extra: true }))).status).toBe(400);
     expect((await POST(post('not json'))).status).toBe(400);
     expect(streamAnswer).not.toHaveBeenCalled();
   });
 
   it('turns an OpenRouter failure into a message the learner can act on', async () => {
     streamAnswer.mockRejectedValue(new FakeAssistantError('out_of_credits', 'no credit'));
-    expect((await POST(post(REWRITE))).status).toBe(402);
+    expect((await POST(post(FEEDBACK))).status).toBe(402);
   });
 
   it('slows down a learner who asks too much', async () => {

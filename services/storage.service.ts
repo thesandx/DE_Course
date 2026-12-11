@@ -254,11 +254,12 @@ export async function createSignedReadUrl(path: string, ttlMs = READ_URL_TTL_MS)
 }
 
 /**
- * Writes a small object that the server already holds and has checked.
+ * Writes an object that the server already holds and has checked.
  *
- * For files of a few hundred kilobytes that the app itself shrank and
- * verified, such as a note image. Big files still go through the signed
- * upload flow above, which keeps their bytes off Cloud Run.
+ * For files that the app itself made and verified: a note image of a few
+ * hundred kilobytes, or a Mic Lab video of at most 30 MiB (ADR-0022). Larger
+ * files go through the signed upload flow above, which keeps their bytes off
+ * Cloud Run.
  */
 export async function saveObject(
   path: string,

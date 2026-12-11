@@ -45,6 +45,20 @@
           "order": "DESCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "takes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "deletedAt",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "recordedAt",
+          "order": "DESCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": [
@@ -101,6 +115,21 @@
     {
       "collectionGroup": "highlights",
       "fieldPath": "items",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "takes",
+      "fieldPath": "transcript",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "takes",
+      "fieldPath": "feedback",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "takes",
+      "fieldPath": "chat",
       "indexes": []
     }
   ]

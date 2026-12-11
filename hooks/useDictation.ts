@@ -20,7 +20,8 @@ interface Recognizer {
   onresult: ((event: SpeechRecognitionEvent) => void) | null;
   onerror: ((event: SpeechRecognitionErrorEvent) => void) | null;
   onend: (() => void) | null;
-  start: () => void;
+  /** Chrome 135 and later take a microphone track, so the recorder and the text share one mic. */
+  start: (track?: MediaStreamTrack) => void;
   stop: () => void;
   abort: () => void;
 }
@@ -38,10 +39,27 @@ function recognizerClass(): RecognizerClass | undefined {
 
 const noSubscribe = () => () => undefined;
 
+/**
+ * Starts a recognizer on the track when the browser takes one. An older
+ * browser ignores the argument; one that refuses it starts on its own mic.
+ */
+function begin(recognizer: Recognizer, track: MediaStreamTrack | undefined): void {
+  if (track === undefined || track.readyState !== 'live') {
+    recognizer.start();
+    return;
+  }
+  try {
+    recognizer.start(track);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'InvalidStateError') throw error;
+    recognizer.start();
+  }
+}
+
 /** The message for a recognition error, in the learner's words. */
 export function dictationErrorMessage(code: string): string {
   if (code === 'not-allowed' || code === 'service-not-allowed') {
-    return 'Microphone access was declined. You can still type or paste below.';
+    return 'The microphone is blocked for this site. Allow it from the icon in the address bar, then press the mic again.';
   }
   if (code === 'no-speech') return 'No speech was heard. Press the mic and speak again.';
   if (code === 'audio-capture')
@@ -58,8 +76,12 @@ export interface Dictation {
   /** The words heard so far that are not final yet. */
   partial: string;
   error: string | null;
-  /** Starts listening. Each final phrase goes to `onFinal`. */
-  start: (onFinal: (text: string) => void) => void;
+  /**
+   * Starts listening. Each final phrase goes to `onFinal`. With `track`, a
+   * browser that can listens to that microphone track, the one the video
+   * recorder uses; another browser opens the microphone itself.
+   */
+  start: (onFinal: (text: string) => void, track?: MediaStreamTrack) => void;
   stop: () => void;
 }
 
@@ -83,7 +105,7 @@ export function useDictation(lang = 'en-US'): Dictation {
   }, []);
 
   const start = useCallback(
-    (onFinal: (text: string) => void) => {
+    (onFinal: (text: string) => void, track?: MediaStreamTrack) => {
       const Recognition = recognizerClass();
       if (Recognition === undefined) return;
       recognizer.current?.abort();
@@ -113,7 +135,7 @@ export function useDictation(lang = 'en-US'): Dictation {
         setPartial('');
         if (wanted.current) {
           try {
-            next.start();
+            begin(next, track);
             return;
           } catch {
             wanted.current = false;
@@ -126,7 +148,7 @@ export function useDictation(lang = 'en-US'): Dictation {
       setError(null);
       setPartial('');
       try {
-        next.start();
+        begin(next, track);
         setListening(true);
       } catch {
         wanted.current = false;

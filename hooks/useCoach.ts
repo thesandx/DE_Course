@@ -3,10 +3,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DEFAULT_MODEL_ID, isAssistantModel, MODEL_STORAGE_KEY } from '@/lib/assistant/models';
+import type { ChatTurn, EarlierTake } from '@/lib/course/spotlight/studio/takes';
 
 /** What the browser sends to `POST /api/spotlight/coach`, without the model. */
 export type CoachAsk =
-  | { mode: 'rewrite'; transcript: string }
+  | {
+      mode: 'feedback';
+      topic: string;
+      transcript: string;
+      stats: {
+        seconds: number;
+        wpm: number | null;
+        fillersPerMinute: number | null;
+        hedgesPer100: number;
+        indiaPhrases: number;
+        score: number;
+      };
+      earlier: readonly EarlierTake[];
+      turns: readonly ChatTurn[];
+    }
   | {
       mode: 'guest';
       guest: number;

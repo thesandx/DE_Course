@@ -1,464 +1,495 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
-import { type SimTone, SimVerdict } from '@/components/k8s/sims/SimFrame';
 import { Icon } from '@/components/layout/Icon';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { Switch } from '@/components/ui/Switch';
 import { Textarea } from '@/components/ui/Textarea';
 import { useClock } from '@/hooks/useClock';
-import { useCoach } from '@/hooks/useCoach';
 import { useDictation } from '@/hooks/useDictation';
-import { localDay } from '@/hooks/useRecordProgress';
 import { useStoredValue } from '@/hooks/useStoredValue';
 import { useStudioWin } from '@/hooks/useStudioWin';
+import { useTakeLibrary } from '@/hooks/useTakeLibrary';
+import { type Recording, useTakeRecorder } from '@/hooks/useTakeRecorder';
 import { getRoom } from '@/lib/course/spotlight/rooms';
 import {
-  addTake,
   analyse,
   type Analysis,
   formatClock,
   isMicWin,
-  type MarkKind,
   MIC_TOPICS,
   parseDuration,
   SAMPLE_SECONDS,
   SAMPLE_TAKE,
-  type TakeRecord,
 } from '@/lib/course/spotlight/studio/analyse';
+import { countWords } from '@/lib/course/spotlight/studio/games';
+import {
+  type HeardPhrase,
+  joinHeard,
+  MAX_TAKE_CHARS,
+  MAX_TAKE_SECONDS,
+  type NewTake,
+  phraseSamples,
+  takeNumbers,
+} from '@/lib/course/spotlight/studio/takes';
 import { cn } from '@/lib/utils';
 
-import { Metric, StudioFrame, WinLine } from './StudioFrame';
+import { PaceMeter } from './PaceMeter';
+import { StudioFrame, WinLine } from './StudioFrame';
+import { TakeList } from './TakeList';
+import { TakeResults } from './TakeResults';
+import { TakeView, type UploadState } from './TakeView';
 
 export interface MicLabProps {
   /** True when the learner already earned the room's win. */
   won: boolean;
-  /** False when the server has no AI key: the coach button hides. */
+  /** False when the server has no AI key: the coach hides. */
   aiEnabled: boolean;
 }
 
 const ROOM = getRoom('mic');
-const TAKES_KEY = 'spotlight.takes';
+const CAMERA_KEY = 'spotlight.mic.camera';
 
-const MARK_STYLE: Readonly<Record<MarkKind, { className: string; label: string }>> = {
-  filler: { className: 'bg-medium-soft text-medium', label: 'filler' },
-  hedge: { className: 'bg-brand-soft text-brand-deep', label: 'hedge' },
-  india: { className: 'bg-hard-soft text-hard', label: 'India-only phrase' },
-  ending: { className: 'bg-sunken text-ink-soft underline', label: 'weak ending' },
-};
+type Phase = 'idle' | 'starting' | 'recording' | 'saving';
 
-function isTake(value: unknown): value is TakeRecord {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'day' in value &&
-    typeof value.day === 'string' &&
-    'words' in value &&
-    typeof value.words === 'number' &&
-    'score' in value &&
-    typeof value.score === 'number'
+/** A take the server did not accept yet, kept in the page so nothing is lost. */
+interface Unsaved {
+  input: NewTake;
+  recording: Recording | null;
+}
+
+function parseFlag(value: unknown): boolean | undefined {
+  return typeof value === 'boolean' ? value : undefined;
+}
+
+function without<T>(record: Readonly<Record<string, T>>, key: string): Record<string, T> {
+  return Object.fromEntries(Object.entries(record).filter(([name]) => name !== key));
+}
+
+/** The clock of the take: it ticks while the learner records. */
+function Elapsed({ startedAt }: { startedAt: number | null }) {
+  const now = useClock(startedAt !== null);
+  const seconds = startedAt === null || now === 0 ? 0 : Math.max(0, (now - startedAt) / 1000);
+  return <>{formatClock(seconds)}</>;
+}
+
+/** The camera while recording, mirrored like a mirror, with a recording badge. */
+function CameraPreview({
+  stream,
+  startedAt,
+}: {
+  stream: MediaStream | null;
+  startedAt: number | null;
+}) {
+  const attach = useCallback(
+    (node: HTMLVideoElement | null) => {
+      if (node === null || stream === null) return undefined;
+      node.srcObject = stream;
+      return () => {
+        node.srcObject = null;
+      };
+    },
+    [stream],
   );
-}
-
-function parseTakes(value: unknown): TakeRecord[] | undefined {
-  return Array.isArray(value) ? value.filter(isTake) : undefined;
-}
-
-const NO_TAKES: TakeRecord[] = [];
-
-function band(value: number | null, good: number, ok: number): SimTone | 'plain' {
-  if (value === null) return 'plain';
-  return value <= good ? 'ok' : value <= ok ? 'meh' : 'no';
-}
-
-function Marked({ text, analysis }: { text: string; analysis: Analysis }) {
-  const parts: React.ReactNode[] = [];
-  let position = 0;
-  analysis.marks.forEach((mark, index) => {
-    parts.push(text.slice(position, mark.start));
-    parts.push(
-      <mark
-        key={index}
-        title={MARK_STYLE[mark.kind].label}
-        className={cn('rounded px-0.5', MARK_STYLE[mark.kind].className)}
-      >
-        {text.slice(mark.start, mark.end)}
-      </mark>,
-    );
-    position = mark.end;
-  });
-  parts.push(text.slice(position));
   return (
-    <p className="bg-sunken rounded-input text-body p-4 leading-relaxed break-words">{parts}</p>
+    <div className="bg-night rounded-card relative aspect-video w-full overflow-hidden">
+      <video
+        ref={attach}
+        autoPlay
+        muted
+        playsInline
+        aria-label="Your camera"
+        className="size-full -scale-x-100 object-cover"
+      />
+      <span className="bg-hard text-on-night rounded-pill text-micro absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 font-semibold tabular-nums">
+        <span aria-hidden="true" className="bg-on-night size-2 animate-pulse rounded-full" />
+        {startedAt === null ? 'Starting' : <Elapsed startedAt={startedAt} />}
+      </span>
+    </div>
   );
 }
 
 /**
- * The Mic Lab: speak (or paste) a take and measure it. The take stays in the
- * browser; the history of scores is kept in this browser's storage.
+ * The Mic Lab: record a take on camera (or with the mic only), watch the
+ * transcript fill in and the pace meter move while you speak, then get the
+ * numbers and the AI coach's feedback. Every take is saved to the learner's
+ * account with its date and time, so they can watch their progress.
  */
 export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const dictation = useDictation();
-  const coach = useCoach();
+  const recorder = useTakeRecorder();
+  const library = useTakeLibrary();
   const win = useStudioWin(ROOM?.win.id ?? 'mic-80', alreadyWon);
-  const [takes, setTakes] = useStoredValue(TAKES_KEY, parseTakes, NO_TAKES);
+  const [cameraWanted, setCameraWanted] = useStoredValue(CAMERA_KEY, parseFlag, true);
   const [topic, setTopic] = useState(MIC_TOPICS[0] ?? '');
-  const [transcript, setTranscript] = useState('');
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [phrases, setPhrases] = useState<HeardPhrase[]>([]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [localVideos, setLocalVideos] = useState<Record<string, Recording>>({});
+  const [uploads, setUploads] = useState<Record<string, UploadState>>({});
+  const [unsaved, setUnsaved] = useState<Unsaved | null>(null);
+  const [pasted, setPasted] = useState('');
   const [duration, setDuration] = useState('');
-  const [clock, setClock] = useState<{ startedAt: number | null; seconds: number }>({
-    startedAt: null,
-    seconds: 0,
-  });
-  const [result, setResult] = useState<{ text: string; analysis: Analysis } | null>(null);
+  const [sample, setSample] = useState<{ text: string; analysis: Analysis } | null>(null);
   const [note, setNote] = useState<string | null>(null);
-  const [wipeArmed, setWipeArmed] = useState(false);
-  const recording = clock.startedAt !== null;
+  const takeView = useRef<HTMLDivElement | null>(null);
+  const liveArea = useRef<HTMLDivElement | null>(null);
+
+  const camera = cameraWanted && recorder.supported;
+  const canRecord = camera || dictation.supported;
+  const live = phase === 'recording' || phase === 'saving';
+  const liveText = joinHeard(phrases, dictation.partial);
+  const samples = useMemo(
+    () => (startedAt === null ? [] : phraseSamples(startedAt, phrases)),
+    [startedAt, phrases],
+  );
+  const openTake = library.takes.find((take) => take.id === openId) ?? null;
 
   const appendFinal = useCallback((text: string) => {
-    setTranscript((current) => (current.trim() === '' ? text : `${current.trimEnd()} ${text}`));
+    const at = Date.now();
+    setPhrases((current) => [...current, { at, text }]);
   }, []);
 
-  function toggleMic(): void {
-    if (recording) {
-      dictation.stop();
-      const seconds = clock.seconds + (Date.now() - (clock.startedAt ?? Date.now())) / 1000;
-      setClock({ startedAt: null, seconds });
-      setDuration(formatClock(seconds));
-      return;
-    }
-    dictation.start(appendFinal);
-    setClock((current) => ({ ...current, startedAt: Date.now() }));
-  }
-
-  function run(): void {
-    const text = transcript.trim();
-    if (text === '') {
-      setNote('Speak with the mic, or paste a transcript first.');
-      return;
-    }
-    setNote(null);
-    const seconds = parseDuration(duration) || (clock.seconds > 3 ? clock.seconds : 0);
-    const analysis = analyse(text, seconds);
-    setResult({ text, analysis });
-    setTakes(
-      addTake(takes, {
-        day: localDay(),
-        words: analysis.words,
-        wpm: analysis.wpm,
-        fillersPerMinute: analysis.fillersPerMinute,
-        score: analysis.score,
-      }),
+  async function upload(id: string, recording: Recording): Promise<void> {
+    setUploads((current) => ({ ...current, [id]: 'uploading' }));
+    const stored = await library.uploadVideo(id, recording.blob, recording.type);
+    setUploads((current) =>
+      stored ? without(current, id) : { ...current, [id]: 'failed' as const },
     );
-    if (isMicWin(analysis)) win.claim();
   }
 
-  function clear(): void {
-    setTranscript('');
-    setDuration('');
-    setClock({ startedAt: null, seconds: 0 });
-    setResult(null);
+  async function keep(input: NewTake, recording: Recording | null): Promise<void> {
+    if (recording === null && input.transcript === '') {
+      setNote('Nothing was heard or recorded. Press the mic and speak again.');
+      return;
+    }
+    const saved = await library.save(input);
+    if (saved === null) {
+      setUnsaved({ input, recording });
+      return;
+    }
+    setUnsaved(null);
+    setOpenId(saved.id);
+    if (recording !== null) {
+      setLocalVideos((current) => ({ ...current, [saved.id]: recording }));
+      await upload(saved.id, recording);
+    }
+  }
+
+  async function startTake(): Promise<void> {
+    if (phase !== 'idle') return;
     setNote(null);
+    setSample(null);
+    setPhrases([]);
+    let track: MediaStreamTrack | undefined;
+    if (camera) {
+      setPhase('starting');
+      const stream = await recorder.start();
+      if (stream === null) {
+        setPhase('idle');
+        return;
+      }
+      track = stream.getAudioTracks()[0];
+    }
+    setStartedAt(Date.now());
+    if (dictation.supported) dictation.start(appendFinal, track);
+    setPhase('recording');
+    // On a phone, bring the camera, the pace and the transcript into view together.
+    liveArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  const analysis = result?.analysis;
-  const tone: SimTone =
-    analysis === undefined
-      ? 'meh'
-      : analysis.score >= 80
-        ? 'ok'
-        : analysis.score >= 60
-          ? 'meh'
-          : 'no';
-  const shown = takes.length > 7 ? [takes[0], ...takes.slice(-6)] : takes;
-  const first = takes[0];
-  const last = takes.at(-1);
+  async function stopTake(): Promise<void> {
+    if (phase !== 'recording' || startedAt === null) return;
+    setPhase('saving');
+    dictation.stop();
+    const seconds = Math.min(MAX_TAKE_SECONDS + 30, (Date.now() - startedAt) / 1000);
+    const transcript = liveText.trim().slice(0, MAX_TAKE_CHARS);
+    const recording = camera ? await recorder.stop() : null;
+    const analysis = transcript === '' ? null : analyse(transcript, seconds);
+    if (analysis !== null && isMicWin(analysis)) win.claim();
+    await keep(
+      {
+        recordedAt: new Date(startedAt).toISOString(),
+        topic,
+        seconds,
+        transcript,
+        ...takeNumbers(analysis),
+      },
+      recording,
+    );
+    setStartedAt(null);
+    setPhase('idle');
+  }
+
+  // A take stops by itself at the limit, so its video stays uploadable.
+  const onTimeUp = useEffectEvent(() => {
+    void stopTake();
+  });
+  useEffect(() => {
+    if (phase !== 'recording' || startedAt === null) return undefined;
+    const left = startedAt + MAX_TAKE_SECONDS * 1000 - Date.now();
+    const timer = window.setTimeout(onTimeUp, Math.max(0, left));
+    return () => window.clearTimeout(timer);
+  }, [phase, startedAt]);
+
+  function analysePasted(): void {
+    const text = pasted.trim();
+    if (text === '') {
+      setNote('Paste a transcript first, or load the sample take.');
+      return;
+    }
+    const seconds = parseDuration(duration);
+    const analysis = analyse(text, seconds);
+    if (text === SAMPLE_TAKE) {
+      setSample({ text, analysis });
+      setNote('This is the invented sample take, so it is not saved.');
+      return;
+    }
+    setSample(null);
+    setNote(null);
+    if (isMicWin(analysis)) win.claim();
+    setPasted('');
+    setDuration('');
+    void keep(
+      {
+        recordedAt: new Date().toISOString(),
+        topic,
+        seconds,
+        transcript: text.slice(0, MAX_TAKE_CHARS),
+        ...takeNumbers(analysis),
+      },
+      null,
+    );
+  }
+
+  function openFromList(id: string): void {
+    setOpenId(id);
+    setSample(null);
+    takeView.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const status =
+    phase === 'starting'
+      ? 'Allow the camera and the microphone when the browser asks.'
+      : phase === 'saving'
+        ? 'Saving your take…'
+        : phase === 'recording'
+          ? dictation.supported
+            ? 'Recording. Press the button again to stop.'
+            : 'Recording. This browser makes no live transcript; your video is still saved.'
+          : canRecord
+            ? `Press the ${camera ? 'record button' : 'mic'} and speak for two minutes on “${topic}”.`
+            : 'This browser cannot record or make a transcript. Paste a transcript below.';
 
   return (
     <StudioFrame
       title="Mic Lab"
-      intro="Speak (or paste) a take. It measures your speed, fillers, hedges, India-only phrases and sentence length, and keeps your history in this browser so you can see your progress."
+      intro="Record a take on camera. Your words appear as you speak, your pace shows live against 130 words a minute, and every take is saved to your account with its date and time, so you can watch yourself improve."
     >
-      <Select
-        label="Topic"
-        value={topic}
-        onChange={(event) => setTopic(event.target.value)}
-        options={MIC_TOPICS.map((item) => ({ value: item, label: item }))}
-      />
-
-      <div className="flex flex-wrap items-center gap-4">
-        {dictation.supported && (
-          <button
-            type="button"
-            onClick={toggleMic}
-            aria-pressed={recording}
-            aria-label={recording ? 'Stop recording' : 'Start speaking'}
-            className={cn(
-              'squish inline-grid size-16 shrink-0 place-items-center rounded-full border transition-colors',
-              recording
-                ? 'bg-hard text-on-night border-hard animate-pulse'
-                : 'bg-brand text-on-night border-brand shadow-glow',
-            )}
-          >
-            <Icon name={recording ? 'stop' : 'mic'} filled={recording} className="size-7" />
-          </button>
-        )}
-        <div className="flex min-w-0 flex-col">
-          <span className="font-display text-display leading-none font-semibold tabular-nums">
-            <RecordingClock clock={clock} />
-          </span>
-          <span aria-live="polite" className="text-small text-ink-soft">
-            {dictation.error ??
-              (dictation.supported
-                ? recording
-                  ? dictation.partial !== ''
-                    ? `Hearing: ${dictation.partial.slice(-90)}`
-                    : 'Listening… press again to stop.'
-                  : `Press the mic and speak for two minutes on “${topic}”.`
-                : "Speech-to-text isn't in this browser. Record on your phone, then paste its transcript below.")}
-          </span>
-        </div>
-      </div>
-
-      <Textarea
-        label="Transcript"
-        rows={6}
-        value={transcript}
-        onChange={(event) => setTranscript(event.target.value)}
-        placeholder="Your words appear here as you speak. Or paste a transcript from your phone."
-      />
-      <Input
-        label="Length of the take (m:ss)"
-        value={duration}
-        inputMode="numeric"
-        placeholder="2:00"
-        onChange={(event) => setDuration(event.target.value)}
-        className="max-w-40"
-      />
-      <div className="flex flex-wrap gap-3">
-        <Button onClick={run}>Analyse</Button>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            setTranscript(SAMPLE_TAKE);
-            setDuration(formatClock(SAMPLE_SECONDS));
-            setNote('Sample take loaded. It is invented and full of common slips. Press Analyse.');
-          }}
-        >
-          Load a sample take
-        </Button>
-        <Button variant="quiet" onClick={clear}>
-          Clear
-        </Button>
-      </div>
-      {note !== null && <p className="text-small text-ink-soft">{note}</p>}
-
-      {analysis !== undefined && result !== null && (
-        <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Metric value={String(analysis.score)} label="score / 100" tone={tone} />
-            <Metric
-              value={analysis.wpm === null ? '—' : String(Math.round(analysis.wpm))}
-              label={analysis.wpm === null ? 'add the length for speed' : 'words per minute'}
-              tone={
-                analysis.wpm === null
-                  ? 'plain'
-                  : analysis.wpm >= 115 && analysis.wpm <= 150
-                    ? 'ok'
-                    : analysis.wpm > 170 || analysis.wpm < 95
-                      ? 'no'
-                      : 'meh'
-              }
-            />
-            <Metric
-              value={(analysis.fillersPerMinute ?? analysis.fillersPer100).toFixed(1)}
-              label={
-                analysis.fillersPerMinute === null ? 'fillers per 100 words' : 'fillers per minute'
-              }
-              tone={band(analysis.fillersPerMinute ?? analysis.fillersPer100, 2, 5)}
-            />
-            <Metric
-              value={analysis.hedgesPer100.toFixed(1)}
-              label="hedges per 100 words"
-              tone={band(analysis.hedgesPer100, 3, 6)}
-            />
-            <Metric
-              value={String(analysis.counts.india)}
-              label="India-only phrases"
-              tone={analysis.counts.india > 0 ? 'no' : 'ok'}
-            />
-            <Metric
-              value={
-                analysis.wordsPerSentence === null
-                  ? '—'
-                  : String(Math.round(analysis.wordsPerSentence))
-              }
-              label={
-                analysis.wordsPerSentence === null ? 'no punctuation found' : 'words per sentence'
-              }
-              tone={band(analysis.wordsPerSentence, 16, 22)}
-            />
-            <Metric
-              value={
-                analysis.grade === null ? '—' : String(Math.max(1, Math.round(analysis.grade)))
-              }
-              label="reading grade (lower is clearer)"
-              tone={band(analysis.grade, 8, 11)}
-            />
-            <Metric
-              value={String(analysis.counts.ending)}
-              label="weak endings"
-              tone={analysis.counts.ending > 0 ? 'no' : 'ok'}
-            />
-          </div>
-          <ul aria-label="What the colours mean" className="text-micro flex flex-wrap gap-2">
-            {Object.values(MARK_STYLE).map((style) => (
-              <li key={style.label} className={cn('rounded-pill px-2.5 py-1', style.className)}>
-                {style.label}
-              </li>
-            ))}
-          </ul>
-          <Marked text={result.text} analysis={analysis} />
-          {analysis.repeated.length > 0 && (
-            <p className="text-small">
-              <strong>Workhorse words:</strong> {analysis.repeated.join(' · ')}
-            </p>
-          )}
-          <SimVerdict
-            tone={tone}
-            headline={
-              analysis.score >= 80
-                ? 'Stage ready'
-                : analysis.score >= 60
-                  ? 'Getting there'
-                  : 'Rehearse again'
-            }
-            text={
-              (analysis.fixes.length > 0
-                ? `Next: ${analysis.fixes.slice(0, 2).join(' ')}`
-                : 'Clean take. Record it again tomorrow, standing up.') +
-              (analysis.wpm === null ? ' Add the length of the take to measure your speed.' : '')
-            }
+      <div className="grid gap-4 sm:grid-cols-2 sm:items-end">
+        <Select
+          label="Topic"
+          value={topic}
+          disabled={phase !== 'idle'}
+          onChange={(event) => setTopic(event.target.value)}
+          options={MIC_TOPICS.map((item) => ({ value: item, label: item }))}
+        />
+        {recorder.supported && (
+          <Switch
+            label="Record video"
+            hint="To watch your body language later."
+            checked={cameraWanted}
+            disabled={phase !== 'idle'}
+            onChange={(event) => setCameraWanted(event.target.checked)}
           />
-        </div>
-      )}
+        )}
+      </div>
 
-      {aiEnabled && (
-        <div className="bg-sunken rounded-input flex flex-col gap-3 p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              variant="dark"
-              disabled={coach.busy}
-              onClick={() => {
-                void coach.ask({ mode: 'rewrite', transcript: transcript.trim() });
-              }}
+      <div ref={liveArea} className="flex scroll-mt-20 flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-4">
+          {canRecord && (
+            <button
+              type="button"
+              onClick={() => void (phase === 'recording' ? stopTake() : startTake())}
+              disabled={phase === 'starting' || phase === 'saving'}
+              aria-pressed={phase === 'recording'}
+              aria-label={phase === 'recording' ? 'Stop the take' : 'Start a take'}
+              className={cn(
+                'squish inline-grid size-16 shrink-0 place-items-center rounded-full border transition-colors disabled:opacity-60',
+                phase === 'recording'
+                  ? 'bg-hard text-on-night border-hard'
+                  : 'bg-brand text-on-night border-brand shadow-glow',
+              )}
             >
-              {coach.busy ? 'The coach is writing…' : 'Ask the AI coach for a rewrite'}
-            </Button>
-            {coach.busy && (
-              <Button variant="quiet" onClick={coach.stop}>
-                Stop
-              </Button>
-            )}
+              <Icon
+                name={phase === 'recording' ? 'stop' : camera ? 'video' : 'mic'}
+                filled={phase === 'recording'}
+                className="size-7"
+              />
+            </button>
+          )}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="font-display text-display leading-none font-semibold tabular-nums">
+              <Elapsed startedAt={phase === 'recording' ? startedAt : null} />
+            </span>
+            <span aria-live="polite" className="text-small text-ink-soft">
+              {status}
+            </span>
           </div>
-          <p className="text-small text-ink-soft">
-            Sends this transcript to the AI model you picked for Pip. You get a plain-English
-            rewrite, three fixes, one strength and a drill for tomorrow.
+        </div>
+
+        {(recorder.error ?? dictation.error) !== null && (
+          <p role="alert" className="text-small text-hard">
+            {recorder.error ?? dictation.error}
+            {camera && recorder.error === null
+              ? ' If this phone cannot make a transcript while it films, your video is still saved: type what you said after the take, or turn the video off for a live transcript.'
+              : ''}
           </p>
-          {coach.error !== null && <p className="text-small text-hard">{coach.error}</p>}
-          {coach.text !== '' && (
-            <p
-              aria-live="polite"
-              className="bg-surface border-line rounded-input text-body border p-4 whitespace-pre-wrap"
-            >
-              {coach.text}
-            </p>
-          )}
+        )}
+
+        {live && (
+          <div className={cn('grid gap-5', camera && 'md:grid-cols-2 md:items-start')}>
+            {camera && <CameraPreview stream={recorder.stream} startedAt={startedAt} />}
+            <div className="flex min-w-0 flex-col gap-5">
+              {phase === 'recording' && startedAt !== null && (
+                <PaceMeter words={countWords(liveText)} samples={samples} startedAt={startedAt} />
+              )}
+              <div className="flex flex-col gap-1">
+                <p className="text-small font-semibold">Live transcript</p>
+                <p
+                  aria-live="polite"
+                  className="bg-sunken rounded-input text-body min-h-24 p-4 leading-relaxed break-words"
+                >
+                  {phrases.length === 0 && dictation.partial === '' ? (
+                    <span className="text-ink-faint">
+                      {dictation.supported
+                        ? 'Start speaking. Your words appear here as you talk.'
+                        : 'No live transcript in this browser. You can type what you said after the take.'}
+                    </span>
+                  ) : (
+                    <>
+                      {joinHeard(phrases, '')}{' '}
+                      <span className="text-ink-faint">{dictation.partial}</span>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+        {camera && phase === 'starting' && (
+          <CameraPreview stream={recorder.stream} startedAt={null} />
+        )}
+      </div>
+
+      {note !== null && <p className="text-small text-ink-soft">{note}</p>}
+      {library.error !== null && <p className="text-small text-hard">{library.error}</p>}
+
+      {unsaved !== null && (
+        <div className="bg-hard-soft rounded-input flex flex-col gap-2 p-4">
+          <p className="text-small">
+            <strong>This take is not saved yet.</strong> It is still in this page. Save it again
+            before you leave.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button size="sm" onClick={() => void keep(unsaved.input, unsaved.recording)}>
+              Save again
+            </Button>
+          </div>
         </div>
       )}
 
-      {takes.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <h3 className="text-heading">Your takes</h3>
-          <div className="border-line rounded-input overflow-x-auto border">
-            <table className="text-small w-full text-left">
-              <thead className="bg-sunken text-ink-soft">
-                <tr>
-                  {['Take', 'Date', 'Words', 'WPM', 'Fillers/min', 'Score'].map((head) => (
-                    <th
-                      key={head}
-                      scope="col"
-                      className="px-3 py-2 font-semibold whitespace-nowrap"
-                    >
-                      {head}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-line divide-y">
-                {shown.map((take) => {
-                  if (take === undefined) return null;
-                  const index = takes.indexOf(take);
-                  return (
-                    <tr key={`${index}-${take.day}`}>
-                      <td className="px-3 py-2">{index === 0 ? 'Baseline' : `#${index + 1}`}</td>
-                      <td className="px-3 py-2 whitespace-nowrap">{take.day}</td>
-                      <td className="px-3 py-2">{take.words}</td>
-                      <td className="px-3 py-2">
-                        {take.wpm === null ? '—' : Math.round(take.wpm)}
-                      </td>
-                      <td className="px-3 py-2">
-                        {take.fillersPerMinute === null ? '—' : take.fillersPerMinute.toFixed(1)}
-                      </td>
-                      <td className="px-3 py-2 font-semibold">{take.score}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          {first !== undefined && last !== undefined && takes.length > 1 && (
-            <p className="text-small text-ink-soft">
-              Since your baseline: score {last.score - first.score >= 0 ? '+' : ''}
-              {last.score - first.score}
-              {first.wpm !== null && last.wpm !== null
-                ? `, speed ${Math.round(first.wpm)} → ${Math.round(last.wpm)} wpm`
-                : ''}
-              .
-            </p>
-          )}
-          <div>
+      <div ref={takeView} className="scroll-mt-24">
+        {openTake !== null && (
+          <TakeView
+            take={openTake}
+            takes={library.takes}
+            localVideo={localVideos[openTake.id] ?? null}
+            upload={uploads[openTake.id] ?? null}
+            aiEnabled={aiEnabled}
+            onRetryUpload={() => {
+              const recording = localVideos[openTake.id];
+              if (recording !== undefined) void upload(openTake.id, recording);
+            }}
+            onChange={library.change}
+            onRemove={async (id) => {
+              const removed = await library.remove(id);
+              if (removed) setOpenId(null);
+              return removed;
+            }}
+          />
+        )}
+        {sample !== null && <TakeResults text={sample.text} analysis={sample.analysis} />}
+      </div>
+
+      <details className="border-line rounded-input border p-4">
+        <summary className="text-small cursor-pointer font-semibold">
+          No mic here? Paste a transcript instead
+        </summary>
+        <div className="mt-4 flex flex-col gap-3">
+          <Textarea
+            label="Transcript"
+            rows={5}
+            maxLength={MAX_TAKE_CHARS}
+            value={pasted}
+            onChange={(event) => setPasted(event.target.value)}
+            placeholder="Paste what you said, for example from your phone's voice notes."
+          />
+          <Input
+            label="Length of the take (m:ss)"
+            value={duration}
+            inputMode="numeric"
+            placeholder="2:00"
+            onChange={(event) => setDuration(event.target.value)}
+            className="max-w-40"
+          />
+          <div className="flex flex-wrap gap-3">
+            <Button variant="secondary" onClick={analysePasted}>
+              Analyse
+            </Button>
             <Button
               variant="quiet"
               onClick={() => {
-                if (!wipeArmed) {
-                  setWipeArmed(true);
-                  return;
-                }
-                setTakes([]);
-                setWipeArmed(false);
+                setPasted(SAMPLE_TAKE);
+                setDuration(formatClock(SAMPLE_SECONDS));
+                setNote(
+                  'Sample take loaded. It is invented and full of common slips. Press Analyse.',
+                );
               }}
             >
-              {wipeArmed ? 'Press again to delete every saved take' : 'Clear history'}
+              Load a sample take
             </Button>
           </div>
         </div>
+      </details>
+
+      {library.status === 'loading' && (
+        <p className="text-small text-ink-soft">Loading your takes…</p>
+      )}
+      {library.status === 'signed-out' && (
+        <p className="text-small text-hard">Sign in again to see and save your takes.</p>
+      )}
+      {library.takes.length > 0 && (
+        <TakeList
+          takes={library.takes}
+          openId={openId}
+          onOpen={openFromList}
+          more={library.more}
+          onLoadMore={() => void library.loadMore()}
+        />
       )}
 
       <p className="text-micro text-ink-faint">
-        Speech-to-text runs in your browser. Chrome and Edge send the sound to their maker&apos;s
-        speech service to turn it into text; this app gets only the text. It often drops “um”, so
-        compare yourself with yourself, week after week.
+        Your videos and transcripts are saved in your account, in the course&apos;s private storage;
+        only you can open them. Speech-to-text runs in your browser: Chrome and Edge send the sound
+        to their maker&apos;s speech service to make the text. It often drops “um”, so compare
+        yourself with yourself, week after week.
       </p>
       <WinLine won={win.won} target={ROOM?.win.target ?? ''} error={win.error} />
     </StudioFrame>
   );
-}
-
-/** The clock of the take: it ticks while the learner records. */
-function RecordingClock({ clock }: { clock: { startedAt: number | null; seconds: number } }) {
-  const now = useClock(clock.startedAt !== null);
-  const live = clock.startedAt === null ? 0 : Math.max(0, (now - clock.startedAt) / 1000);
-  return <>{formatClock(clock.seconds + live)}</>;
 }
