@@ -120,6 +120,7 @@ The recovery steps, the rules for a bulk write and the quarterly restore test ar
 
 - Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) set in `next.config.ts`; `X-Powered-By` removed.
 - `Permissions-Policy` lets only this site's own pages ask for the camera and the microphone (`camera=(self), microphone=(self)`). The Spotlight studio records takes with them. The browser still asks the learner first, and no embedded frame can ask. Geolocation stays off. See ADR-0022.
+- The sound of each Mic Lab take is kept in the bucket under the learner's uid, and the server sends it to OpenRouter's speech-to-text endpoint to write the transcript. Only a signed-in learner can start a transcript, for a take in their own folder, and each learner is limited to 30 in 10 minutes. OpenRouter passes the sound to the model's provider (ElevenLabs, or the Whisper host as a fallback); the app keeps nothing there. See ADR-0023.
 - The app validates environment configuration at startup. A missing required variable fails the revision instead of serving broken responses.
 - Secrets come from Secret Manager at runtime, never from build args (visible in `docker history`) and never from `NEXT_PUBLIC_*` (shipped to every browser).
 - Every module in `services/` starts with `import 'server-only'`, so a Client Component importing the data layer is a build failure rather than an SDK in a browser bundle.

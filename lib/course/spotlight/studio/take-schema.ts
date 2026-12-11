@@ -15,6 +15,12 @@ import {
   MAX_TAKE_SECONDS,
 } from '@/lib/course/spotlight/studio/takes';
 
+/**
+ * The sources a browser may name. Only the server writes `recording`, when
+ * its speech-to-text model made the text (ADR-0023).
+ */
+const browserSourceSchema = z.enum(['live', 'typed']);
+
 /** The numbers the analysis gives a take. The browser measures them; they are practice data. */
 export const takeNumbersSchema = z.object({
   words: z.number().int().min(0).max(5_000),
@@ -46,20 +52,24 @@ export const newTakeSchema = takeNumbersSchema
       .min(0)
       .max(MAX_TAKE_SECONDS + 60),
     transcript: z.string().trim().max(MAX_TAKE_CHARS),
+    // Optional: a page loaded before ADR-0023 saves takes without it.
+    transcriptSource: browserSourceSchema.optional(),
   })
   .strict();
 
 /**
  * The body of `PATCH /api/spotlight/takes/<id>`: the coach's feedback, the
- * follow-up conversation, or a transcript the learner added later with its
- * numbers. Every field is optional; at least one is needed.
+ * follow-up conversation, or a transcript the learner typed, with its numbers. Every field is optional; at least one is needed.
  */
 export const takePatchSchema = z
   .object({
     feedback: z.string().trim().min(1).max(MAX_FEEDBACK_CHARS).nullable(),
     chat: z.array(chatTurnSchema).max(MAX_STORED_CHAT),
     analysis: takeNumbersSchema
-      .extend({ transcript: z.string().trim().min(1).max(MAX_TAKE_CHARS) })
+      .extend({
+        transcript: z.string().trim().min(1).max(MAX_TAKE_CHARS),
+        transcriptSource: browserSourceSchema.optional(),
+      })
       .strict(),
   })
   .partial()

@@ -73,6 +73,8 @@ The rooms use the browser's speech-to-text and voice, and keep their practice in
 
 The Mic Lab is different. It records a take on video, shows the transcript and the pace live, and saves every take to the learner's account: the document at `notebooks/{uid}/takes/{id}` and the video in the bucket. The AI coach gives feedback on a take, compares it with up to three earlier takes, and answers follow-up questions. See [ADR-0022](../../../docs/adr/0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md).
 
+Each take also keeps its sound, in `take-audio/`. A take without video plays it back. When a take stops, the server sends the sound to a speech-to-text model through OpenRouter, and the take's transcript, pace and score come from that text. The live transcript is a preview only. A chime plays when the mic starts to hear. See [ADR-0023](../../../docs/adr/0023-transcribe-mic-lab-takes-from-their-recording.md).
+
 ## Rules for content
 
 1. Every lesson has at least one check and at least one practice step. A check is `choice`, `match` or `order`, as in the GCP course.

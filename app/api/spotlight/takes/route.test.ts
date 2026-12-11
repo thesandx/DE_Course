@@ -32,7 +32,9 @@ const TAKE: SavedTake = {
   hedgesPer100: 0,
   indiaPhrases: 0,
   score: 70,
+  transcriptSource: 'live',
   video: null,
+  audio: null,
   feedback: null,
   chat: [],
 };
@@ -45,6 +47,27 @@ const updateTake = vi.fn();
 const removeTake = vi.fn();
 const saveTakeVideo = vi.fn();
 const takeVideoUrl = vi.fn();
+const saveTakeAudio = vi.fn();
+const takeAudioUrl = vi.fn();
+const transcribeTake = vi.fn();
+
+const errors = vi.hoisted(() => {
+  class TakeHasNoAudioError extends Error {
+    constructor() {
+      super('This take has no recording of its sound in your account.');
+      this.name = 'TakeHasNoAudioError';
+    }
+  }
+  class AssistantError extends Error {
+    readonly reason: string;
+    constructor(reason: string, detail: string) {
+      super(detail);
+      this.name = 'AssistantError';
+      this.reason = reason;
+    }
+  }
+  return { TakeHasNoAudioError, AssistantError };
+});
 
 vi.mock('@/services/auth.service', () => ({
   requireUser: () => requireUser(),
@@ -57,12 +80,19 @@ vi.mock('@/services/take.service', () => ({
   removeTake: (...args: unknown[]) => removeTake(...args),
   saveTakeVideo: (...args: unknown[]) => saveTakeVideo(...args),
   takeVideoUrl: (...args: unknown[]) => takeVideoUrl(...args),
+  saveTakeAudio: (...args: unknown[]) => saveTakeAudio(...args),
+  takeAudioUrl: (...args: unknown[]) => takeAudioUrl(...args),
+  transcribeTake: (...args: unknown[]) => transcribeTake(...args),
+  TakeHasNoAudioError: errors.TakeHasNoAudioError,
 }));
+vi.mock('@/services/openrouter.service', () => ({ AssistantError: errors.AssistantError }));
 vi.mock('@/lib/logger', () => ({ logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn() } }));
 
 const takes = await import('./route');
 const one = await import('./[id]/route');
 const video = await import('./[id]/video/route');
+const audio = await import('./[id]/audio/route');
+const transcribe = await import('./[id]/transcribe/route');
 
 const context = (id = ID) => ({ params: Promise.resolve({ id }) });
 const url = (path = '') => `http://localhost/api/spotlight/takes${path}`;
@@ -101,6 +131,12 @@ describe('the takes routes', () => {
     removeTake.mockResolvedValue(undefined);
     saveTakeVideo.mockResolvedValue({ ...TAKE, video: { type: 'video/webm', bytes: 8 } });
     takeVideoUrl.mockResolvedValue('https://storage.example/signed');
+    saveTakeAudio.mockResolvedValue({ ...TAKE, audio: { type: 'audio/webm', bytes: 8 } });
+    takeAudioUrl.mockResolvedValue('https://storage.example/signed-audio');
+    transcribeTake.mockResolvedValue({
+      take: { ...TAKE, transcript: 'Um, I build data platforms.', transcriptSource: 'recording' },
+      heard: true,
+    });
   });
 
   it("lists the session's own takes, with a checked cursor", async () => {
@@ -129,7 +165,11 @@ describe('the takes routes', () => {
     );
     expect((await one.DELETE(new Request(url(`/${ID}`)), context())).status).toBe(401);
     expect((await video.GET(new Request(url(`/${ID}/video`)), context())).status).toBe(401);
+    expect((await audio.GET(new Request(url(`/${ID}/audio`)), context())).status).toBe(401);
+    const post = new Request(url(`/${ID}/transcribe`), { method: 'POST' });
+    expect((await transcribe.POST(post, context())).status).toBe(401);
     expect(createTake).not.toHaveBeenCalled();
+    expect(transcribeTake).not.toHaveBeenCalled();
   });
 
   it('saves feedback on a take, and answers 404 for a take that is not yours', async () => {
@@ -170,5 +210,58 @@ describe('the takes routes', () => {
     expect((await video.GET(new Request(url(`/${ID}/video`)), context())).status).toBe(404);
     takeVideoUrl.mockRejectedValue(notFound());
     expect((await video.GET(new Request(url(`/${ID}/video`)), context())).status).toBe(404);
+  });
+
+  it('stores the sound of a take, and refuses another type or a rejected file', async () => {
+    const put = (type: string) =>
+      new Request(url(`/${ID}/audio`), {
+        method: 'PUT',
+        headers: { 'Content-Type': type },
+        body: WEBM,
+      });
+    const response = await audio.PUT(put('audio/webm;codecs=opus'), context());
+    expect(response.status).toBe(200);
+    expect(saveTakeAudio).toHaveBeenCalledWith(USER.uid, ID, expect.any(Uint8Array), 'audio/webm');
+    expect((await audio.PUT(put('audio/wav'), context())).status).toBe(415);
+    expect((await audio.PUT(put('video/webm'), context())).status).toBe(415);
+    saveTakeAudio.mockRejectedValue(new UploadRejectedError('That is not a WebM recording.'));
+    expect((await audio.PUT(put('audio/webm'), context())).status).toBe(400);
+    expect((await audio.PUT(put('audio/webm'), context('a/b'))).status).toBe(404);
+  });
+
+  it('plays the sound through a short-lived signed URL', async () => {
+    const response = await audio.GET(new Request(url(`/${ID}/audio`)), context());
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe('https://storage.example/signed-audio');
+    takeAudioUrl.mockResolvedValue(null);
+    expect((await audio.GET(new Request(url(`/${ID}/audio`)), context())).status).toBe(404);
+  });
+
+  it("makes a take's transcript from its stored sound, for the session's own take", async () => {
+    const post = () => new Request(url(`/${ID}/transcribe`), { method: 'POST' });
+    const response = await transcribe.POST(post(), context());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      heard: true,
+      take: { transcriptSource: 'recording' },
+    });
+    expect(transcribeTake).toHaveBeenCalledWith(USER.uid, ID, expect.any(AbortSignal));
+    expect((await transcribe.POST(post(), context('../x'))).status).toBe(404);
+  });
+
+  it.each([
+    [new errors.TakeHasNoAudioError(), 409],
+    [new errors.AssistantError('model_blocked', 'banned'), 503],
+    [new errors.AssistantError('out_of_credits', 'empty'), 402],
+    [new errors.AssistantError('upstream', 'timeout'), 502],
+  ])('answers %s with %i, and keeps the take as it was', async (error, status) => {
+    transcribeTake.mockRejectedValue(error);
+    const response = await transcribe.POST(
+      new Request(url(`/${ID}/transcribe`), { method: 'POST' }),
+      context(),
+    );
+    expect(response.status).toBe(status);
+    const body = (await response.json()) as { message: string };
+    expect(body.message).not.toContain('banned');
   });
 });

@@ -1,6 +1,6 @@
 # ADR-0021: Practise speaking with the browser's speech tools and an AI coach
 
-- **Status:** Accepted. The Mic Lab's takes are superseded by [ADR-0022](./0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md).
+- **Status:** Accepted. The Mic Lab's takes are superseded by [ADR-0022](./0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md). Option B is chosen for the Mic Lab by [ADR-0023](./0023-transcribe-mic-lab-takes-from-their-recording.md).
 - **Date:** 2026-12-11
 - **Deciders:** repository owner
 

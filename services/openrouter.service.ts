@@ -11,14 +11,16 @@ import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
 
 /**
- * OpenRouter, for the AI doubt assistant. One call: stream a chat answer.
+ * OpenRouter, for the AI doubt assistant and the Spotlight studio. Two calls:
+ * stream a chat answer, and turn a recording into text.
  *
  * The key never leaves this file. It is read from `env` (Secret Manager in
  * production), sent in the `Authorization` header, and never logged. The
- * browser talks only to `POST /api/assistant`, never to OpenRouter.
+ * browser talks only to the app's own routes, never to OpenRouter.
  */
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+const TRANSCRIBE_ENDPOINT = 'https://openrouter.ai/api/v1/audio/transcriptions';
 
 /** The whole answer must arrive within this. A stuck model must not hold a Cloud Run request. */
 const ANSWER_TIMEOUT_MS = 90_000;
@@ -210,4 +212,123 @@ export async function streamAnswer(
       void reader.cancel();
     },
   });
+}
+
+/**
+ * The speech-to-text models for a Mic Lab take, tried in order (ADR-0023).
+ *
+ * ElevenLabs Scribe v2 writes what was said word for word, "um" and "uh"
+ * included, which the filler count needs. About $0.22 an hour of audio, so a
+ * two-minute take costs under one US cent (OpenRouter pricing, 2026-12).
+ *
+ * Whisper Large v3 Turbo is the fallback when the first model is refused or
+ * fails: it is cheaper, and it tends to leave fillers out, so a prompt that is
+ * full of them asks it to keep them.
+ */
+export const TRANSCRIBE_MODELS = [
+  { model: 'elevenlabs/scribe-v2', prompt: null },
+  {
+    model: 'openai/whisper-large-v3-turbo',
+    prompt: 'Um, so, uh, I was, like, you know, thinking about it. Hmm, okay.',
+  },
+] as const;
+
+/** OpenRouter's providers stop at 60 seconds; a little more covers the upload. Per model. */
+export const TRANSCRIBE_TIMEOUT_MS = 65_000;
+
+/** The `format` OpenRouter wants for each recording type the Mic Lab sends. */
+export type SpeechFormat = 'webm' | 'm4a' | 'ogg';
+
+export interface Transcript {
+  text: string;
+  /** The model that made the text. */
+  model: string;
+}
+
+/** The text of OpenRouter's transcription answer, or null when it has none. */
+export function textFromTranscription(body: unknown): string | null {
+  if (typeof body !== 'object' || body === null || !('text' in body)) return null;
+  return typeof body.text === 'string' ? body.text : null;
+}
+
+async function transcribeWith(
+  choice: (typeof TRANSCRIBE_MODELS)[number],
+  data: string,
+  format: SpeechFormat,
+  signal: AbortSignal,
+): Promise<Transcript> {
+  let response: Response;
+  try {
+    response = await fetch(TRANSCRIBE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.openrouterApiKey}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': env.appUrl,
+        'X-Title': env.appName,
+      },
+      body: JSON.stringify({
+        model: choice.model,
+        input_audio: { data, format },
+        language: 'en',
+        temperature: 0,
+        ...(choice.prompt !== null && { prompt: choice.prompt }),
+      }),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS)]),
+    });
+  } catch (error) {
+    // The learner left: stop. A timeout or a dropped connection: the next model may answer.
+    if (signal.aborted) throw error;
+    throw new AssistantError(
+      'upstream',
+      `OpenRouter transcription with ${choice.model} failed: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new AssistantError(
+      failureFor(response.status),
+      `OpenRouter transcription with ${choice.model} answered ${response.status}: ${detail.slice(0, 300)}`,
+    );
+  }
+  const text = textFromTranscription(await response.json().catch(() => null));
+  if (text === null) {
+    throw new AssistantError(
+      'upstream',
+      `OpenRouter transcription with ${choice.model} had no text`,
+    );
+  }
+  return { text, model: choice.model };
+}
+
+/**
+ * Turns a recording into text with a speech-to-text model. The audio goes to
+ * OpenRouter as base64, and nothing is stored. Tries the next model when one
+ * is refused, busy or fails; a missing key or an empty balance stops at once,
+ * because the next model would meet the same answer.
+ */
+export async function transcribeSpeech(
+  audio: Uint8Array,
+  format: SpeechFormat,
+  signal: AbortSignal,
+): Promise<Transcript> {
+  if (env.openrouterApiKey === '') {
+    throw new AssistantError('not_configured', 'OPENROUTER_API_KEY is not set');
+  }
+  const data = Buffer.from(audio.buffer, audio.byteOffset, audio.byteLength).toString('base64');
+  let last: AssistantError | null = null;
+  for (const choice of TRANSCRIBE_MODELS) {
+    try {
+      return await transcribeWith(choice, data, format, signal);
+    } catch (error) {
+      if (!(error instanceof AssistantError)) throw error;
+      if (error.reason === 'not_configured' || error.reason === 'out_of_credits') throw error;
+      logger.warn('A speech-to-text model failed; trying the next one', {
+        model: choice.model,
+        detail: error.message,
+      });
+      last = error;
+    }
+  }
+  throw last ?? new AssistantError('upstream', 'No speech-to-text model answered');
 }

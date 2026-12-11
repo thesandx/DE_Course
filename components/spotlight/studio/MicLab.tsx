@@ -9,11 +9,12 @@ import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
 import { Textarea } from '@/components/ui/Textarea';
 import { useClock } from '@/hooks/useClock';
+import { useCues } from '@/hooks/useCues';
 import { useDictation } from '@/hooks/useDictation';
 import { useStoredValue } from '@/hooks/useStoredValue';
 import { useStudioWin } from '@/hooks/useStudioWin';
 import { useTakeLibrary } from '@/hooks/useTakeLibrary';
-import { type Recording, useTakeRecorder } from '@/hooks/useTakeRecorder';
+import { type Recording, type TakeRecordings, useTakeRecorder } from '@/hooks/useTakeRecorder';
 import { getRoom } from '@/lib/course/spotlight/rooms';
 import {
   analyse,
@@ -41,7 +42,7 @@ import { PaceMeter } from './PaceMeter';
 import { StudioFrame, WinLine } from './StudioFrame';
 import { TakeList } from './TakeList';
 import { TakeResults } from './TakeResults';
-import { TakeView, type UploadState } from './TakeView';
+import { type MediaState, TakeView } from './TakeView';
 
 export interface MicLabProps {
   /** True when the learner already earned the room's win. */
@@ -55,18 +56,22 @@ const CAMERA_KEY = 'spotlight.mic.camera';
 
 type Phase = 'idle' | 'starting' | 'recording' | 'saving';
 
+/**
+ * The chime waits for the live transcript to hear the microphone, but never
+ * longer than this: the recording already runs, so nothing said is lost.
+ */
+const READY_WAIT_MS = 1_500;
+
 /** A take the server did not accept yet, kept in the page so nothing is lost. */
 interface Unsaved {
   input: NewTake;
-  recording: Recording | null;
+  recordings: TakeRecordings;
 }
+
+const NO_RECORDINGS: TakeRecordings = { video: null, audio: null };
 
 function parseFlag(value: unknown): boolean | undefined {
   return typeof value === 'boolean' ? value : undefined;
-}
-
-function without<T>(record: Readonly<Record<string, T>>, key: string): Record<string, T> {
-  return Object.fromEntries(Object.entries(record).filter(([name]) => name !== key));
 }
 
 /** The clock of the take: it ticks while the learner records. */
@@ -74,6 +79,26 @@ function Elapsed({ startedAt }: { startedAt: number | null }) {
   const now = useClock(startedAt !== null);
   const seconds = startedAt === null || now === 0 ? 0 : Math.max(0, (now - startedAt) / 1000);
   return <>{formatClock(seconds)}</>;
+}
+
+/** The "listening" light beside the clock: amber while the mic starts, green once it hears. */
+function ListeningBadge({ phase }: { phase: Phase }) {
+  if (phase !== 'starting' && phase !== 'recording') return null;
+  const ready = phase === 'recording';
+  return (
+    <span
+      className={cn(
+        'rounded-pill text-micro inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold',
+        ready ? 'bg-easy-soft text-easy' : 'bg-medium-soft text-medium',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={cn('size-2 animate-pulse rounded-full', ready ? 'bg-easy' : 'bg-medium')}
+      />
+      {ready ? 'Listening' : 'Starting the mic'}
+    </span>
+  );
 }
 
 /** The camera while recording, mirrored like a mirror, with a recording badge. */
@@ -121,6 +146,7 @@ function CameraPreview({
 export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const dictation = useDictation();
   const recorder = useTakeRecorder();
+  const cues = useCues();
   const library = useTakeLibrary();
   const win = useStudioWin(ROOM?.win.id ?? 'mic-80', alreadyWon);
   const [cameraWanted, setCameraWanted] = useStoredValue(CAMERA_KEY, parseFlag, true);
@@ -129,8 +155,8 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [phrases, setPhrases] = useState<HeardPhrase[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [localVideos, setLocalVideos] = useState<Record<string, Recording>>({});
-  const [uploads, setUploads] = useState<Record<string, UploadState>>({});
+  const [localMedia, setLocalMedia] = useState<Record<string, TakeRecordings>>({});
+  const [media, setMedia] = useState<Record<string, MediaState>>({});
   const [unsaved, setUnsaved] = useState<Unsaved | null>(null);
   const [pasted, setPasted] = useState('');
   const [duration, setDuration] = useState('');
@@ -138,10 +164,12 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const [note, setNote] = useState<string | null>(null);
   const takeView = useRef<HTMLDivElement | null>(null);
   const liveArea = useRef<HTMLDivElement | null>(null);
+  // The take that is starting: its chime plays once, when the mic is live.
+  const pendingStart = useRef<number | null>(null);
 
   const camera = cameraWanted && recorder.supported;
-  const canRecord = camera || dictation.supported;
-  const live = phase === 'recording' || phase === 'saving';
+  const canRecord = recorder.supported || dictation.supported;
+  const live = phase === 'starting' || phase === 'recording' || phase === 'saving';
   const liveText = joinHeard(phrases, dictation.partial);
   const samples = useMemo(
     () => (startedAt === null ? [] : phraseSamples(startedAt, phrases)),
@@ -154,61 +182,111 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
     setPhrases((current) => [...current, { at, text }]);
   }, []);
 
-  async function upload(id: string, recording: Recording): Promise<void> {
-    setUploads((current) => ({ ...current, [id]: 'uploading' }));
-    const stored = await library.uploadVideo(id, recording.blob, recording.type);
-    setUploads((current) =>
-      stored ? without(current, id) : { ...current, [id]: 'failed' as const },
-    );
+  function mark(id: string, change: MediaState): void {
+    setMedia((current) => ({ ...current, [id]: { ...current[id], ...change } }));
   }
 
-  async function keep(input: NewTake, recording: Recording | null): Promise<void> {
-    if (recording === null && input.transcript === '') {
+  async function sendVideo(id: string, video: Recording): Promise<void> {
+    mark(id, { video: 'uploading' });
+    const stored = await library.uploadVideo(id, video.blob, video.type);
+    mark(id, { video: stored ? null : 'failed' });
+  }
+
+  /** Makes the take's transcript from its stored sound. The take keeps its text on a failure. */
+  async function makeTranscript(id: string): Promise<void> {
+    mark(id, { transcript: 'working' });
+    const result = await library.transcribe(id);
+    if (result.kind === 'error') {
+      mark(id, { transcript: 'failed' });
+      setNote(result.message);
+      return;
+    }
+    mark(id, { transcript: null });
+    if (!result.heard) {
+      setNote('The speech-to-text model heard no words in this take. The live transcript is kept.');
+      return;
+    }
+    if (isMicWin(analyse(result.take.transcript, result.take.seconds))) win.claim();
+  }
+
+  async function sendAudio(id: string, audio: Recording): Promise<void> {
+    // The transcript banner shows from the upload on: the text comes right after it.
+    mark(id, { audio: 'uploading', ...(aiEnabled && { transcript: 'working' as const }) });
+    const stored = await library.uploadAudio(id, audio.blob, audio.type);
+    mark(id, stored ? { audio: null } : { audio: 'failed', transcript: null });
+    if (stored && aiEnabled) await makeTranscript(id);
+  }
+
+  /**
+   * Saves a take with its live (or typed) transcript, then sends its sound and
+   * its video. The sound's transcript replaces the live one when it is ready.
+   */
+  async function keep(input: NewTake, recordings: TakeRecordings): Promise<void> {
+    const { video, audio } = recordings;
+    if (video === null && audio === null && input.transcript === '') {
       setNote('Nothing was heard or recorded. Press the mic and speak again.');
       return;
     }
     const saved = await library.save(input);
     if (saved === null) {
-      setUnsaved({ input, recording });
+      setUnsaved({ input, recordings });
       return;
     }
     setUnsaved(null);
     setOpenId(saved.id);
-    if (recording !== null) {
-      setLocalVideos((current) => ({ ...current, [saved.id]: recording }));
-      await upload(saved.id, recording);
-    }
+    if (video === null && audio === null) return;
+    setLocalMedia((current) => ({ ...current, [saved.id]: recordings }));
+    // Not awaited: the learner can read the take, or start the next one, meanwhile.
+    if (audio !== null) void sendAudio(saved.id, audio);
+    if (video !== null) void sendVideo(saved.id, video);
+  }
+
+  /** The mic is live: start the clock, play the chime and bring the take into view. */
+  function goLive(take: number): void {
+    if (pendingStart.current !== take) return;
+    pendingStart.current = null;
+    setStartedAt(Date.now());
+    setPhase('recording');
+    cues.start();
+    // On a phone, bring the camera, the pace and the transcript into view together.
+    liveArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   async function startTake(): Promise<void> {
     if (phase !== 'idle') return;
+    // Phones play sound only from a tap, so the chime's output opens now.
+    cues.prime();
     setNote(null);
     setSample(null);
     setPhrases([]);
+    setPhase('starting');
     let track: MediaStreamTrack | undefined;
-    if (camera) {
-      setPhase('starting');
-      const stream = await recorder.start();
+    if (recorder.supported) {
+      const stream = await recorder.start({ video: camera });
       if (stream === null) {
         setPhase('idle');
         return;
       }
       track = stream.getAudioTracks()[0];
     }
-    setStartedAt(Date.now());
-    if (dictation.supported) dictation.start(appendFinal, track);
-    setPhase('recording');
-    // On a phone, bring the camera, the pace and the transcript into view together.
-    liveArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const take = Date.now();
+    pendingStart.current = take;
+    if (dictation.supported) {
+      dictation.start(appendFinal, track, () => goLive(take));
+      window.setTimeout(() => goLive(take), READY_WAIT_MS);
+    } else {
+      goLive(take);
+    }
   }
 
   async function stopTake(): Promise<void> {
     if (phase !== 'recording' || startedAt === null) return;
     setPhase('saving');
     dictation.stop();
+    cues.stop();
     const seconds = Math.min(MAX_TAKE_SECONDS + 30, (Date.now() - startedAt) / 1000);
     const transcript = liveText.trim().slice(0, MAX_TAKE_CHARS);
-    const recording = camera ? await recorder.stop() : null;
+    const recordings = recorder.supported ? await recorder.stop() : NO_RECORDINGS;
     const analysis = transcript === '' ? null : analyse(transcript, seconds);
     if (analysis !== null && isMicWin(analysis)) win.claim();
     await keep(
@@ -217,9 +295,10 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
         topic,
         seconds,
         transcript,
+        transcriptSource: 'live',
         ...takeNumbers(analysis),
       },
-      recording,
+      recordings,
     );
     setStartedAt(null);
     setPhase('idle');
@@ -260,9 +339,10 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
         topic,
         seconds,
         transcript: text.slice(0, MAX_TAKE_CHARS),
+        transcriptSource: 'typed',
         ...takeNumbers(analysis),
       },
-      null,
+      NO_RECORDINGS,
     );
   }
 
@@ -274,13 +354,13 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
 
   const status =
     phase === 'starting'
-      ? 'Allow the camera and the microphone when the browser asks.'
+      ? 'Starting the mic. Speak after the chime.'
       : phase === 'saving'
         ? 'Saving your take…'
         : phase === 'recording'
           ? dictation.supported
-            ? 'Recording. Press the button again to stop.'
-            : 'Recording. This browser makes no live transcript; your video is still saved.'
+            ? 'Listening. Speak now, and press the button again to stop.'
+            : 'Recording. This browser shows no live transcript; the full one comes when you stop.'
           : canRecord
             ? `Press the ${camera ? 'record button' : 'mic'} and speak for two minutes on “${topic}”.`
             : 'This browser cannot record or make a transcript. Paste a transcript below.';
@@ -288,7 +368,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   return (
     <StudioFrame
       title="Mic Lab"
-      intro="Record a take on camera. Your words appear as you speak, your pace shows live against 130 words a minute, and every take is saved to your account with its date and time, so you can watch yourself improve."
+      intro="Record a take on camera or with the mic. Your pace shows live against 130 words a minute. When you stop, the full transcript is written from your recording, and the take is saved to your account with its date and time, so you can watch and listen to yourself improve."
     >
       <div className="grid gap-4 sm:grid-cols-2 sm:items-end">
         <Select
@@ -315,7 +395,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
             <button
               type="button"
               onClick={() => void (phase === 'recording' ? stopTake() : startTake())}
-              disabled={phase === 'starting' || phase === 'saving'}
+              disabled={phase !== 'idle' && phase !== 'recording'}
               aria-pressed={phase === 'recording'}
               aria-label={phase === 'recording' ? 'Stop the take' : 'Start a take'}
               className={cn(
@@ -332,9 +412,12 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
               />
             </button>
           )}
-          <div className="flex min-w-0 flex-1 flex-col">
-            <span className="font-display text-display leading-none font-semibold tabular-nums">
-              <Elapsed startedAt={phase === 'recording' ? startedAt : null} />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="flex flex-wrap items-center gap-3">
+              <span className="font-display text-display leading-none font-semibold tabular-nums">
+                <Elapsed startedAt={phase === 'recording' ? startedAt : null} />
+              </span>
+              <ListeningBadge phase={phase} />
             </span>
             <span aria-live="polite" className="text-small text-ink-soft">
               {status}
@@ -345,21 +428,29 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
         {(recorder.error ?? dictation.error) !== null && (
           <p role="alert" className="text-small text-hard">
             {recorder.error ?? dictation.error}
-            {camera && recorder.error === null
-              ? ' If this phone cannot make a transcript while it films, your video is still saved: type what you said after the take, or turn the video off for a live transcript.'
+            {recorder.error === null && aiEnabled
+              ? ' Keep talking: the full transcript is made from the recording when you stop.'
               : ''}
           </p>
         )}
 
         {live && (
           <div className={cn('grid gap-5', camera && 'md:grid-cols-2 md:items-start')}>
-            {camera && <CameraPreview stream={recorder.stream} startedAt={startedAt} />}
+            {camera && (
+              <CameraPreview
+                stream={recorder.stream}
+                startedAt={phase === 'recording' ? startedAt : null}
+              />
+            )}
             <div className="flex min-w-0 flex-col gap-5">
               {phase === 'recording' && startedAt !== null && (
                 <PaceMeter words={countWords(liveText)} samples={samples} startedAt={startedAt} />
               )}
               <div className="flex flex-col gap-1">
-                <p className="text-small font-semibold">Live transcript</p>
+                <p className="text-small font-semibold">
+                  Live transcript{' '}
+                  <span className="text-ink-faint font-normal">· a preview while you speak</span>
+                </p>
                 <p
                   aria-live="polite"
                   className="bg-sunken rounded-input text-body min-h-24 p-4 leading-relaxed break-words"
@@ -381,9 +472,6 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
             </div>
           </div>
         )}
-        {camera && phase === 'starting' && (
-          <CameraPreview stream={recorder.stream} startedAt={null} />
-        )}
       </div>
 
       {note !== null && <p className="text-small text-ink-soft">{note}</p>}
@@ -396,7 +484,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
             before you leave.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button size="sm" onClick={() => void keep(unsaved.input, unsaved.recording)}>
+            <Button size="sm" onClick={() => void keep(unsaved.input, unsaved.recordings)}>
               Save again
             </Button>
           </div>
@@ -408,13 +496,18 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
           <TakeView
             take={openTake}
             takes={library.takes}
-            localVideo={localVideos[openTake.id] ?? null}
-            upload={uploads[openTake.id] ?? null}
+            local={localMedia[openTake.id] ?? NO_RECORDINGS}
+            media={media[openTake.id] ?? {}}
             aiEnabled={aiEnabled}
-            onRetryUpload={() => {
-              const recording = localVideos[openTake.id];
-              if (recording !== undefined) void upload(openTake.id, recording);
+            onRetryVideo={() => {
+              const video = localMedia[openTake.id]?.video;
+              if (video !== undefined && video !== null) void sendVideo(openTake.id, video);
             }}
+            onRetryAudio={() => {
+              const audio = localMedia[openTake.id]?.audio;
+              if (audio !== undefined && audio !== null) void sendAudio(openTake.id, audio);
+            }}
+            onTranscribe={() => void makeTranscript(openTake.id)}
             onChange={library.change}
             onRemove={async (id) => {
               const removed = await library.remove(id);
@@ -485,9 +578,10 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
 
       <p className="text-micro text-ink-faint">
         Your videos and transcripts are saved in your account, in the course&apos;s private storage;
-        only you can open them. Speech-to-text runs in your browser: Chrome and Edge send the sound
-        to their maker&apos;s speech service to make the text. It often drops “um”, so compare
-        yourself with yourself, week after week.
+        only you can open them. When a take ends, its sound goes through OpenRouter to a
+        speech-to-text model that writes every word, “um” included; the sound is not kept. The live
+        preview runs in your browser: Chrome and Edge send the sound to their maker&apos;s speech
+        service.
       </p>
       <WinLine won={win.won} target={ROOM?.win.target ?? ''} error={win.error} />
     </StudioFrame>

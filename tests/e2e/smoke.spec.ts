@@ -97,13 +97,21 @@ test('the Spotlight coach refuses a caller without a session', async ({ request 
   expect(response.status()).toBe(401);
 });
 
-test('Mic Lab takes are private: no session, no list, no save, no video', async ({ request }) => {
+test('Mic Lab takes are private: no session, no list, no save, no recording', async ({
+  request,
+}) => {
+  const take = '/api/spotlight/takes/AbCdEfGhIjKlMnOpQrSt';
   expect((await request.get('/api/spotlight/takes')).status()).toBe(401);
   expect((await request.post('/api/spotlight/takes', { data: {} })).status()).toBe(401);
-  const video = await request.get('/api/spotlight/takes/AbCdEfGhIjKlMnOpQrSt/video', {
-    maxRedirects: 0,
+  expect((await request.get(`${take}/video`, { maxRedirects: 0 })).status()).toBe(401);
+  expect((await request.get(`${take}/audio`, { maxRedirects: 0 })).status()).toBe(401);
+  const sound = await request.put(`${take}/audio`, {
+    headers: { 'content-type': 'audio/webm' },
+    data: Buffer.from([0x1a, 0x45, 0xdf, 0xa3]),
   });
-  expect(video.status()).toBe(401);
+  expect(sound.status()).toBe(401);
+  // Speech-to-text costs money: no session, no call.
+  expect((await request.post(`${take}/transcribe`)).status()).toBe(401);
 });
 
 test('saving progress without a session is refused with 401', async ({ request }) => {
