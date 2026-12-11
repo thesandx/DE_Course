@@ -241,10 +241,10 @@ Or uncomment `FIRESTORE_EMULATOR_HOST` in `.env.local`. The SDK reads it itself 
 `pnpm db:emulator` uses the gcloud component:
 
 ```bash
-gcloud components install cloud-firestore-emulator   # needs Java 21+
+gcloud components install cloud-firestore-emulator   # needs Java 25+
 ```
 
-`pnpm test:emulator` does not need gcloud. Without the component, it starts the same emulator through `firebase-tools`, pinned and run with `npx`, so it adds no dependency. It still needs Java 21+. Set `FIRESTORE_EMULATOR_LAUNCHER=gcloud` or `=firebase` to choose.
+`pnpm test:emulator` does not need gcloud. Without the component, it starts the same emulator through `firebase-tools`, pinned and run with `npx`, so it adds no dependency. It still needs Java 21+. The current gcloud component needs Java 25+. Set `FIRESTORE_EMULATOR_LAUNCHER=gcloud` or `=firebase` to choose.
 
 **Cloud Storage has no emulator here.** Use the dev bucket instead — see below.
 
