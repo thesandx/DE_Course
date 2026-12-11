@@ -20,7 +20,7 @@
         {
           "say": "Three ideas: embeddings, RAG pipelines, and feature stores.",
           "device": "list",
-          "label": "Track 17 · AI for data engineering",
+          "label": "Track 18 · AI for data engineering",
           "items": ["Embeddings", "RAG pipelines", "Feature stores"],
           "items_at": ["embeddings", "RAG", "feature"]
         }

@@ -83,7 +83,11 @@ Write short sentences in plain English. Explain each term before you use it. On 
 2. Import it in `catalog.ts` and add it to `MODULES` in study order.
 3. Add a weight for it to every guide in `companies.ts`, `companies-big-tech.ts` and `companies-india.ts`. A test fails if a guide has no weight for a track.
 4. Add a `--color-track-<n>` token to `styles/globals.css` and a row to `STYLES` in `track-style.ts`.
-5. Update the track count in `catalog.test.ts`.
+5. Update the track count in `catalog.test.ts`, and the counts in the DE entry of `courses.ts`.
+6. Add a Docker lab in `labs/<slug>.ts` and add it to `labs/index.ts`. A test fails if a track has no lab. The rules are in [Docker labs](#docker-labs).
+7. Write the explainer video script in `scripts/course-videos/de/<slug>.json` and build the video. A test fails if a track has no video. The rules are in [Explainer videos](#explainer-videos).
+
+A track in the middle of `MODULES` moves every later track down one number. The first list of each DE video shows "Track N". Change that label in the scripts of the later tracks, and build those videos again. The voice and the timings do not change, so only the MP4 files and the posters change.
 
 ## Add a company guide
 
@@ -188,16 +192,18 @@ A lab is worth 100 XP (`lab:<track>`). It is always open, and it does not count 
 
 All prose fields (`body`, `prompt`, `answer`, `overview`, `focus`) use this dialect. It is a strict subset of Markdown with two changes, so content can live inside TypeScript template literals without escapes.
 
-| Write                               | For                                                                    |
-| ----------------------------------- | ---------------------------------------------------------------------- |
-| `## Heading`, `### Heading`         | Section headings. Do not use `#`: the page has its own h1.             |
-| A blank line                        | A new paragraph.                                                       |
-| `- item` or `1. item`               | Lists. Indent a wrapped line under its item.                           |
-| `«code»`                            | Inline code. Do not use backticks.                                     |
-| `**bold**`                          | Bold text.                                                             |
-| `~~~sql` … `~~~`                    | A code block. Use `~~~text` for diagrams; they show no language label. |
-| `\| a \| b \|` rows                 | A table. The second row is the rule row (`\|---\|---\|`).              |
-| `> [!senior] Title` then `> ` lines | A callout. The kinds are `senior`, `trap`, `tip` and `example`.        |
+| Write                                 | For                                                                    |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `## Heading`, `### Heading`           | Section headings. Do not use `#`: the page has its own h1.             |
+| A blank line                          | A new paragraph.                                                       |
+| `- item` or `1. item`                 | Lists. Indent a wrapped line under its item.                           |
+| `«code»`                              | Inline code. Do not use backticks.                                     |
+| `**bold**`                            | Bold text.                                                             |
+| `[text](/de/tracks/<track>/<lesson>)` | A link to a page of the site. It opens in the same tab.                |
+| `[text](https://…)`                   | A link to another site. It opens in a new tab.                         |
+| `~~~sql` … `~~~`                      | A code block. Use `~~~text` for diagrams; they show no language label. |
+| `\| a \| b \|` rows                   | A table. The second row is the rule row (`\|---\|---\|`).              |
+| `> [!senior] Title` then `> ` lines   | A callout. The kinds are `senior`, `trap`, `tip` and `example`.        |
 
 Do not write backticks or `${` anywhere in content: they end or break the template literal.
 

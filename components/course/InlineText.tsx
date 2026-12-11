@@ -1,8 +1,11 @@
+import Link from 'next/link';
+
 import { parseInline } from '@/lib/course/markdown';
 
 /**
- * One line of course text with «code», **bold** and link runs. A link opens
- * in a new tab, because it leaves the course. Safe in server and
+ * One line of course text with «code», **bold** and link runs. A web link
+ * opens in a new tab, because it leaves the course. A link to a page of the
+ * course, such as another lesson, stays in the tab. Safe in server and
  * client components: it is plain markup with no state.
  */
 export function InlineText({ text }: { text: string }) {
@@ -24,6 +27,17 @@ export function InlineText({ text }: { text: string }) {
             <strong key={index} className="font-bold">
               {run.text}
             </strong>
+          );
+        }
+        if (run.kind === 'link' && run.href.startsWith('/')) {
+          return (
+            <Link
+              key={index}
+              href={run.href}
+              className="text-brand-deep font-semibold break-words underline underline-offset-2"
+            >
+              {run.text}
+            </Link>
           );
         }
         if (run.kind === 'link') {

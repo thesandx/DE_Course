@@ -1,4 +1,5 @@
 import { DSA_RUNNABLES } from '@/lib/course/runnables/dsa';
+import { GOVERNANCE_RUNNABLES } from '@/lib/course/runnables/governance';
 import { MODELING_SQL_RUNNABLES } from '@/lib/course/runnables/modeling-sql';
 import { ORCHESTRATION_RUNNABLES } from '@/lib/course/runnables/orchestration';
 import { PYTHON_RUNNABLES } from '@/lib/course/runnables/python';
@@ -23,6 +24,7 @@ export const RUNNABLES: Readonly<Record<string, RunnableSpec>> = {
   ...PYTHON_RUNNABLES,
   ...ORCHESTRATION_RUNNABLES,
   ...STREAMING_RUNNABLES,
+  ...GOVERNANCE_RUNNABLES,
 };
 
 export function getRunnable(slug: string): RunnableSpec | undefined {

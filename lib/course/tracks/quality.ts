@@ -3,7 +3,7 @@ import type { Problem, Track } from '@/types/course';
 
 export const track: Track = {
   slug: 'quality',
-  title: 'Data quality, contracts and governance',
+  title: 'Data quality, contracts and privacy',
   summary:
     'Contracts, tests, observability, SLOs, privacy deletion and incident response for data that people trust.',
   tone: 'soda',

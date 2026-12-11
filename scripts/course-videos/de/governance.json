@@ -1,0 +1,217 @@
+{
+  "station": "governance",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "An auditor asks: who can see this column, and who read it last month?",
+          "device": "big",
+          "text": "Who read this column?"
+        },
+        {
+          "say": "At senior level, you must prove control of the data. Hope is not an answer.",
+          "device": "card",
+          "label": "At senior level",
+          "head": "Prove control, do not hope",
+          "headmark": "Prove control",
+          "headmark_at": "prove"
+        },
+        {
+          "say": "Four steps: own the data, classify and mask it, audit every read, and set quality and retention.",
+          "device": "list",
+          "label": "Track 15 · Data governance",
+          "items": [
+            "Own and catalog",
+            "Classify and mask",
+            "Audit every read",
+            "Quality and retention"
+          ],
+          "items_at": ["own", "classify", "audit", "quality"]
+        }
+      ]
+    },
+    {
+      "title": "Owners and the catalog",
+      "check": {
+        "prompt": "A table has no owner, and a column looks wrong. Who fixes it?",
+        "options": [
+          "Whoever saw it first",
+          "Nobody, and that is the problem",
+          "The platform team, always"
+        ],
+        "answer": 1,
+        "why": "Governance starts with a named owner. Without one, a problem has no home."
+      },
+      "beats": [
+        {
+          "say": "First: every table needs a named owner.",
+          "device": "big",
+          "text": "Every table has an owner"
+        },
+        {
+          "say": "A data steward answers for its meaning, its quality, and who may use it.",
+          "device": "card",
+          "label": "Data steward",
+          "head": "One person answers for it",
+          "headmark": "answers",
+          "headmark_at": "answers"
+        },
+        {
+          "say": "A catalog lets people find a table, trust it, and ask for access in one place.",
+          "device": "card",
+          "label": "Catalog",
+          "head": "Find it, trust it, ask for it",
+          "headmark": "trust it",
+          "headmark_at": "trust"
+        }
+      ]
+    },
+    {
+      "title": "Classify, then mask",
+      "check": {
+        "prompt": "Analysts count riders by email domain, but must not see emails. What fits best?",
+        "options": [
+          "Give them the raw table",
+          "A masking policy that keeps the domain",
+          "Delete the email column"
+        ],
+        "answer": 1,
+        "why": "Mask the value and keep what the analysis needs. The raw table stays with the few who need it."
+      },
+      "beats": [
+        {
+          "say": "Second: you cannot protect what you have not tagged.",
+          "device": "big",
+          "text": "Tag the data first"
+        },
+        {
+          "say": "Give each column a class: public, internal, confidential, or restricted.",
+          "device": "list",
+          "label": "Classify",
+          "items": ["Public", "Internal", "Confidential", "Restricted"],
+          "items_at": ["public", "internal", "confidential", "restricted"]
+        },
+        {
+          "say": "Then a policy reads the tag. Support sees the last four digits. Fraud sees all of it.",
+          "device": "card",
+          "label": "Masking policy",
+          "head": "The tag decides who sees it",
+          "headmark": "tag decides",
+          "headmark_at": "tag"
+        },
+        {
+          "say": "And a row policy shows each region only its own rows.",
+          "device": "card",
+          "label": "Row policy",
+          "head": "Each team sees its own rows",
+          "headmark": "its own rows",
+          "headmark_at": "rows"
+        }
+      ]
+    },
+    {
+      "title": "Audit trails",
+      "check": {
+        "prompt": "An engineer has admin rights on the audit log. What is wrong?",
+        "options": [
+          "Nothing, admins need it",
+          "They can edit the record of their own actions",
+          "The log gets too big"
+        ],
+        "answer": 1,
+        "why": "The people that the log watches must not be able to change it."
+      },
+      "beats": [
+        {
+          "say": "Third: an audit trail proves who did what, and when.",
+          "device": "big",
+          "text": "Prove who read it"
+        },
+        {
+          "say": "Log every read of sensitive data, every grant and revoke, and every schema change.",
+          "device": "list",
+          "label": "Log every",
+          "items": ["Read", "Grant and revoke", "Schema change"],
+          "items_at": ["read", "grant", "schema"]
+        },
+        {
+          "say": "Keep the log append only, and out of reach of the people it watches.",
+          "device": "card",
+          "label": "Store it safely",
+          "head": "Append only, out of reach",
+          "headmark": "out of reach",
+          "headmark_at": "reach"
+        },
+        {
+          "say": "Each quarter, review the grants, and remove access that nobody used.",
+          "device": "card",
+          "label": "Access review",
+          "head": "Remove what nobody uses",
+          "headmark": "nobody uses",
+          "headmark_at": "nobody"
+        }
+      ]
+    },
+    {
+      "title": "Quality and retention",
+      "check": {
+        "prompt": "A rider's data is past its delete date, but a lawsuit names them. What do you do?",
+        "options": [
+          "Delete it on schedule",
+          "Keep it until the hold is released",
+          "Keep it forever"
+        ],
+        "answer": 1,
+        "why": "A legal hold stops the delete. When the hold is released, the normal delete runs."
+      },
+      "beats": [
+        {
+          "say": "Last: quality and retention.",
+          "device": "big",
+          "text": "Quality, then retention"
+        },
+        {
+          "say": "Give each table a quality score that its owner can see and act on.",
+          "device": "card",
+          "label": "Quality scorecard",
+          "head": "A score per table, per owner",
+          "headmark": "per owner",
+          "headmark_at": "owner"
+        },
+        {
+          "say": "Delete data when its time is up, except when a legal hold says keep it.",
+          "device": "card",
+          "label": "Retention",
+          "head": "Delete on time, except on hold",
+          "headmark": "except on hold",
+          "headmark_at": "hold"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of data governance.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "An owner for every table. Tag, then mask. Audit every read. Score quality, and expire data on time.",
+          "device": "list",
+          "label": "Data governance",
+          "items": ["Owner and catalog", "Tag, then mask", "Audit every read", "Score and expire"],
+          "items_at": ["owner", "tag", "audit", "expire"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

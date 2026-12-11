@@ -191,12 +191,14 @@ export function parseMarkdown(source: string): Block[] {
 
 /**
  * Splits a line into text, «code», **bold** and [link](https://…) runs.
- * Unclosed markers stay as text. A link must be http or https, so a
- * `javascript:` URL from an AI answer stays plain text.
+ * Unclosed markers stay as text. A link must be http or https, or a path
+ * inside this site such as `/de/tracks/quality`, so a `javascript:` URL or a
+ * `//host` link from an AI answer stays plain text.
  */
 export function parseInline(text: string): Inline[] {
   const runs: Inline[] = [];
-  const pattern = /«([^»]+)»|\*\*([^*]+)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const pattern =
+    /«([^»]+)»|\*\*([^*]+)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+|\/[a-z0-9][^\s)]*)\)/g;
   let last = 0;
   for (let match = pattern.exec(text); match !== null; match = pattern.exec(text)) {
     if (match.index > last) runs.push({ kind: 'text', text: text.slice(last, match.index) });

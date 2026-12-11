@@ -125,6 +125,17 @@ describe('parseInline', () => {
     ]);
   });
 
+  it('reads links to pages inside the site, and not to another host', () => {
+    expect(parseInline('Read [the lesson](/de/tracks/quality/data-contracts) first.')).toEqual([
+      { kind: 'text', text: 'Read ' },
+      { kind: 'link', text: 'the lesson', href: '/de/tracks/quality/data-contracts' },
+      { kind: 'text', text: ' first.' },
+    ]);
+    expect(parseInline('[x](//evil.example/a)')).toEqual([
+      { kind: 'text', text: '[x](//evil.example/a)' },
+    ]);
+  });
+
   it('leaves unclosed markers as text', () => {
     expect(parseInline('a «b')).toEqual([{ kind: 'text', text: 'a «b' }]);
   });

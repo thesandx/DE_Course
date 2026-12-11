@@ -1,4 +1,5 @@
 import { DSA_ANSWERS } from '@/lib/course/runnables/dsa-answers';
+import { GOVERNANCE_ANSWERS } from '@/lib/course/runnables/governance-answers';
 import { MODELING_SQL_ANSWERS } from '@/lib/course/runnables/modeling-sql-answers';
 import { ORCHESTRATION_ANSWERS } from '@/lib/course/runnables/orchestration-answers';
 import { PYTHON_ANSWERS } from '@/lib/course/runnables/python-answers';
@@ -30,4 +31,5 @@ export const TEST_ANSWERS: Readonly<Record<string, SpecAnswers>> = {
   ...PYTHON_ANSWERS,
   ...ORCHESTRATION_ANSWERS,
   ...STREAMING_ANSWERS,
+  ...GOVERNANCE_ANSWERS,
 };

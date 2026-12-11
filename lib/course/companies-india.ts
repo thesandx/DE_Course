@@ -72,7 +72,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
         minutes: 60,
         focus:
           'Design a pipeline or a model for an e-commerce domain. Scale numbers, failure modes and how the design survives a sale day.',
-        tracks: ['system-design', 'modeling', 'architecture', 'quality'],
+        tracks: ['system-design', 'modeling', 'architecture', 'quality', 'governance'],
         mock: [MOCK.design],
       },
       {
@@ -99,6 +99,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
       'snowflake-databricks': 0.1,
       cloud: 0.4,
       quality: 0.6,
+      governance: 0.5,
       architecture: 0.7,
       'system-design': 1.1,
       ai: 0.2,
@@ -171,7 +172,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
         minutes: 60,
         focus:
           'A retail pipeline end to end: ingestion, modeling, serving, quality and cost. You drive the conversation.',
-        tracks: ['system-design', 'modeling', 'architecture', 'quality', 'cloud'],
+        tracks: ['system-design', 'modeling', 'architecture', 'quality', 'cloud', 'governance'],
         mock: [MOCK.design],
       },
       {
@@ -198,6 +199,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
       'snowflake-databricks': 0.2,
       cloud: 0.6,
       quality: 0.6,
+      governance: 0.5,
       architecture: 0.7,
       'system-design': 1.1,
       ai: 0.3,
@@ -262,7 +264,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
         minutes: 60,
         focus:
           'A pipeline where correctness comes first: payments analytics, reconciliation or fraud signals. Numbers and failure modes.',
-        tracks: ['system-design', 'streaming', 'quality', 'architecture'],
+        tracks: ['system-design', 'streaming', 'quality', 'architecture', 'governance'],
         mock: [MOCK.design],
       },
       {
@@ -289,6 +291,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
       'snowflake-databricks': 0.1,
       cloud: 0.3,
       quality: 0.9,
+      governance: 0.8,
       architecture: 0.7,
       'system-design': 1.2,
       ai: 0.2,
@@ -377,6 +380,7 @@ export const INDIA_COMPANIES: readonly CompanyGuide[] = [
       'snowflake-databricks': 0.4,
       cloud: 0.5,
       quality: 0.7,
+      governance: 0.5,
       architecture: 0.6,
       'system-design': 1.1,
       ai: 0.3,
