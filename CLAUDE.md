@@ -482,6 +482,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0021](./docs/adr/0021-practise-speaking-with-browser-speech-and-an-ai-coach.md)         | Spotlight practice uses the browser's speech-to-text and voice, takes stay in the browser, the AI coach runs on the server — over server transcription |
 | [0022](./docs/adr/0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md)    | Mic Lab takes are recorded on video, saved to the learner's account (Firestore and the bucket) through the server — over takes kept on the device      |
 | [0023](./docs/adr/0023-transcribe-mic-lab-takes-from-their-recording.md)                 | Each Mic Lab take keeps its sound, and a speech-to-text model on the server writes its transcript — over the browser's live speech-to-text alone       |
+| [0024](./docs/adr/0024-clean-mic-lab-sound-on-the-device.md)                             | Mic Lab sound is cleaned on the device by the GTCRN noise model from a pinned CDN file — over browser suppression alone                                |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

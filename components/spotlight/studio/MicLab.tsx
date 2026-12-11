@@ -53,6 +53,7 @@ export interface MicLabProps {
 
 const ROOM = getRoom('mic');
 const CAMERA_KEY = 'spotlight.mic.camera';
+const CLEAN_KEY = 'spotlight.mic.clean';
 
 type Phase = 'idle' | 'starting' | 'recording' | 'saving';
 
@@ -150,6 +151,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const library = useTakeLibrary();
   const win = useStudioWin(ROOM?.win.id ?? 'mic-80', alreadyWon);
   const [cameraWanted, setCameraWanted] = useStoredValue(CAMERA_KEY, parseFlag, true);
+  const [cleanWanted, setCleanWanted] = useStoredValue(CLEAN_KEY, parseFlag, true);
   const [topic, setTopic] = useState(MIC_TOPICS[0] ?? '');
   const [phase, setPhase] = useState<Phase>('idle');
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -168,6 +170,8 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
   const pendingStart = useRef<number | null>(null);
 
   const camera = cameraWanted && recorder.supported;
+  const cleanVoice = cleanWanted && recorder.canCleanVoice;
+  const { preloadCleanVoice } = recorder;
   const canRecord = recorder.supported || dictation.supported;
   const live = phase === 'starting' || phase === 'recording' || phase === 'saving';
   const liveText = joinHeard(phrases, dictation.partial);
@@ -262,7 +266,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
     setPhase('starting');
     let track: MediaStreamTrack | undefined;
     if (recorder.supported) {
-      const stream = await recorder.start({ video: camera });
+      const stream = await recorder.start({ video: camera, clean: cleanVoice });
       if (stream === null) {
         setPhase('idle');
         return;
@@ -314,6 +318,11 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
     const timer = window.setTimeout(onTimeUp, Math.max(0, left));
     return () => window.clearTimeout(timer);
   }, [phase, startedAt]);
+
+  // The noise model downloads while the learner reads, not after the tap.
+  useEffect(() => {
+    if (cleanVoice) preloadCleanVoice();
+  }, [cleanVoice, preloadCleanVoice]);
 
   function analysePasted(): void {
     const text = pasted.trim();
@@ -370,14 +379,16 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
       title="Mic Lab"
       intro="Record a take on camera or with the mic. Your pace shows live against 130 words a minute. When you stop, the full transcript is written from your recording, and the take is saved to your account with its date and time, so you can watch and listen to yourself improve."
     >
-      <div className="grid gap-4 sm:grid-cols-2 sm:items-end">
-        <Select
-          label="Topic"
-          value={topic}
-          disabled={phase !== 'idle'}
-          onChange={(event) => setTopic(event.target.value)}
-          options={MIC_TOPICS.map((item) => ({ value: item, label: item }))}
-        />
+      <div className="grid gap-4 sm:grid-cols-2 sm:items-start">
+        <div className="sm:col-span-2">
+          <Select
+            label="Topic"
+            value={topic}
+            disabled={phase !== 'idle'}
+            onChange={(event) => setTopic(event.target.value)}
+            options={MIC_TOPICS.map((item) => ({ value: item, label: item }))}
+          />
+        </div>
         {recorder.supported && (
           <Switch
             label="Record video"
@@ -385,6 +396,15 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
             checked={cameraWanted}
             disabled={phase !== 'idle'}
             onChange={(event) => setCameraWanted(event.target.checked)}
+          />
+        )}
+        {recorder.canCleanVoice && (
+          <Switch
+            label="Clean voice"
+            hint="Removes fan, traffic and room noise."
+            checked={cleanWanted}
+            disabled={phase !== 'idle'}
+            onChange={(event) => setCleanWanted(event.target.checked)}
           />
         )}
       </div>
@@ -424,6 +444,12 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
             </span>
           </div>
         </div>
+
+        {cleanVoice && phase === 'recording' && recorder.voice === 'plain' && (
+          <p className="text-small text-ink-soft">
+            Clean voice could not start on this device, so this take records the plain mic.
+          </p>
+        )}
 
         {(recorder.error ?? dictation.error) !== null && (
           <p role="alert" className="text-small text-hard">
@@ -581,7 +607,8 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
         only you can open them. When a take ends, its sound goes through OpenRouter to a
         speech-to-text model that writes every word, “um” included; the sound is not kept. The live
         preview runs in your browser: Chrome and Edge send the sound to their maker&apos;s speech
-        service.
+        service. Clean voice removes background noise on your device, with a noise model that
+        downloads once from the jsDelivr CDN.
       </p>
       <WinLine won={win.won} target={ROOM?.win.target ?? ''} error={win.error} />
     </StudioFrame>

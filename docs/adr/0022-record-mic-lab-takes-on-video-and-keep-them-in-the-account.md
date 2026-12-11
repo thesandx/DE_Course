@@ -1,6 +1,6 @@
 # ADR-0022: Record Mic Lab takes on video, and keep them in the learner's account
 
-- **Status:** Accepted. Extended by [ADR-0023](./0023-transcribe-mic-lab-takes-from-their-recording.md): each take also keeps its sound, and its transcript comes from that.
+- **Status:** Accepted. Extended by [ADR-0023](./0023-transcribe-mic-lab-takes-from-their-recording.md): each take also keeps its sound, and its transcript comes from that. Extended by [ADR-0024](./0024-clean-mic-lab-sound-on-the-device.md): the sound is cleaned on the device first.
 - **Date:** 2026-12-11
 - **Deciders:** repository owner
 - **Extends:** [ADR-0021](./0021-practise-speaking-with-browser-speech-and-an-ai-coach.md). ADR-0021 stays in force for the other rooms. This ADR replaces its rule that the Mic Lab's takes stay in the browser.

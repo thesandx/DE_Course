@@ -75,6 +75,8 @@ The Mic Lab is different. It records a take on video, shows the transcript and t
 
 Each take also keeps its sound, in `take-audio/`. A take without video plays it back. When a take stops, the server sends the sound to a speech-to-text model through OpenRouter, and the take's transcript, pace and score come from that text. The live transcript is a preview only. A chime plays when the mic starts to hear. See [ADR-0023](../../../docs/adr/0023-transcribe-mic-lab-takes-from-their-recording.md).
 
+With **Clean voice** on (the default), the sound goes through a high-pass filter and the GTCRN noise model on the device before the recorders. The model's two files come from jsDelivr at a pinned version, and the page checks their SHA-256 digests in `studio/clean-voice.ts` before it runs them. If the model cannot start, the take records the plain mic. See [ADR-0024](../../../docs/adr/0024-clean-mic-lab-sound-on-the-device.md).
+
 ## Rules for content
 
 1. Every lesson has at least one check and at least one practice step. A check is `choice`, `match` or `order`, as in the GCP course.
