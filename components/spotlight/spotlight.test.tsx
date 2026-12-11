@@ -23,6 +23,7 @@ import { RewriteDojo } from './RewriteDojo';
 import { SpeakStepCard } from './SpeakStepCard';
 import { SpotlightDashboard } from './SpotlightDashboard';
 import { StudioRoom } from './studio/StudioRoom';
+import { TakeView, type TakeViewProps } from './studio/TakeView';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
@@ -201,10 +202,80 @@ describe('the studio rooms', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Analyse' }));
     await waitFor(() => expect(saved).toHaveLength(1));
-    expect(saved[0]).toMatchObject({ topic: 'Who I am and what I build', seconds: 15 });
+    expect(saved[0]).toMatchObject({
+      topic: 'Who I am and what I build',
+      seconds: 15,
+      transcriptSource: 'typed',
+    });
     expect(await screen.findByRole('heading', { name: 'Your takes' })).toBeInTheDocument();
     expect(screen.getByRole('article')).toBeInTheDocument();
     expect(screen.getByText('score / 100')).toBeInTheDocument();
+    expect(screen.getByText('Transcript you typed.')).toBeInTheDocument();
+  });
+
+  function viewProps(overrides: Partial<TakeViewProps> = {}): TakeViewProps {
+    return {
+      take: {
+        id: 'AbCdEfGhIjKlMnOpQrSt',
+        recordedAt: '2026-12-11T13:39:00.000Z',
+        topic: 'Who I am and what I build',
+        seconds: 126,
+        transcript: 'Hello everyone I think I should be able to hear me.',
+        transcriptSource: 'live',
+        words: 11,
+        wpm: 44,
+        fillersPerMinute: 0,
+        hedgesPer100: 9,
+        indiaPhrases: 0,
+        score: 60,
+        video: null,
+        audio: { type: 'audio/webm', bytes: 700_000 },
+        feedback: null,
+        chat: [],
+      },
+      takes: [],
+      local: { video: null, audio: null },
+      media: {},
+      aiEnabled: true,
+      onRetryVideo: vi.fn(),
+      onRetryAudio: vi.fn(),
+      onTranscribe: vi.fn(),
+      onChange: vi.fn(() => Promise.resolve(null)),
+      onRemove: vi.fn(() => Promise.resolve(true)),
+      ...overrides,
+    };
+  }
+
+  it('plays back a take without video, and offers its transcript from the recording', () => {
+    const props = viewProps();
+    const { container } = render(<TakeView {...props} />);
+    expect(screen.getByText('Listen back')).toBeInTheDocument();
+    expect(container.querySelector('audio')).toHaveAttribute(
+      'src',
+      '/api/spotlight/takes/AbCdEfGhIjKlMnOpQrSt/audio',
+    );
+    expect(container.querySelector('video')).toBeNull();
+    expect(screen.getByText(/Live transcript from the browser/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Make the transcript from the recording' }));
+    expect(props.onTranscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the transcript at work, then where a finished one came from', () => {
+    const { rerender } = render(<TakeView {...viewProps({ media: { transcript: 'working' } })} />);
+    expect(screen.getByText(/Writing the full transcript from your recording/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /from the recording/ })).toBeNull();
+    const done = viewProps().take;
+    rerender(<TakeView {...viewProps({ take: { ...done, transcriptSource: 'recording' } })} />);
+    expect(screen.getByText(/made from your recording, word for word/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /from the recording/ })).toBeNull();
+  });
+
+  it('offers to upload the recording again when its upload failed', () => {
+    const props = viewProps({ media: { audio: 'failed' } });
+    render(<TakeView {...props} />);
+    expect(screen.getByText('The recording is not in your account yet.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Upload again' }));
+    expect(props.onRetryAudio).toHaveBeenCalledTimes(1);
   });
 
   it('deals a round of syllables in the Stress Hunter', () => {

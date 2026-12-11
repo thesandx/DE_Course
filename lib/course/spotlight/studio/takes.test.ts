@@ -4,21 +4,26 @@ import { analyse, SAMPLE_SECONDS, SAMPLE_TAKE } from './analyse';
 import { newTakeSchema, takePatchSchema } from './take-schema';
 import {
   averageWpm,
+  cleanTranscript,
   earlierTakes,
   followUpTurns,
   formatTakeTime,
   joinHeard,
   liveWpm,
+  looksLikeAudio,
   looksLikeVideo,
   MAX_CHAT_TURNS_SENT,
   MAX_EARLIER_TAKES,
+  MAX_TAKE_CHARS,
   paceBand,
   pacePosition,
   parseSavedTake,
   phraseSamples,
+  pickAudioType,
   pickVideoType,
   progressSummary,
   type SavedTake,
+  storedAudioType,
   storedVideoType,
   TAKE_ID,
   takeFileName,
@@ -38,7 +43,9 @@ function take(overrides: Partial<SavedTake> = {}): SavedTake {
     hedgesPer100: 2,
     indiaPhrases: 0,
     score: 82,
+    transcriptSource: 'live',
     video: null,
+    audio: null,
     feedback: null,
     chat: [],
     ...overrides,
@@ -115,23 +122,62 @@ describe('a recorded take', () => {
     expect(looksLikeVideo(mp4, 'video/webm')).toBe(false);
   });
 
+  it('keeps only the sound formats the server reads, and checks their first bytes', () => {
+    expect(storedAudioType('audio/webm;codecs=opus')).toBe('audio/webm');
+    expect(storedAudioType('audio/mp4')).toBe('audio/mp4');
+    expect(storedAudioType('audio/OGG; codecs=opus')).toBe('audio/ogg');
+    expect(storedAudioType('audio/wav')).toBeNull();
+    expect(storedAudioType('video/webm')).toBeNull();
+    expect(looksLikeAudio(new Uint8Array([0x1a, 0x45, 0xdf, 0xa3]), 'audio/webm')).toBe(true);
+    expect(looksLikeAudio(new Uint8Array([0x4f, 0x67, 0x67, 0x53, 0]), 'audio/ogg')).toBe(true);
+    expect(looksLikeAudio(new Uint8Array([0x4f, 0x67, 0x67, 0x53, 0]), 'audio/webm')).toBe(false);
+    const m4a = new Uint8Array([0, 0, 0, 0x1c, 0x66, 0x74, 0x79, 0x70, 0x4d]);
+    expect(looksLikeAudio(m4a, 'audio/mp4')).toBe(true);
+    expect(looksLikeAudio(new Uint8Array([0x49, 0x44, 0x33, 4]), 'audio/mp4')).toBe(false);
+  });
+
+  it('picks the first sound format the browser can record, or none', () => {
+    expect(pickAudioType((type) => type.startsWith('audio/webm'))).toBe('audio/webm;codecs=opus');
+    expect(pickAudioType((type) => type === 'audio/mp4')).toBe('audio/mp4');
+    expect(pickAudioType(() => false)).toBeNull();
+  });
+
+  it('cleans a model transcript: no sound tags, tidy spaces, a take long at most', () => {
+    expect(cleanTranscript('  Um, so (laughs) I build [music] data  platforms .  ')).toBe(
+      'Um, so I build data platforms.',
+    );
+    expect(cleanTranscript('Uh, hello there. (applause)')).toBe('Uh, hello there.');
+    expect(cleanTranscript('word '.repeat(2_000)).length).toBeLessThanOrEqual(MAX_TAKE_CHARS);
+  });
+
   it('names a download by its date and format', () => {
     const name = takeFileName('2026-12-11T09:02:00.000Z', 'video/webm;codecs=vp9');
     expect(name).toMatch(/^spotlight-take-2026-12-1\d-\d{4}\.webm$/);
     expect(takeFileName('2026-12-11T09:02:00.000Z', 'video/mp4')).toMatch(/\.mp4$/);
+    expect(takeFileName('2026-12-11T09:02:00.000Z', 'audio/webm;codecs=opus')).toMatch(/\.webm$/);
+    expect(takeFileName('2026-12-11T09:02:00.000Z', 'audio/mp4')).toMatch(/\.m4a$/);
+    expect(takeFileName('2026-12-11T09:02:00.000Z', 'audio/ogg;codecs=opus')).toMatch(/\.ogg$/);
     expect(formatTakeTime('2026-12-11T09:02:00.000Z', 'Asia/Kolkata')).toBe('Fri 11 Dec, 2:32 pm');
   });
 
   it('reads a take from the server, and refuses a damaged one', () => {
     const value = {
       ...take(),
+      transcriptSource: 'recording',
       video: { type: 'video/webm', bytes: 1200 },
+      audio: { type: 'audio/webm', bytes: 300 },
       chat: [{ who: 'learner', text: 'Why?' }, { who: 'robot' }],
     };
     expect(parseSavedTake(value)).toMatchObject({
+      transcriptSource: 'recording',
       video: { type: 'video/webm', bytes: 1200 },
+      audio: { type: 'audio/webm', bytes: 300 },
       chat: [{ who: 'learner', text: 'Why?' }],
     });
+    // A take saved before the sound was kept has neither field.
+    const { transcriptSource: _source, audio: _audio, ...older } = value;
+    expect(parseSavedTake(older)).toMatchObject({ transcriptSource: null, audio: null });
+    expect(parseSavedTake({ ...value, transcriptSource: 'guessed' })?.transcriptSource).toBeNull();
     expect(parseSavedTake({ ...value, id: '' })).toBeNull();
     expect(parseSavedTake({ ...value, recordedAt: 'yesterday' })).toBeNull();
     expect(parseSavedTake({ ...value, video: { type: 'image/png', bytes: 1 } })?.video).toBeNull();
@@ -213,6 +259,20 @@ describe('the server checks', () => {
     expect(newTakeSchema.safeParse({ ...input, seconds: 3_600 }).success).toBe(false);
     expect(newTakeSchema.safeParse({ ...input, ownerId: 'someone' }).success).toBe(false);
     expect(newTakeSchema.safeParse({ ...input, recordedAt: 'today' }).success).toBe(false);
+  });
+
+  it('lets a browser name a live or typed transcript, never one made from the recording', () => {
+    expect(newTakeSchema.safeParse({ ...input, transcriptSource: 'live' }).success).toBe(true);
+    expect(newTakeSchema.safeParse({ ...input, transcriptSource: 'typed' }).success).toBe(true);
+    expect(newTakeSchema.safeParse({ ...input, transcriptSource: 'recording' }).success).toBe(
+      false,
+    );
+    const typed = { ...takeNumbers(null), transcript: 'Hello.', transcriptSource: 'typed' };
+    expect(takePatchSchema.safeParse({ analysis: typed }).success).toBe(true);
+    expect(
+      takePatchSchema.safeParse({ analysis: { ...typed, transcriptSource: 'recording' } }).success,
+    ).toBe(false);
+    expect(takePatchSchema.safeParse({ audio: { path: 'x' } }).success).toBe(false);
   });
 
   it('takes one change or more, and nothing else', () => {

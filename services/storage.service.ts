@@ -285,6 +285,28 @@ export async function saveObject(
 }
 
 /**
+ * Reads a whole object into memory, for a server step that needs its bytes,
+ * such as the Mic Lab's speech-to-text (ADR-0023). Refuses an object larger
+ * than `maxBytes` before it downloads, so a large object cannot fill the
+ * instance's memory. `null` when the object does not exist.
+ */
+export async function readObject(path: string, maxBytes: number): Promise<Uint8Array | null> {
+  if (parseObjectPath(path) === null) {
+    throw new UploadRejectedError(`"${path}" is not a well-formed object path`);
+  }
+  const file = getBucket().file(path);
+  const [exists] = await file.exists();
+  if (!exists) return null;
+  const [metadata] = await file.getMetadata();
+  const size = Number(metadata.size ?? 0);
+  if (!Number.isFinite(size) || size > maxBytes) {
+    throw new UploadRejectedError(`"${path}" is larger than ${maxBytes} bytes`);
+  }
+  const [contents] = await file.download();
+  return new Uint8Array(contents.buffer, contents.byteOffset, contents.byteLength);
+}
+
+/**
  * Deletes an object. Succeeds when the object is already gone, so a retried
  * cleanup does not fail a request that has otherwise finished.
  */

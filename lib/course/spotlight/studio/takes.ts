@@ -52,6 +52,77 @@ export function looksLikeVideo(bytes: Uint8Array, type: StoredVideoType): boolea
   return bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
 }
 
+/**
+ * The sound of every take, recorded beside the video (or alone when the
+ * camera is off). It is saved with the take, so the learner can listen back,
+ * and the server's speech-to-text model makes the take's transcript from it.
+ * See ADR-0023.
+ */
+export const SPEECH_BITS_PER_SECOND = 48_000;
+
+/**
+ * The largest recording of sound the server keeps. Five minutes at 48 kbit/s
+ * is under 2 MB; Safari's AAC can run larger, so the limit leaves room.
+ */
+export const MAX_AUDIO_BYTES = 12 * 1024 * 1024;
+
+/** The sound formats the server keeps. */
+export const STORED_AUDIO_TYPES = ['audio/webm', 'audio/mp4', 'audio/ogg'] as const;
+export type StoredAudioType = (typeof STORED_AUDIO_TYPES)[number];
+
+/** The stored type for a recorder's MIME type, such as `audio/webm;codecs=opus`. */
+export function storedAudioType(mimeType: string): StoredAudioType | null {
+  const base = mimeType.split(';')[0]?.trim().toLowerCase() ?? '';
+  return STORED_AUDIO_TYPES.find((type) => type === base) ?? null;
+}
+
+/**
+ * True when the bytes start like a file of the type: WebM opens with the EBML
+ * magic number, MP4 has an `ftyp` box first, and Ogg opens with `OggS`.
+ */
+export function looksLikeAudio(bytes: Uint8Array, type: StoredAudioType): boolean {
+  if (type === 'audio/webm') {
+    return bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
+  }
+  if (type === 'audio/ogg') {
+    return bytes[0] === 0x4f && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53;
+  }
+  return bytes[4] === 0x66 && bytes[5] === 0x74 && bytes[6] === 0x79 && bytes[7] === 0x70;
+}
+
+/** The sound-only formats to try, best first. Chrome takes WebM, Safari MP4, Firefox Ogg. */
+export const AUDIO_TYPES: readonly string[] = [
+  'audio/webm;codecs=opus',
+  'audio/webm',
+  'audio/mp4',
+  'audio/ogg;codecs=opus',
+];
+
+/** The first sound-only format the browser supports, or null when it has none of them. */
+export function pickAudioType(isSupported: (type: string) => boolean): string | null {
+  return AUDIO_TYPES.find((type) => isSupported(type)) ?? null;
+}
+
+/**
+ * A speech-to-text model's transcript, ready to score: sound tags such as
+ * "(laughs)" or "[music]" go, the spaces close up, and it fits a take.
+ */
+export function cleanTranscript(text: string): string {
+  return text
+    .replace(/\([^()]{1,40}\)|\[[^[\]]{1,40}\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,!?;:])/g, '$1')
+    .trim()
+    .slice(0, MAX_TAKE_CHARS);
+}
+
+/**
+ * Where a take's transcript came from: the speech-to-text model reading the
+ * recording, the browser's live speech-to-text, or the learner's own typing.
+ */
+export const TRANSCRIPT_SOURCES = ['recording', 'live', 'typed'] as const;
+export type TranscriptSource = (typeof TRANSCRIPT_SOURCES)[number];
+
 /** The live pace reads the last 20 seconds, so it reacts while the learner speaks. */
 export const PACE_WINDOW_MS = 20_000;
 
@@ -186,13 +257,19 @@ export interface NewTake extends TakeNumbers {
   seconds: number;
   /** What speech-to-text heard, or what the learner pasted. Empty when nothing was heard. */
   transcript: string;
+  /** Where the transcript came from. Only the server writes `recording`. */
+  transcriptSource: Exclude<TranscriptSource, 'recording'>;
 }
 
 /** One take, as the server returns it. */
-export interface SavedTake extends NewTake {
+export interface SavedTake extends Omit<NewTake, 'transcriptSource'> {
   id: string;
+  /** Where the transcript came from. Null for a take saved before the site recorded it. */
+  transcriptSource: TranscriptSource | null;
   /** The recording, when it was uploaded. */
   video: { type: StoredVideoType; bytes: number } | null;
+  /** The sound alone, when it was uploaded. Older takes have none. */
+  audio: { type: StoredAudioType; bytes: number } | null;
   /** The coach's first reply about the take. */
   feedback: string | null;
   /** The follow-up questions and the coach's answers, oldest first. */
@@ -243,6 +320,17 @@ function isChatTurn(value: unknown): value is ChatTurn {
   );
 }
 
+function parseSource(value: unknown): TranscriptSource | null {
+  return TRANSCRIPT_SOURCES.find((source) => source === value) ?? null;
+}
+
+function parseAudio(value: unknown): SavedTake['audio'] {
+  if (typeof value !== 'object' || value === null) return null;
+  const { type, bytes } = value as Record<string, unknown>;
+  const stored = typeof type === 'string' ? storedAudioType(type) : null;
+  return stored !== null && typeof bytes === 'number' ? { type: stored, bytes } : null;
+}
+
 function parseVideo(value: unknown): SavedTake['video'] {
   if (typeof value !== 'object' || value === null) return null;
   const { type, bytes } = value as Record<string, unknown>;
@@ -255,7 +343,7 @@ export function parseSavedTake(value: unknown): SavedTake | null {
   if (typeof value !== 'object' || value === null) return null;
   const record = value as Record<string, unknown>;
   const { id, recordedAt, topic, seconds, transcript, words, wpm, fillersPerMinute } = record;
-  const { hedgesPer100, indiaPhrases, score, video, feedback, chat } = record;
+  const { hedgesPer100, indiaPhrases, score, video, audio, feedback, chat } = record;
   if (typeof id !== 'string' || id === '') return null;
   if (typeof recordedAt !== 'string' || Number.isNaN(Date.parse(recordedAt))) return null;
   if (typeof topic !== 'string' || typeof transcript !== 'string') return null;
@@ -269,6 +357,7 @@ export function parseSavedTake(value: unknown): SavedTake | null {
     topic,
     seconds,
     transcript,
+    transcriptSource: parseSource(record.transcriptSource),
     words,
     wpm,
     fillersPerMinute,
@@ -276,6 +365,7 @@ export function parseSavedTake(value: unknown): SavedTake | null {
     indiaPhrases: typeof indiaPhrases === 'number' ? indiaPhrases : 0,
     score,
     video: parseVideo(video),
+    audio: parseAudio(audio),
     feedback: typeof feedback === 'string' ? feedback : null,
     chat: Array.isArray(chat) ? chat.filter(isChatTurn) : [],
   };
@@ -299,13 +389,20 @@ export function formatTakeTime(iso: string, timeZone?: string): string {
   }).format(new Date(iso));
 }
 
+/** The file extension of a recording's MIME type: sound-only MP4 is `.m4a`. */
+export function recordingExtension(type: string): 'webm' | 'mp4' | 'm4a' | 'ogg' {
+  const base = type.split(';')[0]?.trim().toLowerCase() ?? '';
+  if (base === 'audio/mp4') return 'm4a';
+  if (base === 'audio/ogg') return 'ogg';
+  return base.endsWith('/mp4') ? 'mp4' : 'webm';
+}
+
 /** The file name of a downloaded take: `spotlight-take-2026-12-11-1432.webm`. */
 export function takeFileName(recordedAt: string, type: string): string {
   const date = new Date(recordedAt);
   const pad = (value: number) => String(value).padStart(2, '0');
   const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
-  const extension = type.includes('mp4') ? 'mp4' : 'webm';
-  return `spotlight-take-${stamp}.${extension}`;
+  return `spotlight-take-${stamp}.${recordingExtension(type)}`;
 }
 
 /** The recording formats to try, best first. Chrome and Firefox take WebM; Safari takes MP4. */
