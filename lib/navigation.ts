@@ -7,8 +7,10 @@
  * The list depends on where the learner is. Outside a course (the hub, the
  * profile) the tabs are the hub, each open course and the profile. Inside a
  * course they are the hub, that course's dashboard, its learning content, its
- * practice and the profile. That keeps three to six tabs at every point: six
- * only on the hub, where each tab label is a short course name.
+ * practice and the profile. That keeps three to seven tabs at every point:
+ * seven only on the hub, where each tab label is a short course name. With
+ * seven tabs, each tab is 52px tall and at least 44px wide from a 360px
+ * screen up. On a 320px screen a tab is about 40px wide.
  * Pages below a tab use `AppBar` with a back arrow instead.
  */
 

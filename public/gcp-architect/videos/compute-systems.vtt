@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.955
+The holiday sale starts on Friday.
+
+2
+00:00:02.975 --> 00:00:07.590
+The storefront must scale, heal itself, and cost little on quiet days.
+
+3
+00:00:07.610 --> 00:00:11.790
+Three choices: VMs, Kubernetes, or serverless.
+
+4
+00:00:11.810 --> 00:00:16.125
+A managed instance group makes identical VMs from a template.
+
+5
+00:00:16.145 --> 00:00:20.510
+It scales, heals, and rolls out updates a few VMs at a time.
+
+6
+00:00:20.530 --> 00:00:23.523
+On GKE, Autopilot runs the nodes for you.
+
+7
+00:00:23.543 --> 00:00:25.645
+Standard gives you control.
+
+8
+00:00:25.665 --> 00:00:30.605
+Pods reach Google APIs with Workload Identity Federation, not keys.
+
+9
+00:00:30.625 --> 00:00:34.230
+The trap: a key file in a Kubernetes secret.
+
+10
+00:00:34.250 --> 00:00:37.315
+Cloud Run scales on requests, down to zero.
+
+11
+00:00:37.335 --> 00:00:39.753
+Min instances stop cold starts.
+
+12
+00:00:39.773 --> 00:00:42.475
+Max instances protect the database.
+
+13
+00:00:42.495 --> 00:00:46.085
+To reach a private database, add VPC egress.
+
+14
+00:00:46.105 --> 00:00:47.497
+Jobs that run to the end?
+
+15
+00:00:47.517 --> 00:00:49.685
+Cloud Run jobs.
+
+16
+00:00:49.705 --> 00:00:50.945
+Recap.
+
+17
+00:00:50.965 --> 00:00:52.633
+MIGs scale and heal.
+
+18
+00:00:52.653 --> 00:00:54.557
+Workload Identity, no keys.
+
+19
+00:00:54.577 --> 00:00:58.230
+Cloud Run with min instances and VPC egress.
+
+20
+00:00:58.250 --> 00:01:01.100
+Try the checkpoints below.

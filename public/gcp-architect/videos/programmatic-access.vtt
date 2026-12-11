@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.005
+Every engineer clicks in the console.
+
+2
+00:00:03.025 --> 00:00:07.290
+Move them to the shell, the SDK, emulators and Terraform.
+
+3
+00:00:07.310 --> 00:00:11.090
+Start with Cloud Shell: a terminal in the browser.
+
+4
+00:00:11.110 --> 00:00:15.600
+Cloud Shell has the tools installed, and a five gigabyte home folder.
+
+5
+00:00:15.620 --> 00:00:17.412
+gcloud for most services.
+
+6
+00:00:17.432 --> 00:00:19.187
+gcloud storage for buckets.
+
+7
+00:00:19.207 --> 00:00:20.612
+bq for BigQuery.
+
+8
+00:00:20.632 --> 00:00:22.885
+kubectl inside clusters.
+
+9
+00:00:22.905 --> 00:00:27.945
+Emulators let you test Pub/Sub, Bigtable, Spanner and Firestore for free.
+
+10
+00:00:27.965 --> 00:00:30.333
+The trap: a six hour job in Cloud Shell.
+
+11
+00:00:30.353 --> 00:00:32.395
+Sessions end.
+
+12
+00:00:32.415 --> 00:00:36.205
+Terraform builds every environment the same way, from Git.
+
+13
+00:00:36.225 --> 00:00:39.665
+Keep the state in a shared bucket, never on a laptop.
+
+14
+00:00:39.685 --> 00:00:43.775
+Use the client libraries with Application Default Credentials.
+
+15
+00:00:43.795 --> 00:00:47.175
+Retry errors with exponential backoff.
+
+16
+00:00:47.195 --> 00:00:48.435
+Recap.
+
+17
+00:00:48.455 --> 00:00:50.110
+Cloud Shell and the right tool.
+
+18
+00:00:50.130 --> 00:00:51.623
+Emulators for tests.
+
+19
+00:00:51.643 --> 00:00:53.422
+Terraform with shared state.
+
+20
+00:00:53.442 --> 00:00:55.095
+ADC and backoff.
+
+21
+00:00:55.115 --> 00:00:57.965
+Try the checkpoints below.

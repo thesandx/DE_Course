@@ -1,0 +1,152 @@
+{
+  "station": "storage-systems",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The video library grows every week.",
+          "device": "big",
+          "text": "The library grows every week"
+        },
+        {
+          "say": "Keep it cheap, available and safe from deletion.",
+          "device": "card",
+          "label": "Station 2.2 · Storage systems",
+          "head": "Cheap, available and safe",
+          "headmark": "safe",
+          "headmark_at": "safe"
+        },
+        {
+          "say": "Start with Cloud Storage classes.",
+          "device": "card",
+          "label": "Buckets",
+          "head": "Pick the storage class",
+          "headmark": "class",
+          "headmark_at": "classes"
+        }
+      ]
+    },
+    {
+      "title": "Classes and lifecycle",
+      "check": {
+        "prompt": "Videos are hot for a month, then rarely watched, and kept seven years. Cheapest?",
+        "options": [
+          "Standard, lifecycle to colder classes, retention policy",
+          "Archive from day one",
+          "Standard for seven years"
+        ],
+        "answer": 0,
+        "why": "Lifecycle rules follow the access pattern, and the retention policy keeps the seven years."
+      },
+      "beats": [
+        {
+          "say": "Standard, Nearline, Coldline and Archive. The colder, the cheaper to keep.",
+          "device": "list",
+          "label": "Classes",
+          "items": ["Standard: hot", "Nearline: monthly", "Coldline: quarterly", "Archive: yearly"],
+          "items_at": ["Standard", "Nearline", "Coldline", "Archive"]
+        },
+        {
+          "say": "Colder classes charge more to read, and have a minimum time.",
+          "device": "card",
+          "label": "The catch",
+          "head": "Cold costs more to read",
+          "headmark": "read",
+          "headmark_at": "read"
+        },
+        {
+          "say": "Lifecycle rules or Autoclass move objects for you.",
+          "device": "card",
+          "label": "Automation",
+          "head": "Lifecycle rules move objects",
+          "headmark": "move",
+          "headmark_at": "move"
+        },
+        {
+          "say": "A retention policy with Bucket Lock makes objects write once, read many.",
+          "device": "card",
+          "label": "Protection",
+          "head": "Bucket Lock: write once",
+          "headmark": "write once",
+          "headmark_at": "write"
+        },
+        {
+          "say": "The trap: Archive from day one for videos watched every day.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Archive for hot data",
+          "mark": "Archive",
+          "mark_at": "Archive"
+        }
+      ]
+    },
+    {
+      "title": "Databases and backups",
+      "check": {
+        "prompt": "Cloud SQL must survive a zone failure, and reports must not slow the app. What do you set?",
+        "options": ["HA plus a read replica", "Two read replicas", "A bigger machine"],
+        "answer": 0,
+        "why": "HA covers the zone. A replica takes the report queries."
+      },
+      "beats": [
+        {
+          "say": "Read replicas spread the reads.",
+          "device": "card",
+          "label": "Replicas",
+          "head": "Replicas scale reads",
+          "headmark": "reads",
+          "headmark_at": "reads"
+        },
+        {
+          "say": "A high availability standby survives a zone.",
+          "device": "card",
+          "label": "HA",
+          "head": "The standby survives a zone",
+          "headmark": "zone",
+          "headmark_at": "zone"
+        },
+        {
+          "say": "Only backups survive a mistake.",
+          "device": "card",
+          "label": "Backups",
+          "head": "Backups survive mistakes",
+          "headmark": "mistakes",
+          "headmark_at": "mistake"
+        },
+        {
+          "say": "Keep backups out of reach: a backup vault with enforced retention.",
+          "device": "card",
+          "label": "Backup vault",
+          "head": "Backups an attacker cannot delete",
+          "headmark": "cannot delete",
+          "headmark_at": "reach"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Class by access. Lifecycle moves objects. Replicas for reads, HA for zones, backups for mistakes.",
+          "device": "list",
+          "label": "Station 2.2",
+          "items": ["Class by access", "Lifecycle moves", "Backups for mistakes"],
+          "items_at": ["Class", "Lifecycle", "backups"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

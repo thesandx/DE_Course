@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.355
+Launch is in two weeks.
+
+2
+00:00:02.375 --> 00:00:06.590
+Advise the teams on how to ship, publish the API and test it.
+
+3
+00:00:06.610 --> 00:00:09.890
+First question: how do we roll out a release?
+
+4
+00:00:09.910 --> 00:00:11.503
+Rolling for small risk.
+
+5
+00:00:11.523 --> 00:00:13.502
+Canary to test on a few users.
+
+6
+00:00:13.522 --> 00:00:15.925
+Blue green for instant rollback.
+
+7
+00:00:15.945 --> 00:00:19.760
+Cloud Run splits traffic between revisions for a canary.
+
+8
+00:00:19.780 --> 00:00:23.298
+Selling an API to partners, with a portal and analytics?
+
+9
+00:00:23.318 --> 00:00:24.520
+Apigee.
+
+10
+00:00:24.540 --> 00:00:26.908
+A simple gateway for serverless backends?
+
+11
+00:00:26.928 --> 00:00:28.680
+API Gateway.
+
+12
+00:00:28.700 --> 00:00:33.105
+The trap: building keys and rate limits into every service.
+
+13
+00:00:33.125 --> 00:00:34.655
+Unit tests on each commit.
+
+14
+00:00:34.675 --> 00:00:36.392
+Integration with emulators.
+
+15
+00:00:36.412 --> 00:00:38.590
+Load tests before the peak.
+
+16
+00:00:38.610 --> 00:00:42.800
+Move VMs, databases and files with the tool built for each.
+
+17
+00:00:42.820 --> 00:00:47.950
+Gemini Cloud Assist helps design, explain errors and find causes.
+
+18
+00:00:47.970 --> 00:00:49.210
+Recap.
+
+19
+00:00:49.230 --> 00:00:50.385
+Strategy by risk.
+
+20
+00:00:50.405 --> 00:00:52.297
+Apigee for API products.
+
+21
+00:00:52.317 --> 00:00:54.445
+Load test before the peak.
+
+22
+00:00:54.465 --> 00:00:57.315
+Try the checkpoints below.

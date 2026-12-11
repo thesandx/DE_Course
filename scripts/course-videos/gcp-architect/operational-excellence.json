@@ -1,0 +1,140 @@
+{
+  "station": "operational-excellence",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Every release is a late-night event.",
+          "device": "big",
+          "text": "Every release is late at night"
+        },
+        {
+          "say": "Make operations calm, measured and automatic.",
+          "device": "card",
+          "label": "Station 6.1 · Operational excellence",
+          "head": "Calm, measured, automatic",
+          "headmark": "automatic",
+          "headmark_at": "automatic"
+        },
+        {
+          "say": "The Well-Architected Framework gives five principles.",
+          "device": "card",
+          "label": "The pillar",
+          "head": "Five principles",
+          "headmark": "Five",
+          "headmark_at": "five"
+        }
+      ]
+    },
+    {
+      "title": "Five principles",
+      "check": {
+        "prompt": "Which practice belongs to automate and manage change?",
+        "options": ["Infrastructure as code and CI/CD", "Budgets", "On-call rotation"],
+        "answer": 0,
+        "why": "Reviewed, automated and reversible change is that principle."
+      },
+      "beats": [
+        {
+          "say": "Be ready. Manage incidents. Optimise resources. Automate change. Keep improving.",
+          "device": "list",
+          "label": "Principles",
+          "items": ["Readiness", "Incidents", "Resources", "Change", "Improvement"],
+          "items_at": ["ready", "incidents", "resources", "change", "improving"]
+        },
+        {
+          "say": "Readiness means service level objectives, monitoring and capacity plans.",
+          "device": "card",
+          "label": "Readiness",
+          "head": "SLOs before launch",
+          "headmark": "SLOs",
+          "headmark_at": "objectives"
+        },
+        {
+          "say": "Automate change: code, pipelines and small releases.",
+          "device": "card",
+          "label": "Change",
+          "head": "Small, automated releases",
+          "headmark": "automated",
+          "headmark_at": "Automate"
+        },
+        {
+          "say": "Toil is manual work that repeats. Automate it away.",
+          "device": "card",
+          "label": "Toil",
+          "head": "Automate the toil",
+          "headmark": "toil",
+          "headmark_at": "toil"
+        }
+      ]
+    },
+    {
+      "title": "SLOs and budgets",
+      "check": {
+        "prompt": "The error budget is gone by day twenty. What now?",
+        "options": ["Pause features, work on reliability", "Raise the SLO", "Keep releasing"],
+        "answer": 0,
+        "why": "A spent budget means reliability work comes first."
+      },
+      "beats": [
+        {
+          "say": "An SLO is a target for what users feel, such as fast pages.",
+          "device": "card",
+          "label": "SLO",
+          "head": "A target users feel",
+          "headmark": "users",
+          "headmark_at": "users"
+        },
+        {
+          "say": "The error budget is what the SLO allows to fail.",
+          "device": "card",
+          "label": "Error budget",
+          "head": "What may fail",
+          "headmark": "fail",
+          "headmark_at": "fail"
+        },
+        {
+          "say": "Budget spent? Pause features and fix reliability.",
+          "device": "card",
+          "label": "The policy",
+          "head": "Spent? Fix reliability",
+          "headmark": "reliability",
+          "headmark_at": "reliability"
+        },
+        {
+          "say": "The trap: an SLO of one hundred percent.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "A 100% SLO",
+          "mark": "100%",
+          "mark_at": "hundred"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Five principles. SLOs from the user's view. The error budget decides. Automate toil.",
+          "device": "list",
+          "label": "Station 6.1",
+          "items": ["Five principles", "User SLOs", "Error budget", "No toil"],
+          "items_at": ["principles", "SLOs", "budget", "toil"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.480
+Do not train what you can call.
+
+2
+00:00:02.500 --> 00:00:07.165
+Google already offers AI for images, speech, text and documents.
+
+3
+00:00:07.185 --> 00:00:10.215
+Pick the API by the type of data.
+
+4
+00:00:10.235 --> 00:00:11.477
+Images: Vision.
+
+5
+00:00:11.497 --> 00:00:13.228
+Video: Video Intelligence.
+
+6
+00:00:13.248 --> 00:00:14.478
+Audio: Speech.
+
+7
+00:00:14.498 --> 00:00:16.675
+Text: Natural Language.
+
+8
+00:00:16.695 --> 00:00:18.162
+Forms and invoices?
+
+9
+00:00:18.182 --> 00:00:20.760
+Document AI pulls out the fields.
+
+10
+00:00:20.780 --> 00:00:23.945
+Translation turns text into other languages.
+
+11
+00:00:23.965 --> 00:00:27.920
+The trap: training a custom model to read invoices.
+
+12
+00:00:27.940 --> 00:00:32.605
+Gemini Enterprise gives staff grounded chat, agents and NotebookLM.
+
+13
+00:00:32.625 --> 00:00:36.065
+Customer agents are built on the Agent Platform.
+
+14
+00:00:36.085 --> 00:00:39.750
+Model Garden holds Google, partner and open models.
+
+15
+00:00:39.770 --> 00:00:44.175
+To adapt a model: prompt first, then ground it, then tune it.
+
+16
+00:00:44.195 --> 00:00:45.435
+Recap.
+
+17
+00:00:45.455 --> 00:00:47.147
+API by data type.
+
+18
+00:00:47.167 --> 00:00:48.748
+Gemini Enterprise for staff.
+
+19
+00:00:48.768 --> 00:00:51.045
+Prompt, ground, then tune.
+
+20
+00:00:51.065 --> 00:00:53.915
+Try the checkpoints below.

@@ -2,6 +2,8 @@
 
 This folder holds the GCP Professional Data Engineer course. The course is a game: the five exam domains are five metro lines, each section of the exam guide is a station, and each line ends with a boss round.
 
+The game rules are shared with the Cloud Architect course in [`../gcp-architect/`](../gcp-architect/README.md). They live in [`../metro.ts`](../metro.ts) and [`../metro-summary.ts`](../metro-summary.ts). The screens of both courses are in [`components/gcp/screens/`](../../../components/gcp/screens). A change to a rule or a screen changes both courses. See [ADR-0025](../../../docs/adr/0025-share-one-metro-engine-between-the-gcp-exam-courses.md).
+
 The content comes from the owner's PDE Exam Lab module. A one-time script converted it into these TypeScript files. Edit the files here directly; the script is not part of the repository.
 
 ## Files
@@ -12,11 +14,11 @@ The content comes from the owner's PDE Exam Lab module. A one-time script conver
 | `questions.ts`       | The question bank for boss rounds and the mock exam. Each question names a station. |
 | `cards.ts`           | The flashcards. Each card names a line.                                             |
 | `sprint.ts`          | The service sprint: one scenario, one correct service.                              |
-| `catalog.ts`         | The study order, item ids, XP values, ranks, line progress and exam readiness.      |
-| `quiz.ts`            | Answer checks, the seeded shuffle, the boss round and the mock exam draw.           |
-| `summary.ts`         | The dashboard numbers: XP, rank, streak, daily goal and readiness.                  |
+| `catalog.ts`         | `GCP`: this course's content given to `createMetroCourse`, and its ranks.           |
+| `quiz.ts`            | Answer checks, the seeded shuffle, the boss round and the mock exam draw. Shared.   |
+| `summary.ts`         | The dashboard numbers, from the shared metro summary.                               |
 | `labs/<line>.ts`     | The hands-on labs of one line: one lab per station.                                 |
-| `labs/index.ts`      | All labs in study order, the lab id and XP, and the setup and data steps.           |
+| `labs/index.ts`      | All labs in study order, and the setup and data steps. Shared.                      |
 | `diagrams/<line>.ts` | The concept diagrams of one line, keyed by station slug.                            |
 | `diagrams/index.ts`  | All diagrams, and the lookup for one concept.                                       |
 

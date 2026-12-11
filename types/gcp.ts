@@ -181,8 +181,10 @@ export type DiagramTone =
  * stand for things that are not a Google Cloud product.
  */
 export type GcpIcon =
+  | 'ai-hypercomputer'
   | 'alloydb'
   | 'analytics-hub'
+  | 'apigee'
   | 'apis'
   | 'artifact-registry'
   | 'audit-logs'
@@ -225,6 +227,7 @@ export type GcpIcon =
   | 'firewall'
   | 'functions'
   | 'gke'
+  | 'gke-enterprise'
   | 'globe'
   | 'hsm'
   | 'iam'
@@ -247,6 +250,7 @@ export type GcpIcon =
   | 'pubsub'
   | 'quotas'
   | 'refresh'
+  | 'scc'
   | 'scheduler'
   | 'search'
   | 'secret-manager'
@@ -394,3 +398,46 @@ export type CourseDiagram = DiagramShape & {
 export type GcpDiagram = CourseDiagram & {
   concept: number;
 };
+
+/**
+ * A requirement in a case study and the design that answers it. The Cloud
+ * Architect course uses these to teach how a case study turns into answers.
+ */
+export interface CaseSolution {
+  /** The requirement, in the course's own words. */
+  need: string;
+  /** The design or product that meets it. Inline markers only. */
+  answer: string;
+  /** Why it fits, and why the obvious alternative does not. */
+  why: string;
+}
+
+/**
+ * One of the case studies the Cloud Architect exam is built on, told in the
+ * course's own words. The official PDF is linked, never copied.
+ */
+export interface CaseStudy {
+  /** URL-safe. The drill's progress id is `case:<slug>`. */
+  slug: string;
+  /** The fictional company's name, as Google's case study gives it. */
+  company: string;
+  /** One line on the business. */
+  tagline: string;
+  /** Which `--color-track-*` hue the case study uses. */
+  hue: number;
+  /** The official case study on Google's site. */
+  source: string;
+  /** The situation, in the course's own words. Course Markdown dialect. */
+  overview: string;
+  /** What the business needs, one line each. Inline markers only. */
+  business: readonly string[];
+  /** What the systems need, one line each. Inline markers only. */
+  technical: readonly string[];
+  solutions: readonly CaseSolution[];
+  /** The wrong answers the case study invites, one line each. Inline markers only. */
+  traps: readonly string[];
+  /** The target architecture. */
+  diagram: CourseDiagram;
+  /** The drill: scenario questions set at this company. */
+  questions: readonly BankQuestion[];
+}

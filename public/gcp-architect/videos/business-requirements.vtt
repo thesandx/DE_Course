@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:04.030
+The CEO says: move to the cloud and use AI.
+
+2
+00:00:04.050 --> 00:00:06.055
+That is a wish, not a requirement.
+
+3
+00:00:06.075 --> 00:00:08.490
+Your job is to turn it into one.
+
+4
+00:00:08.510 --> 00:00:13.365
+Every exam answer is decided by a requirement in the question.
+
+5
+00:00:13.385 --> 00:00:16.225
+First, ask what the business wants to change.
+
+6
+00:00:16.245 --> 00:00:21.385
+Revenue, cost, speed to market, customer experience: write each as a number.
+
+7
+00:00:21.405 --> 00:00:24.310
+Then find the non-functional needs: availability,
+
+8
+00:00:24.330 --> 00:00:27.595
+latency, cost, security and compliance.
+
+9
+00:00:27.615 --> 00:00:32.080
+A small team with a tight date points to managed and serverless products.
+
+10
+00:00:32.100 --> 00:00:36.055
+The trap is a clever design that the team cannot run.
+
+11
+00:00:36.075 --> 00:00:37.380
+Build what makes you different.
+
+12
+00:00:37.400 --> 00:00:38.815
+Buy the rest.
+
+13
+00:00:38.835 --> 00:00:43.050
+For each system, choose: build, buy, modify, or retire.
+
+14
+00:00:43.070 --> 00:00:44.350
+Then the cost model.
+
+15
+00:00:44.370 --> 00:00:48.485
+Commitments for steady load, Spot for batch, serverless for spikes.
+
+16
+00:00:48.505 --> 00:00:50.360
+Last, set recovery targets.
+
+17
+00:00:50.380 --> 00:00:52.995
+RTO is how long you may be down.
+
+18
+00:00:53.015 --> 00:00:56.220
+RPO is how much data you may lose.
+
+19
+00:00:56.240 --> 00:00:57.480
+Recap.
+
+20
+00:00:57.500 --> 00:00:58.867
+Goals as numbers.
+
+21
+00:00:58.887 --> 00:01:01.143
+Non-functional needs pick the design.
+
+22
+00:01:01.163 --> 00:01:03.440
+Build only what makes you different.
+
+23
+00:01:03.460 --> 00:01:06.310
+Try the checkpoints below.

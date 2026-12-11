@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.080
+The video library grows every week.
+
+2
+00:00:03.100 --> 00:00:06.215
+Keep it cheap, available and safe from deletion.
+
+3
+00:00:06.235 --> 00:00:09.065
+Start with Cloud Storage classes.
+
+4
+00:00:09.085 --> 00:00:11.690
+Standard, Nearline, Coldline and Archive.
+
+5
+00:00:11.710 --> 00:00:13.875
+The colder, the cheaper to keep.
+
+6
+00:00:13.895 --> 00:00:17.785
+Colder classes charge more to read, and have a minimum time.
+
+7
+00:00:17.805 --> 00:00:21.145
+Lifecycle rules or Autoclass move objects for you.
+
+8
+00:00:21.165 --> 00:00:25.830
+A retention policy with Bucket Lock makes objects write once, read many.
+
+9
+00:00:25.850 --> 00:00:30.255
+The trap: Archive from day one for videos watched every day.
+
+10
+00:00:30.275 --> 00:00:32.465
+Read replicas spread the reads.
+
+11
+00:00:32.485 --> 00:00:35.825
+A high availability standby survives a zone.
+
+12
+00:00:35.845 --> 00:00:38.135
+Only backups survive a mistake.
+
+13
+00:00:38.155 --> 00:00:43.085
+Keep backups out of reach: a backup vault with enforced retention.
+
+14
+00:00:43.105 --> 00:00:44.345
+Recap.
+
+15
+00:00:44.365 --> 00:00:45.732
+Class by access.
+
+16
+00:00:45.752 --> 00:00:47.408
+Lifecycle moves objects.
+
+17
+00:00:47.428 --> 00:00:51.280
+Replicas for reads, HA for zones, backups for mistakes.
+
+18
+00:00:51.300 --> 00:00:54.150
+Try the checkpoints below.

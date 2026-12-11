@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.005
+They say the platform is resilient.
+
+2
+00:00:03.025 --> 00:00:06.540
+Prove it before the peak: break it, attack it, and load it.
+
+3
+00:00:06.560 --> 00:00:09.240
+Start by breaking it on purpose.
+
+4
+00:00:09.260 --> 00:00:10.477
+Pick the steady state.
+
+5
+00:00:10.497 --> 00:00:11.590
+State a hypothesis.
+
+6
+00:00:11.610 --> 00:00:12.678
+Inject a fault.
+
+7
+00:00:12.698 --> 00:00:13.253
+Watch.
+
+8
+00:00:13.273 --> 00:00:14.325
+Learn.
+
+9
+00:00:14.345 --> 00:00:18.110
+Stop the instances in one zone and watch the SLIs.
+
+10
+00:00:18.130 --> 00:00:20.770
+Start small, with a way to stop at once.
+
+11
+00:00:20.790 --> 00:00:24.770
+The trap: trusting a failover that was never tested.
+
+12
+00:00:24.790 --> 00:00:29.180
+Penetration tests on your own projects need no request to Google.
+
+13
+00:00:29.200 --> 00:00:33.565
+Follow the acceptable use policy, and test only your resources.
+
+14
+00:00:33.585 --> 00:00:37.175
+Load test above the forecast peak, from many regions.
+
+15
+00:00:37.195 --> 00:00:38.250
+Watch the quotas.
+
+16
+00:00:38.270 --> 00:00:40.750
+They are often the first wall.
+
+17
+00:00:40.770 --> 00:00:42.010
+Recap.
+
+18
+00:00:42.030 --> 00:00:43.735
+Chaos with a hypothesis.
+
+19
+00:00:43.755 --> 00:00:45.448
+Pen test your own projects.
+
+20
+00:00:45.468 --> 00:00:48.470
+Load test past the peak and watch quotas.
+
+21
+00:00:48.490 --> 00:00:51.340
+Try the checkpoints below.

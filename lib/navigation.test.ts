@@ -37,6 +37,7 @@ describe('tabsFor', () => {
       '/gcp',
       '/k8s',
       '/spotlight',
+      '/gcp-architect',
       '/profile',
     ]);
     expect(tabsFor('/profile').map((tab) => tab.href)).toEqual([
@@ -45,6 +46,7 @@ describe('tabsFor', () => {
       '/gcp',
       '/k8s',
       '/spotlight',
+      '/gcp-architect',
       '/profile',
     ]);
   });

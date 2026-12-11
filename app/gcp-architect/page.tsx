@@ -1,30 +1,62 @@
 import type { Metadata } from 'next';
 
-import { CourseComingSoon } from '@/components/course/CourseComingSoon';
+import { CourseJoin } from '@/components/course/CourseJoin';
+import { GcpDashboard } from '@/components/gcp/GcpDashboard';
 import { AppShell } from '@/components/layout/AppShell';
-import { getSoonCourse } from '@/lib/course/courses';
-import { requireLearner } from '@/services/learner.service';
+import { getCourse } from '@/lib/course/courses';
+import { CASE_QUESTIONS, CASE_XP, caseProgress, PCA } from '@/lib/course/gcp-architect/catalog';
+import { requirePcaLearner } from '@/services/learner.service';
 
 /**
- * The Professional Cloud Architect course. It is not open yet, so the page
- * says so and lists the exam sections it will cover. It has no tracker and
- * no join button. When the course opens, this page becomes its dashboard.
+ * The Cloud Architect course home. A learner in the course sees their
+ * dashboard: rank, today's XP goal, readiness, the network of lines and the
+ * case studies. A learner not in it yet sees the six lines and the button to join.
  */
 
 export const metadata: Metadata = {
   title: 'GCP Professional Cloud Architect',
   description:
-    'Prep for the Google Cloud Certified Professional Cloud Architect exam. The course is being written; see the exam sections it will cover.',
+    'Prepare for the Google Cloud Professional Cloud Architect exam: six exam sections as metro lines, the four case studies, labs, flashcards and a mock exam.',
 };
 
 export const dynamic = 'force-dynamic';
 
 export default async function GcpArchitectCoursePage() {
-  const { shell } = await requireLearner('/gcp-architect');
+  const { name, joined, progress, summary, today, shell } = await requirePcaLearner(
+    '/gcp-architect',
+    { allowUnenrolled: true },
+  );
+  const cases = caseProgress(progress.done);
 
   return (
     <AppShell {...shell}>
-      <CourseComingSoon course={getSoonCourse('gcp-architect')} />
+      {joined ? (
+        <GcpDashboard
+          course={PCA}
+          questionCount={PCA.questions.length + cases.total * CASE_QUESTIONS}
+          name={name}
+          progress={progress}
+          summary={summary}
+          today={today}
+          extraDrills={[
+            {
+              href: '/gcp-architect/case-studies',
+              title: 'Case studies',
+              detail: `${cases.done} of ${cases.total} passed · +${CASE_XP} XP each`,
+            },
+          ]}
+        />
+      ) : (
+        <CourseJoin
+          course={getCourse('gcp-architect')}
+          previewTitle="The six lines"
+          preview={PCA.lines.map((line) => ({
+            title: line.title,
+            detail: `${line.stations.length} stations · ${line.weight}% of the exam · boss: ${line.boss.title}`,
+            hue: line.hue,
+          }))}
+        />
+      )}
     </AppShell>
   );
 }

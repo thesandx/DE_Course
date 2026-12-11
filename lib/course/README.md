@@ -6,6 +6,7 @@ The platform has these courses:
 
 - **DE** (`/de`): the senior data engineering course. Its tracks, lessons, problems and loop guides are in this folder.
 - **GCP** (`/gcp`): GCP Professional Data Engineer exam prep, as a metro map game. Its content and rules are in [`gcp/`](./gcp/README.md).
+- **PCA** (`/gcp-architect`): GCP Professional Cloud Architect exam prep, on the same metro engine, with four case-study drills. Its content and rules are in [`gcp-architect/`](./gcp-architect/README.md).
 - **K8s** (`/k8s`): Kubernetes for data engineers, as a voyage through ports. Its content and rules are in [`k8s/`](./k8s/README.md).
 - **Spotlight** (`/spotlight`): speaking simple, clear English on global tech stages, as a theatre season in acts, with a studio of practice rooms. Its content and rules are in [`spotlight/`](./spotlight/README.md).
 
@@ -31,6 +32,8 @@ A learner joins each course separately. Each course keeps its own tracker in `le
 | `search-index.ts`                                                               | The search index of each course: its entries, examples and browse list.                            |
 | `search.ts`                                                                     | Search matching and ranking. Safe for client components.                                           |
 | `gcp/`                                                                          | The GCP course. See [`gcp/README.md`](./gcp/README.md).                                            |
+| `gcp-architect/`                                                                | The Cloud Architect course. See [`gcp-architect/README.md`](./gcp-architect/README.md).            |
+| `metro.ts`, `metro-summary.ts`, `metro-courses.ts`                              | The shared metro engine of both GCP exam courses. See ADR-0025.                                    |
 | `k8s/`                                                                          | The Kubernetes course. See [`k8s/README.md`](./k8s/README.md).                                     |
 | `spotlight/`                                                                    | The Spotlight speaking course. See [`spotlight/README.md`](./spotlight/README.md).                 |
 | `videos/`                                                                       | The explainer videos of the courses. See [Explainer videos](#explainer-videos).                    |
@@ -224,7 +227,7 @@ Each course has a search page at `/<slug>/search`. The top bar opens it: a searc
 
 The index is built on the server from the catalogue and sent to the page. The page filters it in the browser, so results change on each keystroke. An entry holds the title, where the item sits, and the terms inside it: headings, **bold** terms, «code» and table headers. The full text of a lesson does not ship. So a term that a learner will search for must be marked in the text, as a heading, bold or code.
 
-A `##` section of a DE lesson is a topic entry. It opens the lesson at `#section-<n>`, which `Prose sectioned` sets. A GCP concept opens its station at `#concept-<n>`, and a GCP lab opens at `/gcp/labs/<station>`. A Kubernetes or Spotlight lesson opens at its page, and its lab opens at `#lab` on that page. A Spotlight act is an `act` entry, and a studio room is a `drill` entry.
+A `##` section of a DE lesson is a topic entry. It opens the lesson at `#section-<n>`, which `Prose sectioned` sets. A concept of a metro course (GCP or PCA) opens its station at `#concept-<n>`, and its lab opens at `<base>/labs/<station>`. A PCA case study opens at `/gcp-architect/case-studies/<slug>`. A Kubernetes or Spotlight lesson opens at its page, and its lab opens at `#lab` on that page. A Spotlight act is an `act` entry, and a studio room is a `drill` entry.
 
 ## Progress and XP
 
@@ -232,7 +235,9 @@ Item ids are `lesson:<track>:<lesson>`, `problem:<slug>` and `lab:<track>`. A le
 
 ## Add a course
 
-1. Add the slug to `COURSE_SLUGS` and an entry to `COURSES` in `courses.ts`. Set `status: 'soon'` to list it on the hub before it opens. A course that is not open keeps its slug out of `COURSE_SLUGS`, gives a `plan` of its parts, and has one page at its `href` that renders `CourseComingSoon` (see `app/gcp-architect/page.tsx`). Then add the slug to the notes: the `course` enum in `services/notes.service.ts`, the key rules in `lib/notes/targets.ts` and the filter in `components/notes/NotesLibrary.tsx`.
+A new Google Cloud exam course can use the metro engine. Give its content to `createMetroCourse` in `lib/course/metro.ts`, add it to `METRO_COURSES` in `metro-courses.ts`, and copy the thin pages of `app/gcp-architect/`. Then do the steps below that the metro engine does not already do.
+
+1. Add the slug to `COURSE_SLUGS` and an entry to `COURSES` in `courses.ts`. Set `status: 'soon'` to list it on the hub before it opens. A course that is not open keeps its slug out of `COURSE_SLUGS`, gives a `plan` of its parts, and has one page at its `href` that renders `CourseComingSoon`. A course opens when its slug moves into `COURSE_SLUGS` and its `status` changes to `'open'`. Then add the slug to the notes: the `course` enum in `services/notes.service.ts`, the key rules in `lib/notes/targets.ts` and the filter in `components/notes/NotesLibrary.tsx`.
 2. Put its content and rules in `lib/course/<slug>/`. Make item ids that include a kind, such as `station:<slug>`.
 3. Add an entry to `COURSE_RULES` in `rules.ts`. The server refuses every item id that `isKnownItem` does not accept.
 4. Add a case to `hubStats` in `hub.ts` and a shell stats function in `shell-stats.ts`.
@@ -244,9 +249,9 @@ Item ids are `lesson:<track>:<lesson>`, `problem:<slug>` and `lab:<track>`. A le
 
 ## Explainer videos
 
-Each GCP station, each DE track, each Kubernetes port and each Spotlight act has one explainer video of one to three minutes. The station page, the track page, the port page and the act page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
+Each GCP station, each PCA station, each DE track, each Kubernetes port and each Spotlight act has one explainer video of one to three minutes. The station page, the track page, the port page and the act page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
 
-A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `de`, `k8s` or `spotlight`.
+A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `gcp-architect`, `de`, `k8s` or `spotlight`.
 
 | Part                             | Where                                                  |
 | -------------------------------- | ------------------------------------------------------ |
@@ -258,7 +263,7 @@ A video has three parts, and each part lives in a different place. `<course>` is
 
 [`services/course-video.service.ts`](../../services/course-video.service.ts) signs a read URL for the MP4 file. When the file is not in the bucket, the page shows no player. The reasons are in [ADR-0013](../../docs/adr/0013-make-station-videos-with-simcraft-and-keep-them-in-the-bucket.md).
 
-Do not edit `videos/gcp.ts`, `videos/de.ts`, `videos/k8s.ts` or `videos/spotlight.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
+Do not edit the files in `videos/` that `collect.py` writes: `gcp.ts`, `gcp-architect.ts`, `de.ts`, `k8s.ts` and `spotlight.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
 
 ### Rules for a video
 

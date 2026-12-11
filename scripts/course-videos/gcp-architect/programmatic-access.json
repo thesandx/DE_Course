@@ -1,0 +1,144 @@
+{
+  "station": "programmatic-access",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Every engineer clicks in the console.",
+          "device": "big",
+          "text": "Everyone clicks in the console"
+        },
+        {
+          "say": "Move them to the shell, the SDK, emulators and Terraform.",
+          "device": "card",
+          "label": "Station 5.2 · Programmatic access",
+          "head": "Shell, SDK and Terraform",
+          "headmark": "Terraform",
+          "headmark_at": "Terraform"
+        },
+        {
+          "say": "Start with Cloud Shell: a terminal in the browser.",
+          "device": "card",
+          "label": "Cloud Shell",
+          "head": "A terminal in the browser",
+          "headmark": "browser",
+          "headmark_at": "browser"
+        }
+      ]
+    },
+    {
+      "title": "Shell and tools",
+      "check": {
+        "prompt": "Load a CSV file into a BigQuery table from the shell. Which tool?",
+        "options": ["bq", "kubectl", "gcloud storage"],
+        "answer": 0,
+        "why": "bq is BigQuery's own command-line tool."
+      },
+      "beats": [
+        {
+          "say": "Cloud Shell has the tools installed, and a five gigabyte home folder.",
+          "device": "card",
+          "label": "Cloud Shell",
+          "head": "Tools ready, home kept",
+          "headmark": "home",
+          "headmark_at": "home"
+        },
+        {
+          "say": "gcloud for most services. gcloud storage for buckets. bq for BigQuery. kubectl inside clusters.",
+          "device": "list",
+          "label": "The tools",
+          "items": ["gcloud", "gcloud storage", "bq", "kubectl"],
+          "items_at": ["most", "buckets", "BigQuery", "clusters"]
+        },
+        {
+          "say": "Emulators let you test Pub/Sub, Bigtable, Spanner and Firestore for free.",
+          "device": "card",
+          "label": "Emulators",
+          "head": "Test locally, for free",
+          "headmark": "free",
+          "headmark_at": "free"
+        },
+        {
+          "say": "The trap: a six hour job in Cloud Shell. Sessions end.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Long jobs in Cloud Shell",
+          "mark": "Long jobs",
+          "mark_at": "job"
+        }
+      ]
+    },
+    {
+      "title": "Code and credentials",
+      "check": {
+        "prompt": "How should code on Cloud Run get credentials?",
+        "options": [
+          "Application Default Credentials and an attached service account",
+          "A key file in the image",
+          "An API key in the URL"
+        ],
+        "answer": 0,
+        "why": "The library finds the attached account by itself, with no key to leak."
+      },
+      "beats": [
+        {
+          "say": "Terraform builds every environment the same way, from Git.",
+          "device": "card",
+          "label": "Terraform",
+          "head": "Same code, same environments",
+          "headmark": "same",
+          "headmark_at": "same"
+        },
+        {
+          "say": "Keep the state in a shared bucket, never on a laptop.",
+          "device": "card",
+          "label": "State",
+          "head": "Shared remote state",
+          "headmark": "Shared",
+          "headmark_at": "shared"
+        },
+        {
+          "say": "Use the client libraries with Application Default Credentials.",
+          "device": "card",
+          "label": "Code",
+          "head": "Application Default Credentials",
+          "headmark": "Default",
+          "headmark_at": "Default"
+        },
+        {
+          "say": "Retry errors with exponential backoff.",
+          "device": "card",
+          "label": "Retries",
+          "head": "Exponential backoff",
+          "headmark": "backoff",
+          "headmark_at": "backoff"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Cloud Shell and the right tool. Emulators for tests. Terraform with shared state. ADC and backoff.",
+          "device": "list",
+          "label": "Station 5.2",
+          "items": ["Shell and tools", "Emulators", "Terraform state", "ADC and backoff"],
+          "items_at": ["Shell", "Emulators", "Terraform", "backoff"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

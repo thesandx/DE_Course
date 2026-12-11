@@ -1,20 +1,23 @@
 import Link from 'next/link';
 
 import { Icon } from '@/components/layout/Icon';
+import { hueStyle } from '@/lib/course/hue';
 import {
   BOSS_XP,
   bossId,
   labId,
   lineProgress,
+  type MetroCourse,
   stationId,
   stationXp,
-} from '@/lib/course/gcp/catalog';
-import { hueStyle } from '@/lib/course/hue';
+} from '@/lib/course/metro';
 import type { DoneMap } from '@/lib/course/progress';
 import { cn } from '@/lib/utils';
 import type { GcpLine } from '@/types/gcp';
 
 export interface MetroLineProps {
+  /** The metro course the line belongs to. Only its links are read. */
+  course: Pick<MetroCourse, 'stationHref' | 'bossHref'>;
   line: GcpLine;
   done: DoneMap;
   /** The station the learner should ride next, highlighted on the map. */
@@ -26,7 +29,7 @@ export interface MetroLineProps {
  * station, and the boss at the terminus. A finished stop is filled, the next
  * stop pulses, and the boss is locked until every stop is done.
  */
-export function MetroLine({ line, done, nextSlug }: MetroLineProps) {
+export function MetroLine({ course, line, done, nextSlug }: MetroLineProps) {
   const hue = hueStyle(line.hue);
   const progress = lineProgress(line, done);
   const bossBeaten = done[bossId(line.slug)] !== undefined;
@@ -62,7 +65,7 @@ export function MetroLine({ line, done, nextSlug }: MetroLineProps) {
               </span>
             </span>
             <Link
-              href={`/gcp/lines/${line.slug}/${station.slug}`}
+              href={course.stationHref(line.slug, station.slug)}
               className={cn(
                 'bg-surface rounded-card shadow-card hover:border-line-strong flex min-h-16 min-w-0 flex-1 items-center gap-3 border px-4 py-3 transition-colors',
                 next ? 'border-ink' : 'border-line',
@@ -105,7 +108,7 @@ export function MetroLine({ line, done, nextSlug }: MetroLineProps) {
         </span>
         {progress.bossOpen || bossBeaten ? (
           <Link
-            href={`/gcp/lines/${line.slug}/boss`}
+            href={course.bossHref(line.slug)}
             className="bg-night-glow text-on-night rounded-card shadow-raised flex min-h-16 flex-1 items-center gap-3 px-4 py-3"
           >
             <span className="flex min-w-0 flex-1 flex-col">

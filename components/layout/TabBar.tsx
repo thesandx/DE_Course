@@ -101,7 +101,9 @@ export function TabBar({ className }: TabBarProps) {
         {tabs.map((tab, index) => {
           const active = index === activeIndex;
           return (
-            <li key={tab.href} className="relative flex-1">
+            // min-w-0 keeps every tab the same width, so the pill lines up even
+            // when a label is wider than its tab on a 320px screen.
+            <li key={tab.href} className="relative min-w-0 flex-1">
               <Link
                 href={tab.href}
                 aria-current={tab.href === current ? 'page' : undefined}

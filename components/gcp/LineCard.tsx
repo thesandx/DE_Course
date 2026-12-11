@@ -1,13 +1,15 @@
 import Link from 'next/link';
 
 import { Icon } from '@/components/layout/Icon';
-import { lineProgress, stationId } from '@/lib/course/gcp/catalog';
 import { hueStyle } from '@/lib/course/hue';
+import { lineProgress, type MetroCourse, stationId } from '@/lib/course/metro';
 import type { DoneMap } from '@/lib/course/progress';
 import { cn } from '@/lib/utils';
 import type { GcpLine } from '@/types/gcp';
 
 export interface LineCardProps {
+  /** The metro course the line belongs to. Only its links are read. */
+  course: Pick<MetroCourse, 'lineHref'>;
   line: GcpLine;
   done: DoneMap;
 }
@@ -17,12 +19,12 @@ export interface LineCardProps {
  * map — one dot per station and the boss at the end — so progress reads at a
  * glance.
  */
-export function LineCard({ line, done }: LineCardProps) {
+export function LineCard({ course, line, done }: LineCardProps) {
   const hue = hueStyle(line.hue);
   const progress = lineProgress(line, done);
   return (
     <Link
-      href={`/gcp/lines/${line.slug}`}
+      href={course.lineHref(line.slug)}
       className={cn(
         'bg-surface border-line rounded-card shadow-card hover:shadow-raised flex h-full flex-col gap-3 border border-t-4 p-5 transition-shadow',
         hue.edge,

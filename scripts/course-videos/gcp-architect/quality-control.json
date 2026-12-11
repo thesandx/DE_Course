@@ -1,0 +1,131 @@
+{
+  "station": "quality-control",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "How do you know a release is good?",
+          "device": "big",
+          "text": "How do you know it is good?"
+        },
+        {
+          "say": "Define the gates a change must pass, and the numbers that prove quality.",
+          "device": "card",
+          "label": "Station 6.5 · Quality control",
+          "head": "Gates and numbers",
+          "headmark": "numbers",
+          "headmark_at": "numbers"
+        },
+        {
+          "say": "A failed gate stops the release.",
+          "device": "card",
+          "label": "The rule",
+          "head": "A failed gate stops it",
+          "headmark": "stops",
+          "headmark_at": "stops"
+        }
+      ]
+    },
+    {
+      "title": "Quality gates",
+      "check": {
+        "prompt": "What stops a vulnerable image from reaching production?",
+        "options": ["Image scan plus Binary Authorization", "A code review", "A budget alert"],
+        "answer": 0,
+        "why": "The scan finds the problem, and Binary Authorization refuses images without the attestation."
+      },
+      "beats": [
+        {
+          "say": "Review. Static checks. Tests. Image scans and attestations. A canary.",
+          "device": "list",
+          "label": "Gates",
+          "items": ["Review", "Static checks", "Tests", "Scans", "Canary"],
+          "items_at": ["Review", "Static", "Tests", "scans", "canary"]
+        },
+        {
+          "say": "Cheap checks run first. The canary runs last, with real users.",
+          "device": "card",
+          "label": "Order",
+          "head": "Cheap checks first",
+          "headmark": "first",
+          "headmark_at": "first"
+        },
+        {
+          "say": "Check data quality too: schema, nulls and freshness.",
+          "device": "card",
+          "label": "Data",
+          "head": "Data has gates too",
+          "headmark": "Data",
+          "headmark_at": "data"
+        },
+        {
+          "say": "The trap: turning off a failing test to hit the date.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Skipping a failing test",
+          "mark": "Skipping",
+          "mark_at": "turning"
+        }
+      ]
+    },
+    {
+      "title": "Measure quality",
+      "check": {
+        "prompt": "One number shows whether releases are getting safer. Which?",
+        "options": ["Change failure rate", "Lines of code", "Number of tests"],
+        "answer": 0,
+        "why": "It is the share of releases that cause a failure."
+      },
+      "beats": [
+        {
+          "say": "Measure outcomes, not activity.",
+          "device": "card",
+          "label": "Outcomes",
+          "head": "Outcomes, not activity",
+          "headmark": "Outcomes",
+          "headmark_at": "outcomes"
+        },
+        {
+          "say": "SLO attainment. Change failure rate. Time to restore. Escaped defects.",
+          "device": "list",
+          "label": "Measures",
+          "items": ["SLO attainment", "Change failure rate", "Time to restore", "Escaped defects"],
+          "items_at": ["SLO", "failure", "restore", "Escaped"]
+        },
+        {
+          "say": "Speed and stability go together in good teams.",
+          "device": "card",
+          "label": "Both",
+          "head": "Fast and stable",
+          "headmark": "stable",
+          "headmark_at": "stability"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Gates in order. Never skip one. Measure outcomes like change failure rate.",
+          "device": "list",
+          "label": "Station 6.5",
+          "items": ["Gates in order", "Never skip", "Measure outcomes"],
+          "items_at": ["Gates", "skip", "outcomes"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

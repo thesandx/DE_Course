@@ -23,18 +23,18 @@ describe('the course list', () => {
     ]);
     expect(isCourseSlug('k8s')).toBe(true);
     expect(isCourseSlug('rust')).toBe(false);
-    expect(isCourseSlug('gcp-architect')).toBe(false);
+    expect(isCourseSlug('gcp-architect')).toBe(true);
   });
 
   it('keeps a course that is not open yet out of the joinable slugs', () => {
     const soon = COURSES.filter((course) => course.status === 'soon');
-    expect(soon.map((course) => course.slug)).toEqual(['gcp-architect']);
     for (const course of soon) {
       expect(isCourseSlug(course.slug)).toBe(false);
       expect(course.plan?.length ?? 0).toBeGreaterThan(0);
+      expect(getSoonCourse(course.slug).href).toBe(`/${course.slug}`);
     }
-    expect(getSoonCourse('gcp-architect').href).toBe('/gcp-architect');
     expect(() => getSoonCourse('gcp')).toThrow();
+    expect(() => getSoonCourse('gcp-architect')).toThrow();
   });
 
   it('finds the course a path sits in', () => {
@@ -42,8 +42,9 @@ describe('the course list', () => {
     expect(courseFromPath('/de')).toBe('de');
     expect(courseFromPath('/k8s/ports/setup')).toBe('k8s');
     expect(courseFromPath('/profile')).toBeUndefined();
-    // A course that is not open yet is not a course a path sits in.
-    expect(courseFromPath('/gcp-architect')).toBeUndefined();
+    // The architect course is its own course, not a page of the gcp course.
+    expect(courseFromPath('/gcp-architect/lines/design')).toBe('gcp-architect');
+    expect(courseFromPath('/gcp-architecture')).toBeUndefined();
     expect(courseFromPath('/')).toBeUndefined();
   });
 });
@@ -56,6 +57,9 @@ describe('hubStats', () => {
     const gcp = hubStats(EMPTY_LEARNER, 'gcp', '2026-11-01');
     expect(gcp).toMatchObject({ xp: 0, ratio: 0 });
     expect(gcp.nextHref).toBe('/gcp/lines/design/security-compliance');
+    const pca = hubStats(EMPTY_LEARNER, 'gcp-architect', '2026-11-01');
+    expect(pca).toMatchObject({ xp: 0, ratio: 0 });
+    expect(pca.nextHref).toBe('/gcp-architect/lines/design/business-requirements');
   });
 
   it('counts only the course it is asked about', () => {
@@ -72,5 +76,17 @@ describe('hubStats', () => {
     expect(hubStats(record, 'gcp', '2026-11-01').nextHref).toBe(
       '/gcp/lines/design/reliability-fidelity',
     );
+  });
+
+  it('gives XP for a passed case-study drill in the architect course', () => {
+    const record = applyCourseCompletion(
+      EMPTY_LEARNER,
+      'gcp-architect',
+      'case:cymbal-retail',
+      true,
+      '2026-11-01',
+    );
+    expect(hubStats(record, 'gcp-architect', '2026-11-01').xp).toBe(75);
+    expect(hubStats(record, 'gcp', '2026-11-01').xp).toBe(0);
   });
 });

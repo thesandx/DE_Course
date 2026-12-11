@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.155
+Doctors found the outage before we did.
+
+2
+00:00:03.175 --> 00:00:08.015
+Set up monitoring, logs, traces and alerts that find problems first.
+
+3
+00:00:08.035 --> 00:00:10.690
+Start with metrics and logs.
+
+4
+00:00:10.710 --> 00:00:14.800
+Install the Ops Agent on VMs for memory and app metrics.
+
+5
+00:00:14.820 --> 00:00:18.660
+Log sinks route logs to storage, BigQuery or Pub/Sub.
+
+6
+00:00:18.680 --> 00:00:22.595
+An organisation sink covers every project, new ones too.
+
+7
+00:00:22.615 --> 00:00:24.358
+Trace finds the slow service.
+
+8
+00:00:24.378 --> 00:00:26.382
+Profiler finds the hungry code.
+
+9
+00:00:26.402 --> 00:00:29.030
+Error Reporting finds new crashes.
+
+10
+00:00:29.050 --> 00:00:33.705
+The trap: expecting memory metrics with no agent installed.
+
+11
+00:00:33.725 --> 00:00:37.065
+Page on what users feel: errors and latency.
+
+12
+00:00:37.085 --> 00:00:40.825
+Burn-rate alerts fire when the error budget burns too fast.
+
+13
+00:00:40.845 --> 00:00:44.560
+A metric-absence alert catches a job that went silent.
+
+14
+00:00:44.580 --> 00:00:49.285
+Delete alerts nobody acts on, or people ignore the real one.
+
+15
+00:00:49.305 --> 00:00:50.545
+Recap.
+
+16
+00:00:50.565 --> 00:00:51.920
+Agent on VMs.
+
+17
+00:00:51.940 --> 00:00:53.308
+Organisation sinks.
+
+18
+00:00:53.328 --> 00:00:55.632
+Trace, Profiler, Error Reporting.
+
+19
+00:00:55.652 --> 00:00:57.505
+Page on symptoms.
+
+20
+00:00:57.525 --> 00:01:00.375
+Try the checkpoints below.

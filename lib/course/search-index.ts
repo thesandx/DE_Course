@@ -13,7 +13,8 @@
 
 import { COMPANIES, DIFFICULTY_LABELS, KIND_LABELS, PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
-import { getLab, LINES } from '@/lib/course/gcp/catalog';
+import { GCP } from '@/lib/course/gcp/catalog';
+import { CASE_STUDIES, caseStudyHref, PCA } from '@/lib/course/gcp-architect/catalog';
 import { hueStyle } from '@/lib/course/hue';
 import {
   DOJO,
@@ -25,6 +26,7 @@ import {
 } from '@/lib/course/k8s/catalog';
 import { DOCKER_LABS } from '@/lib/course/labs';
 import { type Block, parseMarkdown, stripInline } from '@/lib/course/markdown';
+import type { MetroCourse } from '@/lib/course/metro';
 import { sectionAnchor } from '@/lib/course/search';
 import {
   actCode,
@@ -193,11 +195,11 @@ function deIndex(): SearchEntry[] {
   return entries;
 }
 
-function gcpIndex(): SearchEntry[] {
+function metroIndex(course: MetroCourse): SearchEntry[] {
   const entries: SearchEntry[] = [];
-  for (const line of LINES) {
+  for (const line of course.lines) {
     const dot = hueStyle(line.hue).fill;
-    const lineHref = `/gcp/lines/${line.slug}`;
+    const lineHref = course.lineHref(line.slug);
     entries.push({
       id: `line:${line.slug}`,
       kind: 'line',
@@ -237,14 +239,14 @@ function gcpIndex(): SearchEntry[] {
       });
     }
     for (const station of line.stations) {
-      const lab = getLab(station.slug);
+      const lab = course.getLab(station.slug);
       if (lab === undefined) continue;
       entries.push({
         id: `lab:${station.slug}`,
         kind: 'lab',
         title: `Lab ${station.code}: ${lab.title}`,
         context: `${station.code} ${station.title}`,
-        href: `/gcp/labs/${station.slug}`,
+        href: course.labHref(station.slug),
         dot,
         detail: `Hands-on lab · about ${lab.minutes} minutes`,
         keywords: [
@@ -271,19 +273,19 @@ function gcpIndex(): SearchEntry[] {
     {
       slug: 'flashcards',
       title: 'Flashcards',
-      href: '/gcp/practice/flashcards',
+      href: `${course.base}/practice/flashcards`,
       detail: 'Flashcards for every exam domain.',
     },
     {
       slug: 'sprint',
       title: 'Service sprint',
-      href: '/gcp/practice/sprint',
+      href: `${course.base}/practice/sprint`,
       detail: 'A 60-second drill: match each requirement to the service that fits.',
     },
     {
       slug: 'mock',
       title: 'Mock exam',
-      href: '/gcp/practice/mock',
+      href: `${course.base}/practice/mock`,
       detail: '50 questions, weighted by exam domain, with a review of every miss.',
     },
   ];
@@ -297,6 +299,28 @@ function gcpIndex(): SearchEntry[] {
       dot: 'bg-brand',
       detail: drill.detail,
       keywords: ['practice', 'drill'],
+    });
+  }
+  return entries;
+}
+
+function pcaIndex(): SearchEntry[] {
+  const entries = metroIndex(PCA);
+  for (const study of CASE_STUDIES) {
+    entries.push({
+      id: `case:${study.slug}`,
+      kind: 'drill',
+      title: `Case study: ${study.company}`,
+      context: 'Case studies',
+      href: caseStudyHref(study.slug),
+      dot: hueStyle(study.hue).fill,
+      detail: study.tagline,
+      keywords: [
+        'case study',
+        study.company,
+        ...study.solutions.map((solution) => stripInline(solution.answer)),
+        ...termsOf(study.overview),
+      ],
     });
   }
   return entries;
@@ -538,9 +562,10 @@ function spotlightIndex(): SearchEntry[] {
 
 const BUILDERS: Readonly<Record<CourseSlug, () => SearchEntry[]>> = {
   de: deIndex,
-  gcp: gcpIndex,
+  gcp: () => metroIndex(GCP),
   k8s: k8sIndex,
   spotlight: spotlightIndex,
+  'gcp-architect': pcaIndex,
 };
 
 const cache = new Map<CourseSlug, readonly SearchEntry[]>();
@@ -578,6 +603,14 @@ export const SEARCH_EXAMPLES: Readonly<Record<CourseSlug, readonly string[]>> = 
   ],
   k8s: ['rolling update', 'NetworkPolicy', 'readiness probe', 'Helm', 'CrashLoopBackOff', 'Spark'],
   spotlight: ['fillers', 'needful', 'word stress', 'answer first', 'panel', 'keynote'],
+  'gcp-architect': [
+    'Shared VPC',
+    'RTO',
+    'Apigee',
+    'Interconnect',
+    'Cloud Deploy',
+    'EHR Healthcare',
+  ],
 };
 
 /** What a course's search finds, for the heading and the placeholder. */
@@ -586,4 +619,5 @@ export const SEARCH_SCOPE: Readonly<Record<CourseSlug, string>> = {
   gcp: 'service, station or concept',
   k8s: 'object, command or lesson',
   spotlight: 'skill, phrase or lesson',
+  'gcp-architect': 'service, station or case study',
 };

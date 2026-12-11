@@ -68,6 +68,34 @@ const HUES: Readonly<Record<number, HueStyle>> = {
     edge: 'border-t-track-7',
     border: 'border-track-7',
   },
+  8: {
+    fill: 'bg-track-8',
+    text: 'text-track-8',
+    rail: 'border-l-track-8',
+    edge: 'border-t-track-8',
+    border: 'border-track-8',
+  },
+  9: {
+    fill: 'bg-track-9',
+    text: 'text-track-9',
+    rail: 'border-l-track-9',
+    edge: 'border-t-track-9',
+    border: 'border-track-9',
+  },
+  10: {
+    fill: 'bg-track-10',
+    text: 'text-track-10',
+    rail: 'border-l-track-10',
+    edge: 'border-t-track-10',
+    border: 'border-track-10',
+  },
+  11: {
+    fill: 'bg-track-11',
+    text: 'text-track-11',
+    rail: 'border-l-track-11',
+    edge: 'border-t-track-11',
+    border: 'border-track-11',
+  },
 };
 
 export function hueStyle(hue: number): HueStyle {

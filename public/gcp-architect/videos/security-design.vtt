@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.205
+A stolen key leaked customer data.
+
+2
+00:00:03.225 --> 00:00:07.415
+Design identity, keys and perimeters so it cannot happen again.
+
+3
+00:00:07.435 --> 00:00:10.440
+Start with who can do what: IAM.
+
+4
+00:00:10.460 --> 00:00:14.725
+Grant predefined roles to groups, at the lowest level that works.
+
+5
+00:00:14.745 --> 00:00:16.413
+Avoid service account keys.
+
+6
+00:00:16.433 --> 00:00:18.735
+Use impersonation instead.
+
+7
+00:00:18.755 --> 00:00:22.845
+A deny policy blocks a permission, whatever roles are granted.
+
+8
+00:00:22.865 --> 00:00:28.655
+Keys: default, your own in Cloud KMS, hardware in Cloud HSM, or outside Google.
+
+9
+00:00:28.675 --> 00:00:32.980
+Passwords and API keys live in Secret Manager.
+
+10
+00:00:33.000 --> 00:00:38.790
+VPC Service Controls stop data leaving your projects, even with valid credentials.
+
+11
+00:00:38.810 --> 00:00:43.525
+Workload Identity Federation lets outside workloads in, with no key.
+
+12
+00:00:43.545 --> 00:00:49.185
+Build in Cloud Build, scan in Artifact Registry, admit with Binary Authorization.
+
+13
+00:00:49.205 --> 00:00:52.745
+For AI, Model Armor screens prompts and answers.
+
+14
+00:00:52.765 --> 00:00:56.207
+The trap: using IAM alone to stop data theft.
+
+15
+00:00:56.227 --> 00:00:59.620
+IAM checks who, not where data goes.
+
+16
+00:00:59.640 --> 00:01:00.880
+Recap.
+
+17
+00:01:00.900 --> 00:01:02.630
+Least privilege, no keys.
+
+18
+00:01:02.650 --> 00:01:04.443
+Pick the key option by the rule.
+
+19
+00:01:04.463 --> 00:01:06.915
+Perimeters and attested images.
+
+20
+00:01:06.935 --> 00:01:09.785
+Try the checkpoints below.

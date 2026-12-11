@@ -6,8 +6,6 @@
 
 import { isKnownItem, nextLesson, PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { type CourseSlug } from '@/lib/course/courses';
-import { examReadiness, nextStation, stationXp } from '@/lib/course/gcp/catalog';
-import { summarizeGcp } from '@/lib/course/gcp/summary';
 import {
   lessonHref,
   lessonXp,
@@ -16,6 +14,9 @@ import {
   voyageProgress,
 } from '@/lib/course/k8s/catalog';
 import { summarizeK8s } from '@/lib/course/k8s/summary';
+import { stationXp } from '@/lib/course/metro';
+import { metroCourse } from '@/lib/course/metro-courses';
+import { summarizeMetro } from '@/lib/course/metro-summary';
 import { courseRecord, type LearnerRecord, LESSON_XP } from '@/lib/course/progress';
 import {
   actCode,
@@ -45,15 +46,16 @@ export interface HubCourseStats {
 
 export function hubStats(record: LearnerRecord, course: CourseSlug, today: string): HubCourseStats {
   const progress = courseRecord(record, course);
-  if (course === 'gcp') {
-    const summary = summarizeGcp(progress, today);
-    const next = nextStation(progress.done);
+  const metro = metroCourse(course);
+  if (metro !== undefined) {
+    const summary = summarizeMetro(metro, progress, today);
+    const next = metro.nextStation(progress.done);
     return {
       course,
       xp: summary.xp,
       levelLine: `Rank ${summary.rank.number} · ${summary.rank.title}`,
       streak: summary.streak,
-      ratio: examReadiness(progress.done),
+      ratio: metro.examReadiness(progress.done),
       ratioLabel: 'Exam readiness',
       nextLabel:
         next === undefined
@@ -61,8 +63,8 @@ export function hubStats(record: LearnerRecord, course: CourseSlug, today: strin
           : `Station ${next.station.code}: ${next.station.title}`,
       nextHref:
         next === undefined
-          ? '/gcp/practice/mock'
-          : `/gcp/lines/${next.line.slug}/${next.station.slug}`,
+          ? `${metro.base}/practice/mock`
+          : metro.stationHref(next.line.slug, next.station.slug),
       nextXp: next === undefined ? null : stationXp(next.station),
     };
   }

@@ -39,6 +39,7 @@ const FILTERS: ReadonlyArray<{ id: Filter; label: string }> = [
   { id: 'gcp', label: 'GCP' },
   { id: 'k8s', label: 'K8s' },
   { id: 'spotlight', label: 'Talk' },
+  { id: 'gcp-architect', label: 'PCA' },
 ];
 
 const DATE = new Intl.DateTimeFormat('en', {

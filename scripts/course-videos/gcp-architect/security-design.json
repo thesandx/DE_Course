@@ -1,0 +1,155 @@
+{
+  "station": "security-design",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "A stolen key leaked customer data.",
+          "device": "big",
+          "text": "A stolen key leaked data"
+        },
+        {
+          "say": "Design identity, keys and perimeters so it cannot happen again.",
+          "device": "card",
+          "label": "Station 3.1 · Security",
+          "head": "Identity, keys and perimeters",
+          "headmark": "perimeters",
+          "headmark_at": "perimeters"
+        },
+        {
+          "say": "Start with who can do what: IAM.",
+          "device": "card",
+          "label": "IAM",
+          "head": "Who can do what",
+          "headmark": "what",
+          "headmark_at": "what"
+        }
+      ]
+    },
+    {
+      "title": "Identity and keys",
+      "check": {
+        "prompt": "The key must never be stored by Google. Which option?",
+        "options": ["Cloud EKM", "CMEK in Cloud KMS", "Default encryption"],
+        "answer": 0,
+        "why": "Cloud EKM keeps the key in an external manager outside Google."
+      },
+      "beats": [
+        {
+          "say": "Grant predefined roles to groups, at the lowest level that works.",
+          "device": "card",
+          "label": "Least privilege",
+          "head": "Groups, lowest level",
+          "headmark": "lowest",
+          "headmark_at": "lowest"
+        },
+        {
+          "say": "Avoid service account keys. Use impersonation instead.",
+          "device": "card",
+          "label": "No keys",
+          "head": "Impersonate, do not download",
+          "headmark": "Impersonate",
+          "headmark_at": "impersonation"
+        },
+        {
+          "say": "A deny policy blocks a permission, whatever roles are granted.",
+          "device": "card",
+          "label": "Deny",
+          "head": "Deny beats allow",
+          "headmark": "Deny",
+          "headmark_at": "deny"
+        },
+        {
+          "say": "Keys: default, your own in Cloud KMS, hardware in Cloud HSM, or outside Google.",
+          "device": "list",
+          "label": "Keys",
+          "items": ["Default", "Cloud KMS", "Cloud HSM", "Cloud EKM"],
+          "items_at": ["default", "own", "hardware", "outside"]
+        },
+        {
+          "say": "Passwords and API keys live in Secret Manager.",
+          "device": "card",
+          "label": "Secrets",
+          "head": "Secret Manager",
+          "headmark": "Secret Manager",
+          "headmark_at": "Secret"
+        }
+      ]
+    },
+    {
+      "title": "Perimeters and supply chain",
+      "check": {
+        "prompt": "A user with valid access copies a table to a personal project. What blocks it?",
+        "options": ["VPC Service Controls", "A firewall rule", "Cloud Armor"],
+        "answer": 0,
+        "why": "A perimeter stops data moving out of the protected projects."
+      },
+      "beats": [
+        {
+          "say": "VPC Service Controls stop data leaving your projects, even with valid credentials.",
+          "device": "card",
+          "label": "Perimeter",
+          "head": "Data cannot leave",
+          "headmark": "cannot leave",
+          "headmark_at": "leaving"
+        },
+        {
+          "say": "Workload Identity Federation lets outside workloads in, with no key.",
+          "device": "card",
+          "label": "Keyless",
+          "head": "No key files",
+          "headmark": "No key",
+          "headmark_at": "key"
+        },
+        {
+          "say": "Build in Cloud Build, scan in Artifact Registry, admit with Binary Authorization.",
+          "device": "list",
+          "label": "Supply chain",
+          "items": ["Build", "Scan", "Admit"],
+          "items_at": ["Build", "scan", "admit"]
+        },
+        {
+          "say": "For AI, Model Armor screens prompts and answers.",
+          "device": "card",
+          "label": "AI safety",
+          "head": "Model Armor screens prompts",
+          "headmark": "Model Armor",
+          "headmark_at": "Armor"
+        },
+        {
+          "say": "The trap: using IAM alone to stop data theft. IAM checks who, not where data goes.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "IAM alone to stop data theft",
+          "mark": "IAM alone",
+          "mark_at": "IAM"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Least privilege, no keys. Pick the key option by the rule. Perimeters and attested images.",
+          "device": "list",
+          "label": "Station 3.1",
+          "items": ["Least privilege", "Key by the rule", "Perimeters"],
+          "items_at": ["privilege", "key", "Perimeters"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

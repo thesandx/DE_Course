@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { getLine } from '@/lib/course/gcp/catalog';
+import { GCP, getLine, QUESTIONS } from '@/lib/course/gcp/catalog';
 import { summarizeGcp } from '@/lib/course/gcp/summary';
 import { EMPTY_PROGRESS, type ProgressRecord } from '@/lib/course/progress';
 
@@ -25,6 +25,8 @@ const DESIGN_DONE: ProgressRecord = {
 function renderDashboard(progress: ProgressRecord) {
   return render(
     <GcpDashboard
+      course={GCP}
+      questionCount={QUESTIONS.length}
       name="Sandeep Jha"
       progress={progress}
       summary={summarizeGcp(progress, TODAY)}
@@ -59,14 +61,14 @@ describe('MetroLine', () => {
   if (design === undefined || ingest === undefined) throw new Error('missing line');
 
   it('locks the boss until every station is done', () => {
-    render(<MetroLine line={ingest} done={{}} nextSlug="pipeline-planning" />);
+    render(<MetroLine course={GCP} line={ingest} done={{}} nextSlug="pipeline-planning" />);
     expect(screen.getByText('Next')).toBeInTheDocument();
     expect(screen.getByText('3 stops to unlock')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Boss round/ })).not.toBeInTheDocument();
   });
 
   it('opens the boss and marks it beaten', () => {
-    render(<MetroLine line={design} done={DESIGN_DONE.done} />);
+    render(<MetroLine course={GCP} line={design} done={DESIGN_DONE.done} />);
     expect(screen.getAllByText('Done')).toHaveLength(4);
     expect(screen.getByRole('link', { name: /Boss round/ })).toHaveAttribute(
       'href',

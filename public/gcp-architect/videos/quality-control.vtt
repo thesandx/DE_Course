@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.555
+How do you know a release is good?
+
+2
+00:00:02.575 --> 00:00:07.015
+Define the gates a change must pass, and the numbers that prove quality.
+
+3
+00:00:07.035 --> 00:00:09.790
+A failed gate stops the release.
+
+4
+00:00:09.810 --> 00:00:10.265
+Review.
+
+5
+00:00:10.285 --> 00:00:11.140
+Static checks.
+
+6
+00:00:11.160 --> 00:00:11.890
+Tests.
+
+7
+00:00:11.910 --> 00:00:13.690
+Image scans and attestations.
+
+8
+00:00:13.710 --> 00:00:15.100
+A canary.
+
+9
+00:00:15.120 --> 00:00:16.600
+Cheap checks run first.
+
+10
+00:00:16.620 --> 00:00:19.510
+The canary runs last, with real users.
+
+11
+00:00:19.530 --> 00:00:23.345
+Check data quality too: schema, nulls and freshness.
+
+12
+00:00:23.365 --> 00:00:27.095
+The trap: turning off a failing test to hit the date.
+
+13
+00:00:27.115 --> 00:00:29.505
+Measure outcomes, not activity.
+
+14
+00:00:29.525 --> 00:00:30.817
+SLO attainment.
+
+15
+00:00:30.837 --> 00:00:32.055
+Change failure rate.
+
+16
+00:00:32.075 --> 00:00:32.955
+Time to restore.
+
+17
+00:00:32.975 --> 00:00:34.615
+Escaped defects.
+
+18
+00:00:34.635 --> 00:00:38.265
+Speed and stability go together in good teams.
+
+19
+00:00:38.285 --> 00:00:39.525
+Recap.
+
+20
+00:00:39.545 --> 00:00:40.438
+Gates in order.
+
+21
+00:00:40.458 --> 00:00:41.637
+Never skip one.
+
+22
+00:00:41.657 --> 00:00:44.510
+Measure outcomes like change failure rate.
+
+23
+00:00:44.530 --> 00:00:47.380
+Try the checkpoints below.

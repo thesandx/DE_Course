@@ -2,7 +2,8 @@
  * Which pages take notes, and the stable key each note is stored under.
  *
  * A note belongs to one chapter: a DE lesson, a DE problem, a DE track's home
- * page, a DE Docker lab, a GCP station, a GCP lab, a Kubernetes lesson or a Spotlight lesson. Its key
+ * page, a DE Docker lab, a station or lab of a metro course (GCP or Cloud
+ * Architect), a Cloud Architect case study, a Kubernetes lesson or a Spotlight lesson. Its key
  * names the chapter, such as `de:lesson:sql:window-functions`, and is the
  * Firestore document id under the learner's notebook. The server
  * accepts only keys that resolve here, so a learner has at most one note per
@@ -14,16 +15,18 @@
 
 import { getLesson, getProblem, getTrack } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
-import { allStations, getLab } from '@/lib/course/gcp/catalog';
+import { caseStudyHref, getCaseStudy } from '@/lib/course/gcp-architect/catalog';
 import { getLesson as getK8sLesson, lessonHref, portCode } from '@/lib/course/k8s/catalog';
 import { getDockerLab } from '@/lib/course/labs';
+import type { MetroSlug } from '@/lib/course/metro';
+import { metroCourse } from '@/lib/course/metro-courses';
 import {
   actCode,
   getLesson as getSpotlightLesson,
   lessonHref as spotlightLessonHref,
 } from '@/lib/course/spotlight/catalog';
 
-export type NoteKind = 'lesson' | 'problem' | 'track' | 'station' | 'lab';
+export type NoteKind = 'lesson' | 'problem' | 'track' | 'station' | 'lab' | 'case';
 
 export interface NoteTarget {
   key: string;
@@ -43,15 +46,12 @@ export const KIND_LABEL: Readonly<Record<NoteKind, string>> = {
   track: 'Track',
   station: 'Station',
   lab: 'Lab',
+  case: 'Case study',
 };
 
 /** A key is short, lower-case and colon-separated. Anything else is refused before a lookup. */
 export const NOTE_KEY_PATTERN =
-  /^(de|gcp|k8s|spotlight):(lesson|problem|track|station|lab)(:[a-z0-9-]{1,80}){1,2}$/;
-
-function stationRef(slug: string) {
-  return allStations().find((item) => item.station.slug === slug);
-}
+  /^(de|gcp|gcp-architect|k8s|spotlight):(lesson|problem|track|station|lab|case)(:[a-z0-9-]{1,80}){1,2}$/;
 
 /** The chapter a key names, or undefined when it names none. */
 export function noteTarget(key: string): NoteTarget | undefined {
@@ -107,28 +107,41 @@ export function noteTarget(key: string): NoteTarget | undefined {
       href: `/de/labs/${first}`,
     };
   }
-  if (course === 'gcp' && (kind === 'station' || kind === 'lab') && second === undefined) {
-    const ref = stationRef(first);
+  const metro = metroCourse(course);
+  if (metro !== undefined && (kind === 'station' || kind === 'lab') && second === undefined) {
+    const ref = metro.allStations().find((item) => item.station.slug === first);
     if (ref === undefined) return undefined;
     if (kind === 'lab') {
-      const lab = getLab(first);
+      const lab = metro.getLab(first);
       if (lab === undefined) return undefined;
       return {
         key,
-        course: 'gcp',
+        course: metro.slug,
         kind: 'lab',
         title: `Lab ${ref.station.code}: ${lab.title}`,
         group: ref.line.title,
-        href: `/gcp/labs/${first}`,
+        href: metro.labHref(first),
       };
     }
     return {
       key,
-      course: 'gcp',
+      course: metro.slug,
       kind: 'station',
       title: `${ref.station.code} ${ref.station.title}`,
       group: ref.line.title,
-      href: `/gcp/lines/${ref.line.slug}/${first}`,
+      href: metro.stationHref(ref.line.slug, first),
+    };
+  }
+  if (course === 'gcp-architect' && kind === 'case' && second === undefined) {
+    const study = getCaseStudy(first);
+    if (study === undefined) return undefined;
+    return {
+      key,
+      course: 'gcp-architect',
+      kind: 'case',
+      title: `Case study: ${study.company}`,
+      group: 'Case studies',
+      href: caseStudyHref(first),
     };
   }
   if (course === 'k8s' && kind === 'lesson' && second !== undefined) {
@@ -171,10 +184,17 @@ export function noteKeyForPath(path: string): string | undefined {
     key = `de:lab:${first}`;
   } else if (course === 'de' && section === 'problems' && first !== undefined) {
     key = `de:problem:${first}`;
-  } else if (course === 'gcp' && section === 'lines' && second !== undefined && second !== 'boss') {
-    key = `gcp:station:${second}`;
-  } else if (course === 'gcp' && section === 'labs' && first !== undefined) {
-    key = `gcp:lab:${first}`;
+  } else if (
+    metroCourse(course) !== undefined &&
+    section === 'lines' &&
+    second !== undefined &&
+    second !== 'boss'
+  ) {
+    key = `${course}:station:${second}`;
+  } else if (metroCourse(course) !== undefined && section === 'labs' && first !== undefined) {
+    key = `${course}:lab:${first}`;
+  } else if (course === 'gcp-architect' && section === 'case-studies' && first !== undefined) {
+    key = `gcp-architect:case:${first}`;
   } else if (
     course === 'k8s' &&
     section === 'ports' &&
@@ -201,8 +221,9 @@ export const noteKeys = {
   problem: (slug: string): string => `de:problem:${slug}`,
   track: (slug: string): string => `de:track:${slug}`,
   deLab: (track: string): string => `de:lab:${track}`,
-  station: (slug: string): string => `gcp:station:${slug}`,
-  lab: (slug: string): string => `gcp:lab:${slug}`,
+  station: (slug: string, course: MetroSlug = 'gcp'): string => `${course}:station:${slug}`,
+  lab: (slug: string, course: MetroSlug = 'gcp'): string => `${course}:lab:${slug}`,
+  caseStudy: (slug: string): string => `gcp-architect:case:${slug}`,
   k8sLesson: (port: string, lesson: string): string => `k8s:lesson:${port}:${lesson}`,
   spotlightLesson: (act: string, lesson: string): string => `spotlight:lesson:${act}:${lesson}`,
 };

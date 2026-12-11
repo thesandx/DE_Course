@@ -1,0 +1,151 @@
+{
+  "station": "migration-plan",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The data centre lease ends in a year.",
+          "device": "big",
+          "text": "The lease ends in a year"
+        },
+        {
+          "say": "Plan the move: what goes, how, when, and what it costs.",
+          "device": "card",
+          "label": "Station 1.4 · Migration plan",
+          "head": "What goes, how and when",
+          "headmark": "how",
+          "headmark_at": "how"
+        },
+        {
+          "say": "Rule one: assess before you move anything.",
+          "device": "card",
+          "label": "Rule one",
+          "head": "Assess before you move",
+          "headmark": "Assess",
+          "headmark_at": "assess"
+        }
+      ]
+    },
+    {
+      "title": "Assess and choose a path",
+      "check": {
+        "prompt": "The lease ends in six months and change must be small. Which path?",
+        "options": ["Rehost", "Refactor", "Rebuild"],
+        "answer": 0,
+        "why": "Rehosting moves the VMs as they are. Modernise later."
+      },
+      "beats": [
+        {
+          "say": "Migration Center finds your servers and estimates the cost on Google Cloud.",
+          "device": "card",
+          "label": "Discover",
+          "head": "Migration Center",
+          "headmark": "Migration Center",
+          "headmark_at": "Migration"
+        },
+        {
+          "say": "Map the dependencies. Apps that talk a lot move together.",
+          "device": "card",
+          "label": "Dependencies",
+          "head": "Move chatty apps together",
+          "headmark": "together",
+          "headmark_at": "together"
+        },
+        {
+          "say": "Build the landing zone first: folders, network, identity and logging.",
+          "device": "card",
+          "label": "Landing zone",
+          "head": "Landing zone first",
+          "headmark": "first",
+          "headmark_at": "first"
+        },
+        {
+          "say": "Then pick a path: rehost, replatform, refactor, or retire.",
+          "device": "list",
+          "label": "Paths",
+          "items": ["Rehost", "Replatform", "Refactor", "Retire"],
+          "items_at": ["rehost", "replatform", "refactor", "retire"]
+        },
+        {
+          "say": "The trap: rewriting every app when time is short. Rehost first.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Rewriting everything when time is short",
+          "mark": "Rewriting",
+          "mark_at": "rewriting"
+        }
+      ]
+    },
+    {
+      "title": "Tools, licences and money",
+      "check": {
+        "prompt": "A licence counts physical cores. Where should the VMs run?",
+        "options": ["Sole-tenant nodes", "Spot VMs", "Cloud Run"],
+        "answer": 0,
+        "why": "Sole-tenant nodes give you whole physical machines, which core-based licences need."
+      },
+      "beats": [
+        {
+          "say": "VMs with Migrate to Virtual Machines. Databases with Database Migration Service. Files with Storage Transfer.",
+          "device": "list",
+          "label": "Tools",
+          "items": [
+            "VMs: Migrate to Virtual Machines",
+            "Databases: Database Migration Service",
+            "Files: Storage Transfer Service"
+          ],
+          "items_at": ["VMs", "Databases", "Files"]
+        },
+        {
+          "say": "Check how long the copy takes. A hundred terabytes over one gigabit takes about ten days.",
+          "device": "card",
+          "label": "Transfer time",
+          "head": "Size the link first",
+          "headmark": "link",
+          "headmark_at": "copy"
+        },
+        {
+          "say": "Some licences count physical cores. They need sole-tenant nodes.",
+          "device": "card",
+          "label": "Licences",
+          "head": "Licence on cores: sole-tenant",
+          "headmark": "sole-tenant",
+          "headmark_at": "need"
+        },
+        {
+          "say": "And plan the cost of running both sides during the move.",
+          "device": "card",
+          "label": "Money",
+          "head": "Both sides cost money",
+          "headmark": "Both sides",
+          "headmark_at": "both"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Assess and map. Landing zone first. Rehost when time is short.",
+          "device": "list",
+          "label": "Station 1.4",
+          "items": ["Assess and map", "Landing zone first", "Rehost when short"],
+          "items_at": ["Assess", "Landing", "Rehost"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

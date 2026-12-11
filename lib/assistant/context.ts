@@ -16,8 +16,10 @@ import {
   getTrack,
   problemsForTrack,
 } from '@/lib/course/catalog';
-import { getLab, getLine, getStation } from '@/lib/course/gcp/catalog';
+import { getCaseStudy } from '@/lib/course/gcp-architect/catalog';
 import { getLesson as getK8sLesson, getPort, portCode } from '@/lib/course/k8s/catalog';
+import type { MetroCourse } from '@/lib/course/metro';
+import { metroCourse } from '@/lib/course/metro-courses';
 import { actCode, getAct, getLesson as getSpotlightLesson } from '@/lib/course/spotlight/catalog';
 import { getRoom } from '@/lib/course/spotlight/rooms';
 
@@ -42,7 +44,6 @@ function bullets(items: readonly string[]): string {
 }
 
 const DE_COURSE = 'the Data Engineering interview course (senior and staff loops)';
-const GCP_COURSE = 'the GCP Professional Data Engineer exam course';
 
 function deContext(segments: readonly string[]): PageContext {
   const [section, first, second] = segments;
@@ -120,11 +121,19 @@ function deContext(segments: readonly string[]): PageContext {
   };
 }
 
-function gcpContext(segments: readonly string[]): PageContext {
+/** What each metro course covers, for the course-level context. */
+const METRO_SCOPE: Readonly<Record<string, string>> = {
+  gcp: 'It covers designing, ingesting, storing, analysing and operating data on Google Cloud.',
+  'gcp-architect':
+    'It covers designing, provisioning, securing, improving, implementing and operating solutions on Google Cloud, and the four exam case studies.',
+};
+
+function metroContext(course: MetroCourse, segments: readonly string[]): PageContext {
   const [section, first, second] = segments;
+  const name = `the GCP ${course.words.exam} exam course`;
 
   if (section === 'labs' && first !== undefined) {
-    const lab = getLab(first);
+    const lab = course.getLab(first);
     if (lab !== undefined) {
       const steps = [...lab.steps, ...lab.cleanup].map((step, index) =>
         [
@@ -141,15 +150,33 @@ function gcpContext(segments: readonly string[]): PageContext {
       return {
         label: `Lab: ${lab.title}`,
         text: cap(
-          `The learner is doing a hands-on lab in their own Google Cloud project, in ${GCP_COURSE}.\n` +
+          `The learner is doing a hands-on lab in their own Google Cloud project, in ${name}.\n` +
             `Lab: ${lab.title}. Scenario: ${lab.scenario}\nCreates: ${lab.creates.join(', ')}\n\n${steps.join('\n\n')}`,
         ),
       };
     }
   }
 
+  if (section === 'case-studies' && first !== undefined && course.slug === 'gcp-architect') {
+    const study = getCaseStudy(first);
+    if (study !== undefined) {
+      const solutions = study.solutions.map(
+        (solution) => `${solution.need}: ${solution.answer} (${solution.why})`,
+      );
+      return {
+        label: `Case study: ${study.company}`,
+        text: cap(
+          `The learner is studying an exam case study in ${name}: ${study.company}, ${study.tagline}.\n` +
+            `${study.overview}\n\nBUSINESS NEEDS:\n${bullets(study.business)}\n\n` +
+            `TECHNICAL NEEDS:\n${bullets(study.technical)}\n\nNEEDS AND ANSWERS:\n${bullets(solutions)}\n\n` +
+            `TRAPS:\n${bullets(study.traps)}`,
+        ),
+      };
+    }
+  }
+
   if (section === 'lines' && first !== undefined && second !== undefined && second !== 'boss') {
-    const found = getStation(first, second);
+    const found = course.getStation(first, second);
     if (found !== undefined) {
       const { line, station } = found;
       const concepts = station.concepts.map((concept) => `### ${concept.title}\n${concept.body}`);
@@ -159,7 +186,7 @@ function gcpContext(segments: readonly string[]): PageContext {
       return {
         label: `Station ${station.code}: ${station.title}`,
         text: cap(
-          `The learner is studying a station in ${GCP_COURSE}.\nDomain: ${line.title}. ` +
+          `The learner is studying a station in ${name}.\nDomain: ${line.title}. ` +
             `Station ${station.code}: ${station.title}.\nMission: ${station.mission}\n\n` +
             `CONCEPTS:\n${concepts.join('\n\n')}\n\nKEY POINTS:\n${bullets(points)}`,
         ),
@@ -168,12 +195,12 @@ function gcpContext(segments: readonly string[]): PageContext {
   }
 
   if (section === 'lines' && first !== undefined) {
-    const line = getLine(first);
+    const line = course.getLine(first);
     if (line !== undefined) {
       return {
         label: `Domain: ${line.title}`,
         text: cap(
-          `The learner is on exam domain ${line.number} (${line.weight}% of the exam) in ${GCP_COURSE}: ${line.title}.\n` +
+          `The learner is on exam domain ${line.number} (${line.weight}% of the exam) in ${name}: ${line.title}.\n` +
             `${line.intro}\n\nStations:\n${bullets(
               line.stations.map(
                 (station) => `${station.code} ${station.title}: ${station.mission}`,
@@ -185,8 +212,8 @@ function gcpContext(segments: readonly string[]): PageContext {
   }
 
   return {
-    label: 'GCP course',
-    text: `The learner is in ${GCP_COURSE}, on a list, practice or dashboard page. It covers designing, ingesting, storing, analysing and operating data on Google Cloud.`,
+    label: course.words.label,
+    text: `The learner is in ${name}, on a list, practice or dashboard page. ${METRO_SCOPE[course.slug] ?? ''}`,
   };
 }
 
@@ -337,11 +364,12 @@ export function contextForPath(path: string): PageContext {
     .map((segment) => decode(segment).slice(0, 120));
   const [course, ...rest] = segments;
   if (course === 'de') return deContext(rest);
-  if (course === 'gcp') return gcpContext(rest);
+  const metro = metroCourse(course);
+  if (metro !== undefined) return metroContext(metro, rest);
   if (course === 'k8s') return k8sContext(rest);
   if (course === 'spotlight') return spotlightContext(rest);
   return {
     label: 'Loop Ready',
-    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam, Kubernetes for data engineers and Spotlight, a course on speaking simple English on global tech stages.',
+    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam, the GCP Professional Cloud Architect exam, Kubernetes for data engineers and Spotlight, a course on speaking simple English on global tech stages.',
   };
 }

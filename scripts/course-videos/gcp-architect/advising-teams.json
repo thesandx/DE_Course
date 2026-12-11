@@ -1,0 +1,142 @@
+{
+  "station": "advising-teams",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Launch is in two weeks.",
+          "device": "big",
+          "text": "Launch is in two weeks"
+        },
+        {
+          "say": "Advise the teams on how to ship, publish the API and test it.",
+          "device": "card",
+          "label": "Station 5.1 · Advising teams",
+          "head": "Ship, publish and test",
+          "headmark": "test",
+          "headmark_at": "test"
+        },
+        {
+          "say": "First question: how do we roll out a release?",
+          "device": "card",
+          "label": "Deploy",
+          "head": "How do we roll out?",
+          "headmark": "roll out",
+          "headmark_at": "roll"
+        }
+      ]
+    },
+    {
+      "title": "Deploy and APIs",
+      "check": {
+        "prompt": "Partners will pay to use your API, with a developer portal. What do you use?",
+        "options": ["Apigee", "API Gateway", "Cloud Armor"],
+        "answer": 0,
+        "why": "Apigee is full API management: portal, plans, analytics and policies."
+      },
+      "beats": [
+        {
+          "say": "Rolling for small risk. Canary to test on a few users. Blue green for instant rollback.",
+          "device": "list",
+          "label": "Strategies",
+          "items": ["Rolling", "Canary", "Blue-green"],
+          "items_at": ["Rolling", "Canary", "Blue"]
+        },
+        {
+          "say": "Cloud Run splits traffic between revisions for a canary.",
+          "device": "card",
+          "label": "Cloud Run",
+          "head": "Split traffic by revision",
+          "headmark": "Split",
+          "headmark_at": "splits"
+        },
+        {
+          "say": "Selling an API to partners, with a portal and analytics? Apigee.",
+          "device": "card",
+          "label": "API products",
+          "head": "Apigee",
+          "headmark": "Apigee",
+          "headmark_at": "Apigee"
+        },
+        {
+          "say": "A simple gateway for serverless backends? API Gateway.",
+          "device": "card",
+          "label": "Simple APIs",
+          "head": "API Gateway",
+          "headmark": "Gateway",
+          "headmark_at": "gateway"
+        },
+        {
+          "say": "The trap: building keys and rate limits into every service.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Rate limits in every service",
+          "mark": "every service",
+          "mark_at": "every"
+        }
+      ]
+    },
+    {
+      "title": "Tests and tools",
+      "check": {
+        "prompt": "Will the site survive ten times normal traffic? How do you find out?",
+        "options": ["A load test before launch", "Wait for the sale", "A unit test"],
+        "answer": 0,
+        "why": "Only a load test at and above the peak shows the limits in time."
+      },
+      "beats": [
+        {
+          "say": "Unit tests on each commit. Integration with emulators. Load tests before the peak.",
+          "device": "list",
+          "label": "Testing",
+          "items": ["Unit", "Integration", "Load"],
+          "items_at": ["Unit", "Integration", "Load"]
+        },
+        {
+          "say": "Move VMs, databases and files with the tool built for each.",
+          "device": "list",
+          "label": "Migration tools",
+          "items": [
+            "Migrate to Virtual Machines",
+            "Database Migration Service",
+            "Storage Transfer Service"
+          ],
+          "items_at": ["VMs", "databases", "files"]
+        },
+        {
+          "say": "Gemini Cloud Assist helps design, explain errors and find causes.",
+          "device": "card",
+          "label": "Gemini Cloud Assist",
+          "head": "Help across the lifecycle",
+          "headmark": "Help",
+          "headmark_at": "helps"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Strategy by risk. Apigee for API products. Load test before the peak.",
+          "device": "list",
+          "label": "Station 5.1",
+          "items": ["Strategy by risk", "Apigee for products", "Load test first"],
+          "items_at": ["risk", "Apigee", "Load"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "station": "ml-workflows",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The model worked once in a notebook.",
+          "device": "big",
+          "text": "It worked once in a notebook"
+        },
+        {
+          "say": "Make it repeatable, tested and safe to deploy.",
+          "device": "card",
+          "label": "Station 2.4 · ML workflows",
+          "head": "Repeatable and safe",
+          "headmark": "Repeatable",
+          "headmark_at": "repeatable"
+        },
+        {
+          "say": "Vertex AI is now called the Agent Platform.",
+          "device": "card",
+          "label": "Name change",
+          "head": "Vertex AI is now Agent Platform",
+          "headmark": "Agent Platform",
+          "headmark_at": "Agent"
+        }
+      ]
+    },
+    {
+      "title": "Pipelines",
+      "check": {
+        "prompt": "What should stop a new model from reaching production?",
+        "options": [
+          "An evaluation gate in the pipeline",
+          "A meeting every month",
+          "Nothing: newer is better"
+        ],
+        "answer": 0,
+        "why": "The pipeline compares the new model with the current one and stops a worse one."
+      },
+      "beats": [
+        {
+          "say": "A pipeline runs the same steps every time: data, train, evaluate, register, deploy.",
+          "device": "list",
+          "label": "The pipeline",
+          "items": ["Prepare data", "Train", "Evaluate", "Register", "Deploy"],
+          "items_at": ["data", "train", "evaluate", "register", "deploy"]
+        },
+        {
+          "say": "A gate stops a model that scores worse than the one in production.",
+          "device": "card",
+          "label": "The gate",
+          "head": "Worse models stop at the gate",
+          "headmark": "stop",
+          "headmark_at": "stops"
+        },
+        {
+          "say": "After deploy, watch for drift in the data.",
+          "device": "card",
+          "label": "Monitoring",
+          "head": "Watch for drift",
+          "headmark": "drift",
+          "headmark_at": "drift"
+        },
+        {
+          "say": "The trap: retraining by hand from a notebook.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Retraining by hand",
+          "mark": "by hand",
+          "mark_at": "hand"
+        }
+      ]
+    },
+    {
+      "title": "Hardware and price",
+      "check": {
+        "prompt": "A training job can wait a day for GPUs and must cost little. What fits?",
+        "options": ["Flex-start", "On-demand VMs reserved all year", "A 3-year commitment"],
+        "answer": 0,
+        "why": "Flex-start trades waiting for a lower price on short, flexible jobs."
+      },
+      "beats": [
+        {
+          "say": "TPUs and GPUs train big models. AI Hypercomputer joins them up.",
+          "device": "card",
+          "label": "Accelerators",
+          "head": "TPUs and GPUs",
+          "headmark": "TPUs",
+          "headmark_at": "TPUs"
+        },
+        {
+          "say": "Pay by pattern: commitments for steady use, Flex-start for flexible jobs, Spot with checkpoints.",
+          "device": "list",
+          "label": "Pay by pattern",
+          "items": ["Commitments: steady", "Flex-start: flexible", "Spot: with checkpoints"],
+          "items_at": ["commitments", "flexible", "Spot"]
+        },
+        {
+          "say": "Spot is cheapest, but it can stop at any time.",
+          "device": "card",
+          "label": "Spot",
+          "head": "Cheap, but it can stop",
+          "headmark": "stop",
+          "headmark_at": "stop"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Pipelines with a gate. Watch for drift. Pick hardware and price by the job.",
+          "device": "list",
+          "label": "Station 2.4",
+          "items": ["Pipelines with a gate", "Watch for drift", "Price by the job"],
+          "items_at": ["Pipelines", "drift", "Pick"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

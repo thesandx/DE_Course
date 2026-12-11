@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.380
+The clinic portal went down twice last month.
+
+2
+00:00:03.400 --> 00:00:06.940
+Design it to survive failures, spikes and mistakes.
+
+3
+00:00:06.960 --> 00:00:10.965
+Google's Well-Architected Framework is your checklist.
+
+4
+00:00:10.985 --> 00:00:13.100
+The framework has six pillars.
+
+5
+00:00:13.120 --> 00:00:18.960
+Operational excellence, security, reliability, cost, performance and sustainability.
+
+6
+00:00:18.980 --> 00:00:23.570
+And sustainability: pick low-carbon regions and switch off what is idle.
+
+7
+00:00:23.590 --> 00:00:27.720
+Gemini Cloud Assist can review a design against them.
+
+8
+00:00:27.740 --> 00:00:29.555
+Spread out to survive.
+
+9
+00:00:29.575 --> 00:00:31.455
+Several zones survive a zone.
+
+10
+00:00:31.475 --> 00:00:33.915
+Several regions survive a region.
+
+11
+00:00:33.935 --> 00:00:38.825
+A regional managed instance group heals itself behind a load balancer.
+
+12
+00:00:38.845 --> 00:00:43.360
+A chain of parts multiplies its availabilities, so the total is lower.
+
+13
+00:00:43.380 --> 00:00:45.847
+The trap: a replica is not a backup.
+
+14
+00:00:45.867 --> 00:00:48.670
+A dropped table drops on the replica too.
+
+15
+00:00:48.690 --> 00:00:53.095
+To undo a mistake, use backups or point-in-time recovery.
+
+16
+00:00:53.115 --> 00:00:54.355
+Recap.
+
+17
+00:00:54.375 --> 00:00:55.330
+Six pillars.
+
+18
+00:00:55.350 --> 00:00:57.668
+Zones and regions for availability.
+
+19
+00:00:57.688 --> 00:01:00.415
+Backups, not replicas, for mistakes.
+
+20
+00:01:00.435 --> 00:01:03.285
+Try the checkpoints below.

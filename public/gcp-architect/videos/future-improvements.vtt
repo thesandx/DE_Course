@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:01.895
+The design works today.
+
+2
+00:00:01.915 --> 00:00:03.880
+Will it work in three years?
+
+3
+00:00:03.900 --> 00:00:07.390
+Build so the system can change as the business changes.
+
+4
+00:00:07.410 --> 00:00:11.065
+Four habits make a design ready for the future.
+
+5
+00:00:11.085 --> 00:00:12.202
+Managed services.
+
+6
+00:00:12.222 --> 00:00:13.240
+Loose coupling.
+
+7
+00:00:13.260 --> 00:00:14.640
+Infrastructure as code.
+
+8
+00:00:14.660 --> 00:00:16.075
+Automation.
+
+9
+00:00:16.095 --> 00:00:19.785
+Loose coupling lets a team change one part without the rest.
+
+10
+00:00:19.805 --> 00:00:25.820
+Modernise step by step: VMs, then managed databases, then containers, then events.
+
+11
+00:00:25.840 --> 00:00:30.770
+The trap: locking the design to one region when the business will grow.
+
+12
+00:00:30.790 --> 00:00:34.105
+New countries bring data rules and latency needs.
+
+13
+00:00:34.125 --> 00:00:38.390
+Google ships new services often, so review the design each year.
+
+14
+00:00:38.410 --> 00:00:42.590
+Write big decisions in an architecture decision record.
+
+15
+00:00:42.610 --> 00:00:43.850
+Recap.
+
+16
+00:00:43.870 --> 00:00:45.612
+Managed and loosely coupled.
+
+17
+00:00:45.632 --> 00:00:47.087
+Modernise in steps.
+
+18
+00:00:47.107 --> 00:00:49.485
+Record decisions and review them.
+
+19
+00:00:49.505 --> 00:00:52.355
+Try the checkpoints below.
