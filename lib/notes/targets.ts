@@ -2,8 +2,9 @@
  * Which pages take notes, and the stable key each note is stored under.
  *
  * A note belongs to one chapter: a DE lesson, a DE problem, a DE track's home
- * page, a DE Docker lab, a GCP station, a GCP lab or a Kubernetes lesson. Its key names the chapter, such as `de:lesson:sql:window-functions`,
- * and is the Firestore document id under the learner's notebook. The server
+ * page, a DE Docker lab, a GCP station, a GCP lab, a Kubernetes lesson or a Spotlight lesson. Its key
+ * names the chapter, such as `de:lesson:sql:window-functions`, and is the
+ * Firestore document id under the learner's notebook. The server
  * accepts only keys that resolve here, so a learner has at most one note per
  * chapter and the notebook stays bounded by the catalogue.
  *
@@ -16,6 +17,11 @@ import type { CourseSlug } from '@/lib/course/courses';
 import { allStations, getLab } from '@/lib/course/gcp/catalog';
 import { getLesson as getK8sLesson, lessonHref, portCode } from '@/lib/course/k8s/catalog';
 import { getDockerLab } from '@/lib/course/labs';
+import {
+  actCode,
+  getLesson as getSpotlightLesson,
+  lessonHref as spotlightLessonHref,
+} from '@/lib/course/spotlight/catalog';
 
 export type NoteKind = 'lesson' | 'problem' | 'track' | 'station' | 'lab';
 
@@ -41,7 +47,7 @@ export const KIND_LABEL: Readonly<Record<NoteKind, string>> = {
 
 /** A key is short, lower-case and colon-separated. Anything else is refused before a lookup. */
 export const NOTE_KEY_PATTERN =
-  /^(de|gcp|k8s):(lesson|problem|track|station|lab)(:[a-z0-9-]{1,80}){1,2}$/;
+  /^(de|gcp|k8s|spotlight):(lesson|problem|track|station|lab)(:[a-z0-9-]{1,80}){1,2}$/;
 
 function stationRef(slug: string) {
   return allStations().find((item) => item.station.slug === slug);
@@ -137,6 +143,18 @@ export function noteTarget(key: string): NoteTarget | undefined {
       href: lessonHref(first, second),
     };
   }
+  if (course === 'spotlight' && kind === 'lesson' && second !== undefined) {
+    const found = getSpotlightLesson(first, second);
+    if (found === undefined) return undefined;
+    return {
+      key,
+      course: 'spotlight',
+      kind: 'lesson',
+      title: found.lesson.title,
+      group: `${actCode(found.act)} · ${found.act.title}`,
+      href: spotlightLessonHref(first, second),
+    };
+  }
   return undefined;
 }
 
@@ -164,6 +182,15 @@ export function noteKeyForPath(path: string): string | undefined {
     second !== undefined
   ) {
     key = `k8s:lesson:${first}:${second}`;
+  } else if (
+    course === 'spotlight' &&
+    section === 'acts' &&
+    first !== undefined &&
+    second !== undefined &&
+    second !== 'mission' &&
+    second !== 'drill'
+  ) {
+    key = `spotlight:lesson:${first}:${second}`;
   }
   return key !== undefined && noteTarget(key) !== undefined ? key : undefined;
 }
@@ -177,4 +204,5 @@ export const noteKeys = {
   station: (slug: string): string => `gcp:station:${slug}`,
   lab: (slug: string): string => `gcp:lab:${slug}`,
   k8sLesson: (port: string, lesson: string): string => `k8s:lesson:${port}:${lesson}`,
+  spotlightLesson: (act: string, lesson: string): string => `spotlight:lesson:${act}:${lesson}`,
 };

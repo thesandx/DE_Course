@@ -17,6 +17,14 @@ import {
 } from '@/lib/course/k8s/catalog';
 import { summarizeK8s } from '@/lib/course/k8s/summary';
 import { courseRecord, type LearnerRecord, LESSON_XP } from '@/lib/course/progress';
+import {
+  actCode,
+  lessonHref as spotlightLessonHref,
+  lessonXp as spotlightLessonXp,
+  nextLesson as nextSpotlightLesson,
+  seasonProgress,
+} from '@/lib/course/spotlight/catalog';
+import { summarizeSpotlight } from '@/lib/course/spotlight/summary';
 import { summarize } from '@/lib/course/summary';
 
 export interface HubCourseStats {
@@ -73,6 +81,25 @@ export function hubStats(record: LearnerRecord, course: CourseSlug, today: strin
       nextHref:
         next === undefined ? '/k8s/practice/exam' : lessonHref(next.port.slug, next.lesson.slug),
       nextXp: next === undefined ? null : lessonXp(next.lesson),
+    };
+  }
+  if (course === 'spotlight') {
+    const summary = summarizeSpotlight(progress, today);
+    const next = nextSpotlightLesson(progress.done);
+    return {
+      course,
+      xp: summary.xp,
+      levelLine: `Rank ${summary.rank.number} · ${summary.rank.title}`,
+      streak: summary.streak,
+      ratio: seasonProgress(progress.done),
+      ratioLabel: 'Season progress',
+      nextLabel:
+        next === undefined ? 'Take the final show' : `${actCode(next.act)}: ${next.lesson.title}`,
+      nextHref:
+        next === undefined
+          ? '/spotlight/studio/exam'
+          : spotlightLessonHref(next.act.slug, next.lesson.slug),
+      nextXp: next === undefined ? null : spotlightLessonXp(next.lesson),
     };
   }
   const summary = summarize(progress, today);

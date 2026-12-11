@@ -53,3 +53,4 @@ Do **not** write one for a routine choice with an obvious answer. An ADR per pul
 | [0018](./0018-highlight-course-text-with-the-css-highlight-api.md)              | Highlight the course text with the CSS Highlight API, and keep text quotes      | Accepted |
 | [0019](./0019-grade-written-mock-answers-with-pip.md)                           | Grade written mock answers with Pip, and credit only quoted evidence            | Accepted |
 | [0020](./0020-run-de-labs-in-the-learners-own-docker.md)                        | Run the DE labs in the learner's own Docker                                     | Accepted |
+| [0021](./0021-practise-speaking-with-browser-speech-and-an-ai-coach.md)         | Practise speaking with the browser's speech tools and an AI coach               | Accepted |

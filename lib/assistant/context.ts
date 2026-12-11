@@ -18,6 +18,8 @@ import {
 } from '@/lib/course/catalog';
 import { getLab, getLine, getStation } from '@/lib/course/gcp/catalog';
 import { getLesson as getK8sLesson, getPort, portCode } from '@/lib/course/k8s/catalog';
+import { actCode, getAct, getLesson as getSpotlightLesson } from '@/lib/course/spotlight/catalog';
+import { getRoom } from '@/lib/course/spotlight/rooms';
 
 export interface PageContext {
   /** A few words for the panel's "Asking about" line, such as "Lesson: Window functions". */
@@ -249,6 +251,75 @@ function k8sContext(segments: readonly string[]): PageContext {
   };
 }
 
+const SPOTLIGHT_COURSE =
+  'Spotlight, a speaking course that helps a non-native tech professional speak simple, clear English on global stages (meetings, panels, podcasts, keynotes)';
+
+function spotlightContext(segments: readonly string[]): PageContext {
+  const [section, first, second] = segments;
+  const act = section === 'acts' && first !== undefined ? getAct(first) : undefined;
+
+  if (act !== undefined && second === 'mission') {
+    return {
+      label: `Mission: ${act.mission.title}`,
+      text: cap(
+        `The learner is doing the mission at the end of ${actCode(act)} (${act.title}) in ${SPOTLIGHT_COURSE}. ` +
+          `They must do it on their own, so give hints before answers.\n` +
+          `${act.mission.brief}\n\nTASKS:\n${bullets(act.mission.tasks)}`,
+      ),
+    };
+  }
+
+  if (act !== undefined && second !== undefined && second !== 'drill') {
+    const found = getSpotlightLesson(act.slug, second);
+    if (found !== undefined) {
+      const { lesson } = found;
+      const files = lesson.files.map((file) => `FILE ${file.name}:\n${file.text}`);
+      const steps = lesson.lab.map((step, index) =>
+        [
+          `Step ${index + 1}: ${step.text}`,
+          step.script === undefined ? '' : `Script:\n${step.script}`,
+          step.result === undefined ? '' : `What they should hear:\n${step.result}`,
+        ]
+          .filter((part) => part !== '')
+          .join('\n'),
+      );
+      return {
+        label: `Lesson: ${lesson.title}`,
+        text: cap(
+          `The learner is studying a lesson in ${SPOTLIGHT_COURSE}. In scripts, "/" is a short pause and "//" a long pause.\n` +
+            `${actCode(act)}: ${act.title}. Lesson: ${lesson.title}.\n` +
+            `Problem: ${lesson.pain}\nFix: ${lesson.fix}\n\n${lesson.body}\n\n` +
+            `${files.join('\n\n')}\n\nPRACTICE:\n${steps.join('\n\n')}`,
+        ),
+      };
+    }
+  }
+
+  if (act !== undefined) {
+    return {
+      label: `${actCode(act)}: ${act.title}`,
+      text: cap(
+        `The learner is at ${actCode(act)} (${act.title}: ${act.tag}) in ${SPOTLIGHT_COURSE}.\n${act.story}\n\nLessons:\n${bullets(
+          act.lessons.map((lesson) => `${lesson.title}: ${lesson.pain}`),
+        )}`,
+      ),
+    };
+  }
+
+  const room = section === 'studio' && first !== undefined ? getRoom(first) : undefined;
+  if (room !== undefined) {
+    return {
+      label: `Studio: ${room.title}`,
+      text: `The learner is in the ${room.title} practice room of ${SPOTLIGHT_COURSE}. ${room.blurb}`,
+    };
+  }
+
+  return {
+    label: 'Spotlight course',
+    text: `The learner is in ${SPOTLIGHT_COURSE}, on a list, practice or dashboard page. It covers plain words, voice and pace, answer-first structure, stories, boardroom updates, hosting a show and keynotes.`,
+  };
+}
+
 function decode(segment: string): string {
   try {
     return decodeURIComponent(segment);
@@ -268,8 +339,9 @@ export function contextForPath(path: string): PageContext {
   if (course === 'de') return deContext(rest);
   if (course === 'gcp') return gcpContext(rest);
   if (course === 'k8s') return k8sContext(rest);
+  if (course === 'spotlight') return spotlightContext(rest);
   return {
     label: 'Loop Ready',
-    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam and Kubernetes for data engineers.',
+    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam, Kubernetes for data engineers and Spotlight, a course on speaking simple English on global tech stages.',
   };
 }

@@ -13,11 +13,12 @@
  *
  * Supported blocks: `## heading`, `### heading`, paragraphs, `- ` lists,
  * `1. ` lists, ~~~ code fences, `| a | b |` tables (second row is the rule),
- * and callouts: `> [!senior] Title` followed by `> ` lines.
+ * and callouts: `> [!senior] Title` followed by `> ` lines. The kinds are
+ * senior, trap, tip, example and remember (a key line to keep).
  * Supported inline: «code» and **bold**.
  */
 
-export type CalloutKind = 'senior' | 'trap' | 'tip' | 'example';
+export type CalloutKind = 'senior' | 'trap' | 'tip' | 'example' | 'remember';
 
 export type Block =
   | { kind: 'heading'; level: 2 | 3; text: string }
@@ -33,7 +34,7 @@ export type Inline =
   | { kind: 'bold'; text: string }
   | { kind: 'link'; text: string; href: string };
 
-const CALLOUT_KINDS: readonly CalloutKind[] = ['senior', 'trap', 'tip', 'example'];
+const CALLOUT_KINDS: readonly CalloutKind[] = ['senior', 'trap', 'tip', 'example', 'remember'];
 
 function isCalloutKind(value: string): value is CalloutKind {
   return (CALLOUT_KINDS as readonly string[]).includes(value);

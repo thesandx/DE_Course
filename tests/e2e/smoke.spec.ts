@@ -70,11 +70,22 @@ test('course pages send a signed-out visitor to sign in', async ({ page }) => {
     '/k8s/ports',
     '/k8s/ports/workloads/deployments',
     '/k8s/practice/dojo',
+    '/spotlight/acts',
+    '/spotlight/acts/voice/pace-and-pause',
+    '/spotlight/studio/mic',
     '/gcp-architect',
   ]) {
     await page.goto(path);
     await expect(page, `redirect from ${path}`).toHaveURL(/\/sign-in\?next=/);
   }
+});
+
+test('the Spotlight coach refuses a caller without a session', async ({ request }) => {
+  const response = await request.post('/api/spotlight/coach', {
+    data: { mode: 'rewrite', transcript: 'x'.repeat(60), model: 'deepseek/deepseek-v4.1-flash' },
+  });
+
+  expect(response.status()).toBe(401);
 });
 
 test('saving progress without a session is refused with 401', async ({ request }) => {

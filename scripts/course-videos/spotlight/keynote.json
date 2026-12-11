@@ -1,0 +1,126 @@
+{
+  "station": "keynote",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Forty slides, six bullets each, and you read them aloud.",
+          "device": "big",
+          "text": "Forty slides, read aloud"
+        },
+        {
+          "say": "The audience reads faster than you speak, and stops listening.",
+          "device": "card",
+          "label": "The pain",
+          "head": "They read ahead of you",
+          "headmark": "read ahead",
+          "headmark_at": "reads"
+        },
+        {
+          "say": "This act has three tools: keynote architecture, stage presence, and rehearsal.",
+          "device": "list",
+          "label": "Act 7 · Main stage",
+          "items": ["Keynote architecture", "Stage presence", "Rehearse like a pro"],
+          "items_at": ["architecture", "presence", "rehearsal"]
+        }
+      ]
+    },
+    {
+      "title": "Keynote architecture",
+      "check": {
+        "prompt": "On a keynote slide, what is the job of the slide?",
+        "options": [
+          "To show, while you tell",
+          "To hold every word you say",
+          "To replace your notes"
+        ],
+        "answer": 0,
+        "why": "Slides show, you tell. One idea per slide, and the words come from you."
+      },
+      "beats": [
+        {
+          "say": "First: one headline, three parts, one surprise.",
+          "device": "big",
+          "text": "One headline, three parts"
+        },
+        {
+          "say": "Give the talk a villain and a hero, a number people feel, and a demo.",
+          "device": "card",
+          "label": "The shape",
+          "head": "A villain and a hero",
+          "headmark": "villain",
+          "headmark_at": "villain"
+        },
+        {
+          "say": "Slides show. You tell.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Slides show, you tell",
+          "headmark": "you tell",
+          "headmark_at": "tell"
+        }
+      ]
+    },
+    {
+      "title": "Stage presence",
+      "beats": [
+        {
+          "say": "Second: calm eyes, calm hands, still feet.",
+          "device": "big",
+          "text": "Calm eyes, calm hands"
+        },
+        {
+          "say": "One thought, one person. Hands in the box. Breathe in for four before you walk on.",
+          "device": "card",
+          "label": "Presence",
+          "head": "One thought, one person",
+          "headmark": "one person",
+          "headmark_at": "person"
+        }
+      ]
+    },
+    {
+      "title": "Rehearse",
+      "beats": [
+        {
+          "say": "Third: rehearse out loud, standing, and recorded.",
+          "device": "big",
+          "text": "Out loud, standing, recorded"
+        },
+        {
+          "say": "Five runs, from a rough read to a full dress rehearsal.",
+          "device": "card",
+          "label": "Rehearsal",
+          "head": "Five runs before the stage",
+          "headmark": "Five runs",
+          "headmark_at": "Five"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the main stage.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Build one headline, stand still for key points, and rehearse out loud.",
+          "device": "list",
+          "label": "Main stage",
+          "items": ["One headline", "Still for key points", "Rehearse out loud"],
+          "items_at": ["headline", "still", "rehearse"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

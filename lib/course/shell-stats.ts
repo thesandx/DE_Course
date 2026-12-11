@@ -1,12 +1,13 @@
 /**
  * What the signed-in shell shows for the course on screen: the streak, the
  * XP and the level line. Each course has its own tracker and its own ladder
- * (levels for DE, ranks for GCP and Kubernetes), so each derives these numbers its own way
- * and the shell stays course-agnostic.
+ * (levels for DE, ranks for GCP, Kubernetes and Spotlight), so each derives
+ * these numbers its own way and the shell stays course-agnostic.
  */
 
 import type { GcpSummary } from '@/lib/course/gcp/summary';
 import type { K8sSummary } from '@/lib/course/k8s/summary';
+import type { SpotlightSummary } from '@/lib/course/spotlight/summary';
 import type { LearnerSummary } from '@/lib/course/summary';
 
 export interface ShellStats {
@@ -40,6 +41,16 @@ export function gcpShellStats(summary: GcpSummary): ShellStats {
 }
 
 export function k8sShellStats(summary: K8sSummary): ShellStats {
+  return {
+    streak: summary.streak,
+    bestStreak: summary.bestStreak,
+    xp: summary.xp,
+    xpTarget: summary.rank.to,
+    levelLine: `Rank ${summary.rank.number} · ${summary.rank.title}`,
+  };
+}
+
+export function spotlightShellStats(summary: SpotlightSummary): ShellStats {
   return {
     streak: summary.streak,
     bestStreak: summary.bestStreak,

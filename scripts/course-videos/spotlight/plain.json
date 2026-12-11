@@ -1,0 +1,122 @@
+{
+  "station": "plain",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "You use big words to sound senior, and your tongue trips.",
+          "device": "big",
+          "text": "Big words trip you up"
+        },
+        {
+          "say": "Your manager in London and your client in Texas both look lost.",
+          "device": "card",
+          "label": "The pain",
+          "head": "The room drifts away",
+          "headmark": "drifts away",
+          "headmark_at": "lost"
+        },
+        {
+          "say": "This act has four tools: simple words, chunks, strong verbs and global English.",
+          "device": "list",
+          "label": "Act 1 · Plain English",
+          "items": ["Simple words", "Chunks, not words", "Strong verbs", "Global English"],
+          "items_at": ["simple", "chunks", "verbs", "global"]
+        }
+      ]
+    },
+    {
+      "title": "Simple words",
+      "check": {
+        "prompt": "What does precise mean on stage?",
+        "options": ["Specific", "Rare", "Long"],
+        "answer": 0,
+        "why": "Precise means specific: a real number, a real name, a real result. Rare words only slow you down."
+      },
+      "beats": [
+        {
+          "say": "First: precise does not mean rare.",
+          "device": "big",
+          "text": "Precise is not rare"
+        },
+        {
+          "say": "Precise means specific. Say use, not leverage. Say start, not commence.",
+          "device": "card",
+          "label": "Plain English",
+          "head": "Specific, not rare",
+          "headmark": "Specific",
+          "headmark_at": "specific"
+        }
+      ]
+    },
+    {
+      "title": "Chunks and verbs",
+      "beats": [
+        {
+          "say": "Second: learn whole phrases, not single words.",
+          "device": "big",
+          "text": "Whole phrases, ready to say"
+        },
+        {
+          "say": "Here is the thing. Let me give you an example. You say them without building them.",
+          "device": "card",
+          "label": "Chunks",
+          "head": "Phrases you never build",
+          "headmark": "never build",
+          "headmark_at": "building"
+        },
+        {
+          "say": "Third: swap very good for one strong word, like excellent.",
+          "device": "card",
+          "label": "Strong verbs",
+          "head": "One strong word",
+          "headmark": "strong word",
+          "headmark_at": "strong"
+        }
+      ]
+    },
+    {
+      "title": "Global English",
+      "beats": [
+        {
+          "say": "Fourth: keep your accent, swap the shortcuts.",
+          "device": "big",
+          "text": "Keep your accent, swap shortcuts"
+        },
+        {
+          "say": "Do the needful becomes please handle this. Revert back becomes reply.",
+          "device": "card",
+          "label": "Global English",
+          "head": "Understood everywhere",
+          "headmark": "everywhere",
+          "headmark_at": "reply"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of plain English.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Use simple words, speak in chunks, choose strong verbs, and use global phrases.",
+          "device": "list",
+          "label": "Plain English",
+          "items": ["Simple words", "Chunks", "Strong verbs", "Global phrases"],
+          "items_at": ["simple", "chunks", "strong", "global"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

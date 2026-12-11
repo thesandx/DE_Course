@@ -6,7 +6,7 @@
  */
 
 /** The courses that have explainer videos. Also the folder name in the bucket and in `public/`. */
-export type VideoCourse = 'gcp' | 'de' | 'k8s';
+export type VideoCourse = 'gcp' | 'de' | 'k8s' | 'spotlight';
 
 /** A chapter of a video. The player lists the chapters and jumps to one on a tap. */
 export interface VideoChapter {

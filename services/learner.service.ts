@@ -17,7 +17,9 @@ import {
   gcpShellStats,
   k8sShellStats,
   type ShellStats,
+  spotlightShellStats,
 } from '@/lib/course/shell-stats';
+import { type SpotlightSummary, summarizeSpotlight } from '@/lib/course/spotlight/summary';
 import { type LearnerSummary, summarize } from '@/lib/course/summary';
 import { getCurrentUser, type SessionUser } from '@/services/auth.service';
 import { getLearnerRecord } from '@/services/progress.service';
@@ -141,5 +143,16 @@ export async function requireK8sLearner(
   return courseLearner(await requireLearner(returnTo), 'k8s', options, (progress, today) => {
     const summary = summarizeK8s(progress, today);
     return { summary, stats: k8sShellStats(summary) };
+  });
+}
+
+/** The signed-in Spotlight learner, their Spotlight tracker and its summary. */
+export async function requireSpotlightLearner(
+  returnTo: string,
+  options: CourseOptions = {},
+): Promise<CourseLearner<SpotlightSummary>> {
+  return courseLearner(await requireLearner(returnTo), 'spotlight', options, (progress, today) => {
+    const summary = summarizeSpotlight(progress, today);
+    return { summary, stats: spotlightShellStats(summary) };
   });
 }

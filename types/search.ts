@@ -13,6 +13,7 @@ export type SearchKind =
   | 'guide'
   | 'line'
   | 'port'
+  | 'act'
   | 'station'
   | 'concept'
   | 'lab'

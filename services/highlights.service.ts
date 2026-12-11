@@ -42,7 +42,7 @@ export const HIGHLIGHTS_SUBCOLLECTION = 'highlights';
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 export const highlightsSchema = z.object({
-  course: z.enum(['de', 'gcp', 'k8s']),
+  course: z.enum(['de', 'gcp', 'k8s', 'spotlight']),
   kind: z.enum(['lesson', 'problem', 'track', 'station', 'lab']),
   items: textHighlightsSchema,
   editedAt: z.iso.datetime(),

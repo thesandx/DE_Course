@@ -1,0 +1,114 @@
+{
+  "station": "story",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "A week after your talk, nobody remembers it.",
+          "device": "big",
+          "text": "A week later, nothing"
+        },
+        {
+          "say": "People forget lists. They remember stories, feelings and one good number.",
+          "device": "card",
+          "label": "The truth",
+          "head": "Stories stick, lists slip",
+          "headmark": "Stories stick",
+          "headmark_at": "stories"
+        },
+        {
+          "say": "This act has three tools: the sixty-second story, feelings, and numbers that land.",
+          "device": "list",
+          "label": "Act 4 · Campfire",
+          "items": ["The 60-second story", "Make them feel it", "Numbers that land"],
+          "items_at": ["story", "feelings", "numbers"]
+        }
+      ]
+    },
+    {
+      "title": "The 60-second story",
+      "check": {
+        "prompt": "What comes right after the problem in a 60-second story?",
+        "options": ["The struggle", "The lesson", "The result"],
+        "answer": 0,
+        "why": "Situation, problem, struggle, turn, result, lesson. The struggle is where the audience leans in."
+      },
+      "beats": [
+        {
+          "say": "First: tell one moment, not five bullets.",
+          "device": "big",
+          "text": "One moment, not five bullets"
+        },
+        {
+          "say": "Situation, problem, struggle, turn, result, lesson. Sixty seconds, past tense.",
+          "device": "card",
+          "label": "The shape",
+          "head": "Six beats, sixty seconds",
+          "headmark": "sixty seconds",
+          "headmark_at": "Sixty"
+        }
+      ]
+    },
+    {
+      "title": "Make them feel it",
+      "beats": [
+        {
+          "say": "Second: show the feeling, do not name it.",
+          "device": "big",
+          "text": "Show it, don't say it"
+        },
+        {
+          "say": "Not a stressful week. Say: I slept under my desk for two nights.",
+          "device": "card",
+          "label": "One detail",
+          "head": "One physical detail",
+          "headmark": "physical detail",
+          "headmark_at": "slept"
+        }
+      ]
+    },
+    {
+      "title": "Numbers that land",
+      "beats": [
+        {
+          "say": "Third: one big number, said slowly.",
+          "device": "big",
+          "text": "One number, said slowly"
+        },
+        {
+          "say": "Round it, convert it, compare it. One in three users, not 33.7 percent.",
+          "device": "card",
+          "label": "Numbers",
+          "head": "Round, convert, compare",
+          "headmark": "compare",
+          "headmark_at": "compare"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the campfire.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Tell one story, show one feeling, and give one number people can feel.",
+          "device": "list",
+          "label": "Campfire",
+          "items": ["One story", "One feeling", "One number"],
+          "items_at": ["story", "feeling", "number"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

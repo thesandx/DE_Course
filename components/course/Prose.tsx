@@ -137,6 +137,11 @@ const CALLOUT_STYLE: Record<CalloutKind, { label: string; className: string; acc
     className: 'bg-medium-soft border-l-medium-bar border-l-4',
     accent: 'text-medium',
   },
+  remember: {
+    label: 'Remember',
+    className: 'bg-brand-soft border-l-brand border-l-4',
+    accent: 'text-brand-deep',
+  },
 };
 
 function BlockView({ block }: { block: Block }) {

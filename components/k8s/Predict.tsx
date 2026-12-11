@@ -11,6 +11,8 @@ export interface PredictProps {
   question: ChoiceQuestion;
   /** What the step shows once the learner has predicted: the commands and the output. */
   children: React.ReactNode;
+  /** The line shown while the rest is locked. */
+  lockedText?: string;
 }
 
 /**
@@ -18,7 +20,11 @@ export interface PredictProps {
  * it. One pick only, then the answer and the reason show, and the rest of the
  * step opens. A wrong guess costs nothing: the point is to commit to a guess.
  */
-export function Predict({ question: source, children }: PredictProps) {
+export function Predict({
+  question: source,
+  children,
+  lockedText = 'Answer the prediction to see the commands and the expected output.',
+}: PredictProps) {
   // The content lists the right option first. A seeded shuffle moves it, and
   // gives the server and the browser the same order.
   const question = shuffleChoices(source, seededRandom(source.prompt));
@@ -54,7 +60,7 @@ export function Predict({ question: source, children }: PredictProps) {
       </div>
       {picked === null ? (
         <p className="text-small text-ink-soft bg-sunken border-line rounded-input border border-dashed p-3">
-          Answer the prediction to see the commands and the expected output.
+          {lockedText}
         </p>
       ) : (
         children

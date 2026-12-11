@@ -1,0 +1,122 @@
+{
+  "station": "voice",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "On a call with Seattle, people ask you to repeat yourself.",
+          "device": "big",
+          "text": "Please say that again?"
+        },
+        {
+          "say": "The problem is not your accent. It is speed, stress and rhythm.",
+          "device": "card",
+          "label": "The real cause",
+          "head": "Speed, stress, rhythm",
+          "headmark": "rhythm",
+          "headmark_at": "rhythm"
+        },
+        {
+          "say": "This act has three tools: pace and pause, word stress, and sentence stress.",
+          "device": "list",
+          "label": "Act 2 · Voice booth",
+          "items": ["Pace and pause", "Word stress", "Sentence stress"],
+          "items_at": ["pace", "word", "sentence"]
+        }
+      ]
+    },
+    {
+      "title": "Pace and pause",
+      "check": {
+        "prompt": "About how fast should you speak on a global call?",
+        "options": ["About 130 words a minute", "About 190 words a minute", "As fast as you can"],
+        "answer": 0,
+        "why": "About 130 words a minute, in thought groups of four to nine words, gives the listener time to tune in to your accent."
+      },
+      "beats": [
+        {
+          "say": "First: slow is smooth.",
+          "device": "big",
+          "text": "Slow is smooth, smooth is clear"
+        },
+        {
+          "say": "Speak in thought groups of four to nine words, then pause.",
+          "device": "card",
+          "label": "Thought groups",
+          "head": "Speak, then pause",
+          "headmark": "pause",
+          "headmark_at": "pause"
+        },
+        {
+          "say": "Aim for about one hundred and thirty words a minute.",
+          "device": "card",
+          "label": "The target",
+          "head": "About 130 words a minute",
+          "headmark": "130",
+          "headmark_at": "hundred"
+        }
+      ]
+    },
+    {
+      "title": "Word stress",
+      "beats": [
+        {
+          "say": "Second: put the beat in the right place.",
+          "device": "big",
+          "text": "The beat inside a word"
+        },
+        {
+          "say": "Say deVELopment, not DEvelopment. A stressed syllable is louder, longer and higher.",
+          "device": "card",
+          "label": "Word stress",
+          "head": "Louder, longer, higher",
+          "headmark": "longer",
+          "headmark_at": "longer"
+        }
+      ]
+    },
+    {
+      "title": "Sentence stress",
+      "beats": [
+        {
+          "say": "Third: stress the words that carry the meaning.",
+          "device": "big",
+          "text": "Stress the meaning words"
+        },
+        {
+          "say": "We cut the cost by FORTY percent. Small words go soft and quick.",
+          "device": "card",
+          "label": "Melody",
+          "head": "Strong and weak beats",
+          "headmark": "weak beats",
+          "headmark_at": "soft"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the voice booth.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Pause between thought groups, stress the right syllable, and stress the key word.",
+          "device": "list",
+          "label": "Voice booth",
+          "items": ["Pause often", "Stress the syllable", "Stress the key word"],
+          "items_at": ["pause", "syllable", "key"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

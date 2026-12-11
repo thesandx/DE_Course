@@ -12,6 +12,7 @@ import type { CourseSlug } from '@/lib/course/courses';
 import { gcpXpForItem, isKnownGcpItem } from '@/lib/course/gcp/catalog';
 import { isKnownK8sItem, k8sXpForItem } from '@/lib/course/k8s/catalog';
 import type { DoneMap } from '@/lib/course/progress';
+import { isKnownSpotlightItem, spotlightXpForItem } from '@/lib/course/spotlight/catalog';
 
 export interface CourseRules {
   isKnownItem: (itemId: string) => boolean;
@@ -22,6 +23,7 @@ export const COURSE_RULES: Readonly<Record<CourseSlug, CourseRules>> = {
   de: { isKnownItem, xpForItem },
   gcp: { isKnownItem: isKnownGcpItem, xpForItem: gcpXpForItem },
   k8s: { isKnownItem: isKnownK8sItem, xpForItem: k8sXpForItem },
+  spotlight: { isKnownItem: isKnownSpotlightItem, xpForItem: spotlightXpForItem },
 };
 
 export function courseXp(course: CourseSlug, done: DoneMap): number {

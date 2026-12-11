@@ -31,12 +31,20 @@ describe('activeTabHref', () => {
 
 describe('tabsFor', () => {
   it('lists the hub, each open course and the profile outside a course', () => {
-    expect(tabsFor('/').map((tab) => tab.href)).toEqual(['/', '/de', '/gcp', '/k8s', '/profile']);
+    expect(tabsFor('/').map((tab) => tab.href)).toEqual([
+      '/',
+      '/de',
+      '/gcp',
+      '/k8s',
+      '/spotlight',
+      '/profile',
+    ]);
     expect(tabsFor('/profile').map((tab) => tab.href)).toEqual([
       '/',
       '/de',
       '/gcp',
       '/k8s',
+      '/spotlight',
       '/profile',
     ]);
   });
@@ -55,6 +63,13 @@ describe('tabsFor', () => {
       '/k8s/ports',
       '/k8s/practice',
       '/profile',
+    ]);
+    expect(tabsFor('/spotlight/studio/mic').map((tab) => tab.label)).toEqual([
+      'Home',
+      'Talk',
+      'Acts',
+      'Studio',
+      'Profile',
     ]);
     expect(tabsFor('/de/problems').map((tab) => tab.label)).toEqual([
       'Home',

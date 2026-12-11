@@ -1,0 +1,122 @@
+{
+  "station": "boardroom",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Ninety seconds in the quarterly review, and hard questions.",
+          "device": "big",
+          "text": "Ninety seconds, ten leaders"
+        },
+        {
+          "say": "You spend seventy seconds on activity, and never ask for the decision.",
+          "device": "card",
+          "label": "The pain",
+          "head": "The ask gets cut",
+          "headmark": "ask",
+          "headmark_at": "ask"
+        },
+        {
+          "say": "This act has three tools: the executive update, hard questions, and polite pushback.",
+          "device": "list",
+          "label": "Act 5 · Boardroom",
+          "items": ["The executive update", "Hard questions", "Polite pushback"],
+          "items_at": ["executive", "questions", "pushback"]
+        }
+      ]
+    },
+    {
+      "title": "The executive update",
+      "check": {
+        "prompt": "Which part of the executive update must never be cut?",
+        "options": ["The ask", "The history", "The team list"],
+        "answer": 0,
+        "why": "Headline, progress, risk, ask, close. Plan the time so the ask always fits."
+      },
+      "beats": [
+        {
+          "say": "First: headline, progress, risk, ask, close.",
+          "device": "big",
+          "text": "Five parts, ninety seconds"
+        },
+        {
+          "say": "Plan your time so the ask is never cut.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Never cut the ask",
+          "headmark": "Never",
+          "headmark_at": "never"
+        }
+      ]
+    },
+    {
+      "title": "Hard questions",
+      "beats": [
+        {
+          "say": "Second: a hard question needs a calm answer.",
+          "device": "big",
+          "text": "Calm beats clever"
+        },
+        {
+          "say": "Pause, point, proof, stop. Breathe, answer in one sentence, give one proof, then stop.",
+          "device": "card",
+          "label": "The method",
+          "head": "Pause, point, proof, stop",
+          "headmark": "stop",
+          "headmark_at": "stop"
+        },
+        {
+          "say": "If you do not know, say so, and promise a time.",
+          "device": "card",
+          "label": "Honesty",
+          "head": "I will confirm by Friday",
+          "headmark": "Friday",
+          "headmark_at": "promise"
+        }
+      ]
+    },
+    {
+      "title": "Polite pushback",
+      "beats": [
+        {
+          "say": "Third: disagree in the meeting, not after.",
+          "device": "big",
+          "text": "Say it in the meeting"
+        },
+        {
+          "say": "Agree with the goal, question the method, and offer an option.",
+          "device": "card",
+          "label": "Pushback",
+          "head": "Goal, method, option",
+          "headmark": "option",
+          "headmark_at": "option"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the boardroom.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Lead with the headline, answer calmly, and push back with an option.",
+          "device": "list",
+          "label": "Boardroom",
+          "items": ["Headline first", "Calm answers", "Push back politely"],
+          "items_at": ["headline", "calmly", "push"]
+        },
+        {
+          "say": "Now open the first lesson below and speak it out loud.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

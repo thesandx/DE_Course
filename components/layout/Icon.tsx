@@ -29,7 +29,9 @@ export type IconName =
   | 'expand'
   | 'shrink'
   | 'image'
-  | 'terminal';
+  | 'terminal'
+  | 'mic'
+  | 'stop';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z" />,
@@ -112,6 +114,13 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <path d="M7 9.5l3 2.5-3 2.5M12.5 15H17" />
     </>
   ),
+  mic: (
+    <>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" />
+    </>
+  ),
+  stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2" />,
   image: (
     <>
       <rect x="3.5" y="5" width="17" height="14" rx="2.5" />

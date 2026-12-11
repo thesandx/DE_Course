@@ -5,6 +5,7 @@ import { getLab } from '@/lib/course/gcp/catalog';
 import { allStations } from '@/lib/course/gcp/catalog';
 import { allLessons as allK8sLessons } from '@/lib/course/k8s/catalog';
 import { DOCKER_LABS } from '@/lib/course/labs';
+import { allLessons as allSpotlightLessons } from '@/lib/course/spotlight/catalog';
 import { noteKeyForPath, noteKeys, noteTarget } from '@/lib/notes/targets';
 
 describe('noteTarget', () => {
@@ -21,6 +22,9 @@ describe('noteTarget', () => {
         .filter(({ station }) => getLab(station.slug) !== undefined)
         .map(({ station }) => noteKeys.lab(station.slug)),
       ...allK8sLessons().map((ref) => noteKeys.k8sLesson(ref.port.slug, ref.lesson.slug)),
+      ...allSpotlightLessons().map((ref) =>
+        noteKeys.spotlightLesson(ref.act.slug, ref.lesson.slug),
+      ),
     ];
     const missing = keys.filter((key) => noteTarget(key) === undefined);
     expect(missing).toEqual([]);
@@ -100,6 +104,16 @@ describe('noteKeyForPath', () => {
       href: '/k8s/ports/workloads/deployments',
     });
     expect(noteKeyForPath('/k8s/ports/workloads/mission')).toBeUndefined();
+    expect(noteKeyForPath('/spotlight/acts/voice/word-stress')).toBe(
+      noteKeys.spotlightLesson('voice', 'word-stress'),
+    );
+    expect(noteTarget(noteKeys.spotlightLesson('voice', 'word-stress'))).toMatchObject({
+      course: 'spotlight',
+      group: 'Act 2 · Voice booth',
+      href: '/spotlight/acts/voice/word-stress',
+    });
+    expect(noteKeyForPath('/spotlight/acts/voice/drill')).toBeUndefined();
+    expect(noteKeyForPath('/spotlight/studio/mic')).toBeUndefined();
   });
 
   it('gives pages without notes no key', () => {
