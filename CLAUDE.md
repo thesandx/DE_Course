@@ -225,6 +225,7 @@ browser bundle.
 | `course-video.service.ts`  | Signed read URLs for the course videos in the bucket. `null` when absent    |
 | `note-image.service.ts`    | Note images at `note-images/{uid}/{id}.jpg`. JPEG only; signed reads        |
 | `highlights.service.ts`    | Course-text highlights at `notebooks/{uid}/highlights/{key}`. Newer wins    |
+| `take.service.ts`          | Mic Lab takes at `notebooks/{uid}/takes/{id}`, videos in `take-videos/`     |
 | `lib/storage-paths.ts`     | Path construction and upload rules — pure, so it is tested without a bucket |
 | `lib/document-ids.ts`      | Guards a caller-supplied document id against hotspot shapes — pure          |
 | `lib/session-cookie.ts`    | The cookie's name and attributes — pure                                     |
@@ -479,6 +480,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0019](./docs/adr/0019-grade-written-mock-answers-with-pip.md)                           | Pip grades written mock answers and credits only signals it can quote from the answer — over self-grading                                              |
 | [0020](./docs/adr/0020-run-de-labs-in-the-learners-own-docker.md)                        | DE labs run in the learner's own Docker, one Compose project per track — over hosted sandboxes or more browser engines                                 |
 | [0021](./docs/adr/0021-practise-speaking-with-browser-speech-and-an-ai-coach.md)         | Spotlight practice uses the browser's speech-to-text and voice, takes stay in the browser, the AI coach runs on the server — over server transcription |
+| [0022](./docs/adr/0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md)    | Mic Lab takes are recorded on video, saved to the learner's account (Firestore and the bucket) through the server — over takes kept on the device      |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

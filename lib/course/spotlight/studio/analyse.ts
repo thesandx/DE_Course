@@ -232,32 +232,3 @@ export function analyse(text: string, seconds: number): Analysis {
 export function isMicWin(analysis: Analysis): boolean {
   return analysis.score >= 80 && analysis.words >= 80;
 }
-
-/** One saved take, for the history table. */
-export interface TakeRecord {
-  /** The day, as YYYY-MM-DD. */
-  day: string;
-  words: number;
-  wpm: number | null;
-  fillersPerMinute: number | null;
-  score: number;
-}
-
-/** The most takes the history keeps. The first take, the baseline, always stays. */
-export const MAX_TAKES = 60;
-
-/**
- * Adds a take to the history. A take under 30 words is not saved, and the
- * same take twice in a row is saved once.
- */
-export function addTake(history: readonly TakeRecord[], take: TakeRecord): TakeRecord[] {
-  if (take.words < 30) return [...history];
-  const last = history.at(-1);
-  if (last !== undefined && last.words === take.words && last.score === take.score) {
-    return [...history];
-  }
-  const next = [...history, take];
-  if (next.length <= MAX_TAKES) return next;
-  const first = next[0];
-  return first === undefined ? next : [first, ...next.slice(-(MAX_TAKES - 1))];
-}

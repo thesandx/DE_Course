@@ -156,13 +156,55 @@ describe('PhraseBank', () => {
 });
 
 describe('the studio rooms', () => {
-  it('analyses the sample take in the Mic Lab', () => {
+  function takesServer() {
+    const saved: unknown[] = [];
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const method = init?.method ?? 'GET';
+      if (String(input).startsWith('/api/spotlight/takes') && method === 'GET') {
+        return Promise.resolve(Response.json({ takes: [], nextCursor: null }));
+      }
+      if (String(input) === '/api/spotlight/takes' && method === 'POST') {
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        const take = { ...body, id: 'AbCdEfGhIjKlMnOpQrSt', video: null, feedback: null, chat: [] };
+        saved.push(take);
+        return Promise.resolve(Response.json({ take }, { status: 201 }));
+      }
+      return Promise.resolve(new Response('{}', { status: 200 }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    return { fetchMock, saved };
+  }
+
+  it('analyses the sample take in the Mic Lab without saving it', async () => {
+    const { saved } = takesServer();
     render(<StudioRoom id="mic" won={false} aiEnabled={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Load a sample take' }));
     fireEvent.click(screen.getByRole('button', { name: 'Analyse' }));
     expect(screen.getByText('score / 100')).toBeInTheDocument();
     expect(screen.getByText('India-only phrases')).toBeInTheDocument();
-    expect(window.localStorage.getItem('spotlight.takes')).toContain('"score"');
+    expect(screen.getByText(/not saved/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText('Loading your takes…')).toBeNull());
+    expect(saved).toHaveLength(0);
+  });
+
+  it('saves a pasted take to the account and lists it with its date', async () => {
+    const { saved } = takesServer();
+    render(<StudioRoom id="mic" won={false} aiEnabled={false} />);
+    fireEvent.change(screen.getByLabelText('Transcript'), {
+      target: {
+        value:
+          'I lead the data platform team at a payments company. Last year we cut the cost of our pipelines by forty percent. Today I want to show you how.',
+      },
+    });
+    fireEvent.change(screen.getByLabelText('Length of the take (m:ss)'), {
+      target: { value: '0:15' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Analyse' }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    expect(saved[0]).toMatchObject({ topic: 'Who I am and what I build', seconds: 15 });
+    expect(await screen.findByRole('heading', { name: 'Your takes' })).toBeInTheDocument();
+    expect(screen.getByRole('article')).toBeInTheDocument();
+    expect(screen.getByText('score / 100')).toBeInTheDocument();
   });
 
   it('deals a round of syllables in the Stress Hunter', () => {

@@ -35,9 +35,11 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // The Spotlight studio records takes, so this site's own pages may ask
+          // for the camera and the microphone. No embedded frame may. ADR-0022.
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+            value: 'camera=(self), microphone=(self), geolocation=(), browsing-topics=()',
           },
         ],
       },

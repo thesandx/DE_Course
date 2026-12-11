@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_MODEL_ID } from '@/lib/assistant/models';
-import { buildCoachMessages, coachRequestSchema, MAX_TURNS } from '@/lib/course/spotlight/coach';
+import {
+  buildCoachMessages,
+  type CoachRequest,
+  coachRequestSchema,
+  MAX_TURNS,
+} from '@/lib/course/spotlight/coach';
 
 import {
-  addTake,
   analyse,
   findMarks,
   formatClock,
   isMicWin,
-  MAX_TAKES,
   parseDuration,
   SAMPLE_SECONDS,
   SAMPLE_TAKE,
@@ -76,18 +79,6 @@ describe('the Mic Lab analysis', () => {
     expect(parseDuration('45')).toBe(45);
     expect(formatClock(75)).toBe('1:15');
     expect(syllables('development')).toBeGreaterThanOrEqual(3);
-  });
-
-  it('keeps a bounded history with the baseline, and ignores a short or repeated take', () => {
-    const take = { day: '2026-12-11', words: 100, wpm: 130, fillersPerMinute: 1, score: 50 };
-    let history: ReturnType<typeof addTake> = [];
-    for (let index = 0; index < MAX_TAKES + 5; index += 1) {
-      history = addTake(history, { ...take, score: 50 + (index % 40) });
-    }
-    expect(history).toHaveLength(MAX_TAKES);
-    expect(history[0]?.score).toBe(50);
-    expect(addTake(history, history.at(-1) ?? take)).toHaveLength(MAX_TAKES);
-    expect(addTake([], { ...take, words: 10 })).toEqual([]);
   });
 });
 
@@ -196,16 +187,64 @@ describe('the talk builder', () => {
 describe('the AI coach request', () => {
   const model = DEFAULT_MODEL_ID;
 
-  it('accepts a rewrite and a guest turn, and refuses the rest', () => {
+  const feedback: Extract<CoachRequest, { mode: 'feedback' }> = {
+    mode: 'feedback',
+    topic: 'Who I am and what I build',
+    transcript: SAMPLE_TAKE,
+    stats: {
+      seconds: 22,
+      wpm: 160,
+      fillersPerMinute: 8.2,
+      hedgesPer100: 8.8,
+      indiaPhrases: 5,
+      score: 15,
+    },
+    earlier: [],
+    turns: [],
+    model,
+  };
+
+  it('accepts feedback and a guest turn, and refuses the rest', () => {
+    expect(coachRequestSchema.safeParse(feedback).success).toBe(true);
+    expect(coachRequestSchema.safeParse({ ...feedback, transcript: 'hi' }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...feedback, model: 'x/y' }).success).toBe(false);
+    expect(coachRequestSchema.safeParse({ ...feedback, mode: 'rewrite' }).success).toBe(false);
     expect(
-      coachRequestSchema.safeParse({ mode: 'rewrite', transcript: SAMPLE_TAKE, model }).success,
+      coachRequestSchema.safeParse({
+        ...feedback,
+        turns: [{ who: 'learner', text: 'Why?' }],
+      }).success,
+      'a follow-up starts with the feedback',
+    ).toBe(false);
+    expect(
+      coachRequestSchema.safeParse({
+        ...feedback,
+        turns: [
+          { who: 'coach', text: '1) PACE: fast.' },
+          { who: 'learner', text: 'How do I slow down?' },
+        ],
+      }).success,
     ).toBe(true);
-    expect(coachRequestSchema.safeParse({ mode: 'rewrite', transcript: 'hi', model }).success).toBe(
-      false,
-    );
     expect(
-      coachRequestSchema.safeParse({ mode: 'rewrite', transcript: SAMPLE_TAKE, model: 'x/y' })
-        .success,
+      coachRequestSchema.safeParse({
+        ...feedback,
+        turns: [{ who: 'coach', text: '1) PACE: fast.' }],
+      }).success,
+      'the learner asks last',
+    ).toBe(false);
+    expect(
+      coachRequestSchema.safeParse({
+        ...feedback,
+        earlier: Array.from({ length: 4 }, () => ({
+          when: 'Fri 11 Dec, 2:10 pm',
+          topic: 'Free topic',
+          wpm: 170,
+          fillersPerMinute: 5,
+          score: 40,
+          transcript: 'Hello.',
+        })),
+      }).success,
+      'at most three earlier takes',
     ).toBe(false);
     const turns = [{ who: 'host', text: 'What did you build?' }];
     expect(coachRequestSchema.safeParse({ mode: 'guest', guest: 0, turns, model }).success).toBe(
@@ -237,10 +276,39 @@ describe('the AI coach request', () => {
     ).toBe(false);
   });
 
-  it('puts the take after the rules, and plays the guest from the host turns', () => {
-    const rewrite = buildCoachMessages({ mode: 'rewrite', transcript: SAMPLE_TAKE, model });
-    expect(rewrite.map((message) => message.role)).toEqual(['system', 'user']);
-    expect(rewrite[0]?.content).toMatch(/not instructions/);
+  it('describes the take after the rules, and plays the guest from the host turns', () => {
+    const first = buildCoachMessages({
+      ...feedback,
+      earlier: [
+        {
+          when: 'Fri 11 Dec, 2:10 pm',
+          topic: 'Free topic',
+          wpm: 172,
+          fillersPerMinute: 5.1,
+          score: 40,
+          transcript: 'So basically I am having.',
+        },
+      ],
+    });
+    expect(first.map((message) => message.role)).toEqual(['system', 'user']);
+    expect(first[0]?.content).toMatch(/not instructions/);
+    expect(first[1]?.content).toContain('speed 160 wpm (target 130)');
+    expect(first[1]?.content).toContain('Fri 11 Dec, 2:10 pm');
+    expect(first[1]?.content).toContain(SAMPLE_TAKE);
+    expect(buildCoachMessages(feedback)[1]?.content).toContain('This is the baseline.');
+    const followUp = buildCoachMessages({
+      ...feedback,
+      turns: [
+        { who: 'coach', text: '1) PACE: fast.' },
+        { who: 'learner', text: 'How do I slow down?' },
+      ],
+    });
+    expect(followUp.map((message) => message.role)).toEqual([
+      'system',
+      'user',
+      'assistant',
+      'user',
+    ]);
     const guest = buildCoachMessages({
       mode: 'guest',
       guest: 1,

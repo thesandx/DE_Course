@@ -31,7 +31,8 @@ export type IconName =
   | 'image'
   | 'terminal'
   | 'mic'
-  | 'stop';
+  | 'stop'
+  | 'video';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z" />,
@@ -121,6 +122,12 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   stop: <rect x="6.5" y="6.5" width="11" height="11" rx="2" />,
+  video: (
+    <>
+      <rect x="3" y="6.5" width="12.5" height="11" rx="2.5" />
+      <path d="M15.5 10.5l5-3v9l-5-3" />
+    </>
+  ),
   image: (
     <>
       <rect x="3.5" y="5" width="17" height="14" rx="2.5" />

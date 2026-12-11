@@ -41,6 +41,10 @@ test('every response carries the security headers', async ({ request }) => {
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  // The Spotlight studio may ask for the camera and the microphone; nothing else may.
+  expect(headers['permissions-policy']).toBe(
+    'camera=(self), microphone=(self), geolocation=(), browsing-topics=()',
+  );
   expect(headers['x-powered-by']).toBeUndefined();
 });
 
@@ -82,10 +86,24 @@ test('course pages send a signed-out visitor to sign in', async ({ page }) => {
 
 test('the Spotlight coach refuses a caller without a session', async ({ request }) => {
   const response = await request.post('/api/spotlight/coach', {
-    data: { mode: 'rewrite', transcript: 'x'.repeat(60), model: 'deepseek/deepseek-v4.1-flash' },
+    data: {
+      mode: 'guest',
+      guest: 0,
+      turns: [{ who: 'host', text: 'Hello?' }],
+      model: 'deepseek/deepseek-v4.1-flash',
+    },
   });
 
   expect(response.status()).toBe(401);
+});
+
+test('Mic Lab takes are private: no session, no list, no save, no video', async ({ request }) => {
+  expect((await request.get('/api/spotlight/takes')).status()).toBe(401);
+  expect((await request.post('/api/spotlight/takes', { data: {} })).status()).toBe(401);
+  const video = await request.get('/api/spotlight/takes/AbCdEfGhIjKlMnOpQrSt/video', {
+    maxRedirects: 0,
+  });
+  expect(video.status()).toBe(401);
 });
 
 test('saving progress without a session is refused with 401', async ({ request }) => {

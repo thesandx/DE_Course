@@ -20,8 +20,10 @@ The content comes from the owner's page "Spotlight speaking course". A one-time 
 | `rooms.ts`              | The studio rooms and their one-time wins. Metadata only, so client code can read it.     |
 | `catalog.ts`            | The season order, item ids, XP values, ranks, act progress and the exam question pool.   |
 | `summary.ts`            | The dashboard numbers: XP, rank, streak, daily goal, studio wins and season progress.    |
-| `coach.ts`              | The AI coach: the request schema and the prompts for a rewrite and for the guest.        |
+| `coach.ts`              | The AI coach: the request schema and the prompts for take feedback and for the guest.    |
 | `studio/analyse.ts`     | The Mic Lab: speed, fillers, hedges, India-only phrases, weak endings and a score.       |
+| `studio/takes.ts`       | Mic Lab takes: the saved record, the live pace meter and what the coach reads.           |
+| `studio/take-schema.ts` | The server's checks for a new take and for a change to a take.                           |
 | `studio/shadow.ts`      | The Shadowing Studio: stress and pause marks, a paced read, and the match of a take.     |
 | `studio/games.ts`       | The Stress Hunter, the Essence Ladder, the breath coach, Topic Roulette and Host Desk.   |
 | `studio/builder.ts`     | The Talk Builder templates and the script they build.                                    |
@@ -67,7 +69,9 @@ In a script, `/` is a short pause and `//` is a long pause. Only a slash with a 
 | Host Desk        | `host`     | Run the whole show to the end.                                |
 | Breath coach     | `breath`   | Four rounds, then say the first line.                         |
 
-The rooms use the browser's speech-to-text and voice, and keep the learner's takes in the browser. The Mic Lab and the Host Desk can call the AI coach. See [ADR-0021](../../../docs/adr/0021-practise-speaking-with-browser-speech-and-an-ai-coach.md).
+The rooms use the browser's speech-to-text and voice, and keep their practice in the browser. The Host Desk can call the AI coach. See [ADR-0021](../../../docs/adr/0021-practise-speaking-with-browser-speech-and-an-ai-coach.md).
+
+The Mic Lab is different. It records a take on video, shows the transcript and the pace live, and saves every take to the learner's account: the document at `notebooks/{uid}/takes/{id}` and the video in the bucket. The AI coach gives feedback on a take, compares it with up to three earlier takes, and answers follow-up questions. See [ADR-0022](../../../docs/adr/0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md).
 
 ## Rules for content
 
