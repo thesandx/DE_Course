@@ -56,3 +56,4 @@ Do **not** write one for a routine choice with an obvious answer. An ADR per pul
 | [0021](./0021-practise-speaking-with-browser-speech-and-an-ai-coach.md)         | Practise speaking with the browser's speech tools and an AI coach               | Accepted |
 | [0022](./0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md)    | Record Mic Lab takes on video, and keep them in the learner's account           | Accepted |
 | [0023](./0023-transcribe-mic-lab-takes-from-their-recording.md)                 | Transcribe Mic Lab takes from their recording, and keep their sound             | Accepted |
+| [0024](./0024-clean-mic-lab-sound-on-the-device.md)                             | Clean the Mic Lab's sound on the device with a small noise model                | Accepted |

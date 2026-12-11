@@ -1,6 +1,6 @@
 # ADR-0023: Transcribe Mic Lab takes from their recording, and keep their sound
 
-- **Status:** Accepted
+- **Status:** Accepted. Extended by [ADR-0024](./0024-clean-mic-lab-sound-on-the-device.md): the recorded sound is cleaned on the device first.
 - **Date:** 2026-12-11
 - **Deciders:** repository owner
 - **Extends:** [ADR-0022](./0022-record-mic-lab-takes-on-video-and-keep-them-in-the-account.md). **Supersedes** Option B of [ADR-0021](./0021-practise-speaking-with-browser-speech-and-an-ai-coach.md) for the Mic Lab only. The other rooms keep the browser's speech-to-text.

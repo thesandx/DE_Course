@@ -296,3 +296,47 @@ describe('the studio rooms', () => {
     }
   });
 });
+
+describe('the Mic Lab clean voice setting', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'mediaDevices');
+    window.localStorage.clear();
+  });
+
+  it('is on by default in a browser that can run the noise model, and remembers a change', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(Response.json({ takes: [], nextCursor: null }))),
+    );
+    vi.stubGlobal('MediaRecorder', class {});
+    vi.stubGlobal('AudioContext', class {});
+    vi.stubGlobal('AudioWorkletNode', class {});
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: vi.fn(), getSupportedConstraints: () => ({}) },
+    });
+    render(<StudioRoom id="mic" won={false} aiEnabled={false} />);
+    const clean = await screen.findByLabelText('Clean voice');
+    expect(clean).toBeChecked();
+    fireEvent.click(clean);
+    expect(clean).not.toBeChecked();
+    expect(window.localStorage.getItem('spotlight.mic.clean')).toBe('false');
+    await waitFor(() => expect(screen.queryByText('Loading your takes…')).toBeNull());
+  });
+
+  it('is hidden where the browser cannot run the noise model', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(Response.json({ takes: [], nextCursor: null }))),
+    );
+    vi.stubGlobal('MediaRecorder', class {});
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: vi.fn(), getSupportedConstraints: () => ({}) },
+    });
+    render(<StudioRoom id="mic" won={false} aiEnabled={false} />);
+    expect(await screen.findByLabelText('Record video')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Clean voice')).toBeNull();
+    await waitFor(() => expect(screen.queryByText('Loading your takes…')).toBeNull());
+  });
+});
