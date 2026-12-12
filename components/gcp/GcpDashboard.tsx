@@ -5,17 +5,16 @@ import { StudyCalendar } from '@/components/course/StudyCalendar';
 import { Icon, type IconName } from '@/components/layout/Icon';
 import { buttonStyles } from '@/components/ui/Button';
 import { Progress } from '@/components/ui/Progress';
+import { hueStyle } from '@/lib/course/hue';
 import {
   CARD_XP,
   lineProgress,
-  LINES,
+  type MetroCourse,
+  MOCK_QUESTIONS,
   MOCK_XP,
-  nextStation,
-  QUESTIONS,
   stationXp,
-} from '@/lib/course/gcp/catalog';
-import type { GcpSummary } from '@/lib/course/gcp/summary';
-import { hueStyle } from '@/lib/course/hue';
+} from '@/lib/course/metro';
+import type { MetroSummary } from '@/lib/course/metro-summary';
 import type { ProgressRecord } from '@/lib/course/progress';
 import { CALENDAR_WEEKS } from '@/lib/course/summary';
 import { cn } from '@/lib/utils';
@@ -23,9 +22,15 @@ import { cn } from '@/lib/utils';
 import { LineCard } from './LineCard';
 
 export interface GcpDashboardProps {
+  /** The metro course the dashboard is for. */
+  course: MetroCourse;
   name: string;
   progress: ProgressRecord;
-  summary: GcpSummary;
+  summary: MetroSummary;
+  /** Extra drill tiles, such as the case studies of the Cloud Architect course. */
+  extraDrills?: ReadonlyArray<{ href: string; title: string; detail: string }>;
+  /** How many questions the mock exam can draw from. */
+  questionCount: number;
   today: string;
 }
 
@@ -58,16 +63,27 @@ function HeroStat({
 }
 
 /**
- * The GCP course home: rank, today's XP goal and streak in the hero, the next
- * station one tap away, exam readiness by domain, the five lines as a
- * network, and the drills. Every number comes from the GCP tracker only.
+ * A metro course home: rank, today's XP goal and streak in the hero, the next
+ * station one tap away, exam readiness by section, the lines as a network,
+ * and the drills. Every number comes from the course's own tracker only.
  */
-export function GcpDashboard({ name, progress, summary, today }: GcpDashboardProps) {
-  const next = nextStation(progress.done);
+export function GcpDashboard({
+  course,
+  name,
+  progress,
+  summary,
+  today,
+  extraDrills = [],
+  questionCount,
+}: GcpDashboardProps) {
+  const { base, lines } = course;
+  const next = course.nextStation(progress.done);
   const firstName = name.split(' ')[0] ?? name;
   const goalRatio = Math.min(summary.xpToday / summary.dailyGoal, 1);
   const continueHref =
-    next === undefined ? '/gcp/practice/mock' : `/gcp/lines/${next.line.slug}/${next.station.slug}`;
+    next === undefined
+      ? `${base}/practice/mock`
+      : course.stationHref(next.line.slug, next.station.slug);
   const continueLabel =
     next === undefined
       ? 'Sit the mock exam'
@@ -121,7 +137,9 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
                 : 'Every station is done. Beat the remaining bosses and pass the mock exam.'}
             </p>
           </div>
-          <div className="shrink-0">
+          {/* A wrapper hides the ring on a phone: cn() does not merge classes, so a
+              hidden class on the ring itself loses to the ring's own display class. */}
+          <div className="hidden shrink-0 md:block">
             <ProgressRing
               ratio={goalRatio}
               label="Today's XP goal"
@@ -129,7 +147,6 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
               thickness={10}
               tone="gold"
               surface="night"
-              className="hidden md:inline-grid"
             >
               <span className="flex flex-col items-center gap-0.5">
                 <span className="text-title">{summary.xpToday}</span>
@@ -181,7 +198,7 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
             )}
           </Link>
           <Link
-            href="/gcp/practice"
+            href={`${base}/practice`}
             className={buttonStyles({ variant: 'night', className: 'w-full sm:w-auto' })}
           >
             Open the drills
@@ -194,14 +211,14 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
               <p className="eyebrow text-ink-faint">Exam radar</p>
-              <h2 className="text-heading">Readiness by domain</h2>
+              <h2 className="text-heading">Readiness by section</h2>
             </div>
             <span className="border-line bg-surface rounded-pill text-small shrink-0 border px-2.5 py-0.5 font-semibold">
               {Math.round(summary.readiness * 100)}% overall
             </span>
           </div>
           <ul className="flex flex-col gap-3">
-            {LINES.map((line) => {
+            {lines.map((line) => {
               const ratio = lineProgress(line, progress.done).ratio;
               return (
                 <li key={line.slug} className="flex items-center gap-3">
@@ -229,7 +246,7 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
             })}
           </ul>
           <p className="text-small text-ink-faint">
-            Weighted by each domain&apos;s share of the real exam. A boss counts as one station.
+            Weighted by each section&apos;s share of the real exam. A boss counts as one station.
           </p>
         </section>
 
@@ -263,20 +280,21 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
           <div className="flex flex-col gap-1">
             <p className="eyebrow text-ink-faint">The network</p>
             <h2 id="network-heading" className="text-title">
-              Five lines, one exam
+              {lines.length === 5 ? 'Five' : lines.length === 6 ? 'Six' : lines.length} lines, one
+              exam
             </h2>
           </div>
           <Link
-            href="/gcp/lines"
+            href={`${base}/lines`}
             className="text-small text-brand-deep inline-flex min-h-11 items-center font-semibold hover:underline"
           >
             Line map →
           </Link>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LINES.map((line) => (
+          {lines.map((line) => (
             <li key={line.slug}>
-              <LineCard line={line} done={progress.done} />
+              <LineCard course={course} line={line} done={progress.done} />
             </li>
           ))}
         </ul>
@@ -294,27 +312,28 @@ export function GcpDashboard({ name, progress, summary, today }: GcpDashboardPro
         </div>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
+            ...extraDrills,
             {
-              href: '/gcp/practice/flashcards',
+              href: `${base}/practice/flashcards`,
               title: 'Flashcards',
               detail: `${summary.cardsKnown} of ${summary.cardsTotal} known · +${CARD_XP} XP each`,
             },
             {
-              href: '/gcp/practice/sprint',
+              href: `${base}/practice/sprint`,
               title: 'Service Sprint',
               detail: '60 seconds: match each need to its service',
             },
             {
-              href: '/gcp/labs',
+              href: `${base}/labs`,
               title: 'Hands-on labs',
               detail: `${summary.labsDone} of ${summary.labsTotal} done · real GCP, with cleanup`,
             },
             {
-              href: '/gcp/practice/mock',
+              href: `${base}/practice/mock`,
               title: 'Mock exam',
               detail: summary.mockPassed
                 ? 'Passed · replay any time'
-                : `50 of ${QUESTIONS.length} questions · +${MOCK_XP} XP for a pass`,
+                : `${MOCK_QUESTIONS} of ${questionCount} questions · +${MOCK_XP} XP for a pass`,
             },
           ].map((drill) => (
             <li key={drill.href}>

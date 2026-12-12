@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Collect the built videos into the files the app reads.
 
-    python collect.py --course gcp|de|k8s|spotlight --work <dir> [--videos <dir>] [--partial]
+    python collect.py --course gcp|gcp-architect|de|k8s|spotlight --work <dir> [--videos <dir>] [--partial]
 
 `--work` is the folder `make_video.py` wrote to. For each script in the
-course folder (`gcp/` or `de/`) this reads `<work>/<slug>/meta.json` and writes:
+course folder (`gcp/`, `gcp-architect/`, `de/`, `k8s/` or `spotlight/`) this reads `<work>/<slug>/meta.json` and writes:
 
 - `lib/course/videos/<course>.ts`: the length, chapters, captions and quick
   checks of every video. Run `pnpm format` after this script.
@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-COURSES = ("gcp", "de", "k8s", "spotlight")
+COURSES = ("gcp", "gcp-architect", "de", "k8s", "spotlight")
 
 # A quick check opens this long before the next chapter starts, in the silence
 # between two chapters.

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.355
+The hospital needs a private link to Google.
+
+2
+00:00:03.375 --> 00:00:07.290
+Connect the sites, wire the VPCs, and guard the front door.
+
+3
+00:00:07.310 --> 00:00:11.290
+Start with how traffic gets in from your own data centre.
+
+4
+00:00:11.310 --> 00:00:15.400
+High availability VPN is quick to set up and encrypted.
+
+5
+00:00:15.420 --> 00:00:19.635
+Interconnect is private and fast, but not encrypted by itself.
+
+6
+00:00:19.655 --> 00:00:20.372
+Need both?
+
+7
+00:00:20.392 --> 00:00:24.195
+Run VPN over the Interconnect, or use MACsec.
+
+8
+00:00:24.215 --> 00:00:27.080
+Cloud Router shares the routes with BGP.
+
+9
+00:00:27.100 --> 00:00:30.505
+The trap: thinking private means encrypted.
+
+10
+00:00:30.525 --> 00:00:32.355
+Web traffic from the whole world?
+
+11
+00:00:32.375 --> 00:00:35.090
+The global Application Load Balancer.
+
+12
+00:00:35.110 --> 00:00:37.403
+UDP, or the client's own IP?
+
+13
+00:00:37.423 --> 00:00:39.925
+A passthrough Network Load Balancer.
+
+14
+00:00:39.945 --> 00:00:42.710
+Cloud Armor stops attacks at the front door.
+
+15
+00:00:42.730 --> 00:00:47.735
+And Identity-Aware Proxy replaces the bastion host for SSH.
+
+16
+00:00:47.755 --> 00:00:48.995
+Recap.
+
+17
+00:00:49.015 --> 00:00:50.370
+VPN encrypts.
+
+18
+00:00:50.390 --> 00:00:52.508
+Interconnect is fast and private.
+
+19
+00:00:52.528 --> 00:00:53.808
+Cloud Armor guards.
+
+20
+00:00:53.828 --> 00:00:56.255
+IAP replaces bastions.
+
+21
+00:00:56.275 --> 00:00:59.125
+Try the checkpoints below.

@@ -1,0 +1,152 @@
+{
+  "station": "compute-systems",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The holiday sale starts on Friday.",
+          "device": "big",
+          "text": "The sale starts on Friday"
+        },
+        {
+          "say": "The storefront must scale, heal itself, and cost little on quiet days.",
+          "device": "card",
+          "label": "Station 2.3 · Compute systems",
+          "head": "Scale, heal and save",
+          "headmark": "heal",
+          "headmark_at": "heal"
+        },
+        {
+          "say": "Three choices: VMs, Kubernetes, or serverless.",
+          "device": "card",
+          "label": "Choices",
+          "head": "VMs, GKE or serverless",
+          "headmark": "serverless",
+          "headmark_at": "serverless"
+        }
+      ]
+    },
+    {
+      "title": "VMs and GKE",
+      "check": {
+        "prompt": "Pods must read a bucket and keys are banned. What do you use?",
+        "options": ["Workload Identity Federation for GKE", "A key in a secret", "A public bucket"],
+        "answer": 0,
+        "why": "Workload Identity maps the Kubernetes account to a Google account, with no key."
+      },
+      "beats": [
+        {
+          "say": "A managed instance group makes identical VMs from a template.",
+          "device": "card",
+          "label": "MIG",
+          "head": "Identical VMs from a template",
+          "headmark": "template",
+          "headmark_at": "template"
+        },
+        {
+          "say": "It scales, heals, and rolls out updates a few VMs at a time.",
+          "device": "list",
+          "label": "A MIG",
+          "items": ["Autoscaling", "Autohealing", "Rolling updates"],
+          "items_at": ["scales", "heals", "rolls"]
+        },
+        {
+          "say": "On GKE, Autopilot runs the nodes for you. Standard gives you control.",
+          "device": "card",
+          "label": "GKE",
+          "head": "Autopilot or Standard",
+          "headmark": "Autopilot",
+          "headmark_at": "Autopilot"
+        },
+        {
+          "say": "Pods reach Google APIs with Workload Identity Federation, not keys.",
+          "device": "card",
+          "label": "Pod identity",
+          "head": "Workload Identity, no keys",
+          "headmark": "no keys",
+          "headmark_at": "keys"
+        },
+        {
+          "say": "The trap: a key file in a Kubernetes secret.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "A key file in a secret",
+          "mark": "key file",
+          "mark_at": "key"
+        }
+      ]
+    },
+    {
+      "title": "Serverless",
+      "check": {
+        "prompt": "Cloud Run must reach a Cloud SQL private IP. What is needed?",
+        "options": [
+          "Direct VPC egress or a connector",
+          "A public IP on the database",
+          "A bigger instance"
+        ],
+        "answer": 0,
+        "why": "VPC egress gives Cloud Run a path into the VPC to reach private IPs."
+      },
+      "beats": [
+        {
+          "say": "Cloud Run scales on requests, down to zero.",
+          "device": "card",
+          "label": "Cloud Run",
+          "head": "Scales to zero",
+          "headmark": "zero",
+          "headmark_at": "zero"
+        },
+        {
+          "say": "Min instances stop cold starts. Max instances protect the database.",
+          "device": "card",
+          "label": "Instances",
+          "head": "Min stops cold starts",
+          "headmark": "cold starts",
+          "headmark_at": "cold"
+        },
+        {
+          "say": "To reach a private database, add VPC egress.",
+          "device": "card",
+          "label": "Private IPs",
+          "head": "VPC egress for private IPs",
+          "headmark": "egress",
+          "headmark_at": "egress"
+        },
+        {
+          "say": "Jobs that run to the end? Cloud Run jobs.",
+          "device": "card",
+          "label": "Jobs",
+          "head": "Cloud Run jobs",
+          "headmark": "jobs",
+          "headmark_at": "jobs"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "MIGs scale and heal. Workload Identity, no keys. Cloud Run with min instances and VPC egress.",
+          "device": "list",
+          "label": "Station 2.3",
+          "items": ["MIGs scale and heal", "No keys in pods", "Cloud Run settings"],
+          "items_at": ["MIGs", "Workload", "Run"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

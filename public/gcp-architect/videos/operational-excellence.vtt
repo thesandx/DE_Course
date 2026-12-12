@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.955
+Every release is a late-night event.
+
+2
+00:00:02.975 --> 00:00:06.265
+Make operations calm, measured and automatic.
+
+3
+00:00:06.285 --> 00:00:10.215
+The Well-Architected Framework gives five principles.
+
+4
+00:00:10.235 --> 00:00:10.928
+Be ready.
+
+5
+00:00:10.948 --> 00:00:11.990
+Manage incidents.
+
+6
+00:00:12.010 --> 00:00:13.403
+Optimise resources.
+
+7
+00:00:13.423 --> 00:00:14.528
+Automate change.
+
+8
+00:00:14.548 --> 00:00:16.025
+Keep improving.
+
+9
+00:00:16.045 --> 00:00:20.960
+Readiness means service level objectives, monitoring and capacity plans.
+
+10
+00:00:20.980 --> 00:00:24.870
+Automate change: code, pipelines and small releases.
+
+11
+00:00:24.890 --> 00:00:26.933
+Toil is manual work that repeats.
+
+12
+00:00:26.953 --> 00:00:29.070
+Automate it away.
+
+13
+00:00:29.090 --> 00:00:33.505
+An SLO is a target for what users feel, such as fast pages.
+
+14
+00:00:33.525 --> 00:00:36.890
+The error budget is what the SLO allows to fail.
+
+15
+00:00:36.910 --> 00:00:37.815
+Budget spent?
+
+16
+00:00:37.835 --> 00:00:40.500
+Pause features and fix reliability.
+
+17
+00:00:40.520 --> 00:00:43.975
+The trap: an SLO of one hundred percent.
+
+18
+00:00:43.995 --> 00:00:45.235
+Recap.
+
+19
+00:00:45.255 --> 00:00:46.285
+Five principles.
+
+20
+00:00:46.305 --> 00:00:48.085
+SLOs from the user's view.
+
+21
+00:00:48.105 --> 00:00:49.647
+The error budget decides.
+
+22
+00:00:49.667 --> 00:00:51.220
+Automate toil.
+
+23
+00:00:51.240 --> 00:00:54.090
+Try the checkpoints below.

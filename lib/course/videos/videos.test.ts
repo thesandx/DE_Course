@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { TRACKS } from '@/lib/course/catalog';
 import { LINES } from '@/lib/course/gcp/catalog';
+import { PCA } from '@/lib/course/gcp-architect/catalog';
 import { PORTS } from '@/lib/course/k8s/catalog';
 import { ACTS } from '@/lib/course/spotlight/catalog';
 import {
@@ -16,12 +17,13 @@ import {
 } from '@/lib/course/videos';
 import type { VideoCourse } from '@/types/video';
 
-/** Every place that must have a video: each GCP station, DE track, Kubernetes port and Spotlight act. */
+/** Every place that must have a video: each GCP and PCA station, DE track, Kubernetes port and Spotlight act. */
 const EXPECTED: Readonly<Record<VideoCourse, readonly string[]>> = {
   gcp: LINES.flatMap((line) => line.stations.map((station) => station.slug)),
   de: TRACKS.map((track) => track.slug),
   k8s: PORTS.map((port) => port.slug),
   spotlight: ACTS.map((act) => act.slug),
+  'gcp-architect': PCA.allStations().map((ref) => ref.station.slug),
 };
 
 const ALL = (Object.keys(EXPECTED) as VideoCourse[]).flatMap((course) =>

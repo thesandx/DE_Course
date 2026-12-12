@@ -1,0 +1,137 @@
+{
+  "station": "supporting-solutions",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The platform is live. Tickets arrive.",
+          "device": "big",
+          "text": "The tickets start to arrive"
+        },
+        {
+          "say": "Decide how problems reach the right people, and when Google helps.",
+          "device": "card",
+          "label": "Station 6.4 · Support",
+          "head": "The right people, fast",
+          "headmark": "right people",
+          "headmark_at": "right"
+        },
+        {
+          "say": "Pick a support plan by the cost of downtime.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Plan by downtime cost",
+          "headmark": "downtime",
+          "headmark_at": "downtime"
+        }
+      ]
+    },
+    {
+      "title": "Support plans",
+      "check": {
+        "prompt": "You need a fifteen-minute answer for urgent cases. Which plan?",
+        "options": ["Premium", "Enhanced", "Standard"],
+        "answer": 0,
+        "why": "Only Premium answers P1 cases in fifteen minutes."
+      },
+      "beats": [
+        {
+          "say": "Basic is billing only. Standard is four hours. Enhanced, one hour. Premium, fifteen minutes.",
+          "device": "list",
+          "label": "Customer Care",
+          "items": [
+            "Basic: billing",
+            "Standard: 4 hours",
+            "Enhanced: 1 hour",
+            "Premium: 15 minutes"
+          ],
+          "items_at": ["Basic", "Standard", "Enhanced", "Premium"]
+        },
+        {
+          "say": "Premium adds a Technical Account Manager.",
+          "device": "card",
+          "label": "Premium",
+          "head": "A named Google contact",
+          "headmark": "named",
+          "headmark_at": "Manager"
+        },
+        {
+          "say": "A good case names the impact, the resources, the time and what you tried.",
+          "device": "card",
+          "label": "Open a case",
+          "head": "Give full details",
+          "headmark": "details",
+          "headmark_at": "impact"
+        },
+        {
+          "say": "The trap: Basic support for a critical system.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Basic for a critical system",
+          "mark": "Basic",
+          "mark_at": "Basic"
+        }
+      ]
+    },
+    {
+      "title": "Find and learn",
+      "check": {
+        "prompt": "Errors start and nothing changed in your project. What first?",
+        "options": ["Check Personalized Service Health", "Rebuild the database", "Change the tier"],
+        "answer": 0,
+        "why": "A Google incident would explain it, with updates to follow."
+      },
+      "beats": [
+        {
+          "say": "Check Personalized Service Health for a Google incident first.",
+          "device": "card",
+          "label": "Is it Google?",
+          "head": "Personalized Service Health",
+          "headmark": "Service Health",
+          "headmark_at": "Health"
+        },
+        {
+          "say": "Gemini Cloud Assist explains errors and suggests causes.",
+          "device": "card",
+          "label": "Help",
+          "head": "Gemini Cloud Assist",
+          "headmark": "Cloud Assist",
+          "headmark_at": "Assist"
+        },
+        {
+          "say": "Turn repeat tickets into fixes or runbook steps.",
+          "device": "card",
+          "label": "Learn",
+          "head": "Repeat tickets become fixes",
+          "headmark": "fixes",
+          "headmark_at": "fixes"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Plan by downtime cost. Full case details. Check Service Health. Fix repeats.",
+          "device": "list",
+          "label": "Station 6.4",
+          "items": ["Plan by cost", "Full details", "Service Health", "Fix repeats"],
+          "items_at": ["Plan", "details", "Health", "repeats"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "station": "prebuilt-ai",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Do not train what you can call.",
+          "device": "big",
+          "text": "Call it before you build it"
+        },
+        {
+          "say": "Google already offers AI for images, speech, text and documents.",
+          "device": "card",
+          "label": "Station 2.5 · Prebuilt AI",
+          "head": "Prebuilt AI first",
+          "headmark": "Prebuilt",
+          "headmark_at": "already"
+        },
+        {
+          "say": "Pick the API by the type of data.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Pick by data type",
+          "headmark": "data type",
+          "headmark_at": "type"
+        }
+      ]
+    },
+    {
+      "title": "APIs by data type",
+      "check": {
+        "prompt": "Pull totals and dates from scanned invoices with the least work. What do you use?",
+        "options": ["Document AI", "A custom vision model", "Translation"],
+        "answer": 0,
+        "why": "Document AI has processors made for invoices."
+      },
+      "beats": [
+        {
+          "say": "Images: Vision. Video: Video Intelligence. Audio: Speech. Text: Natural Language.",
+          "device": "list",
+          "label": "By data",
+          "items": ["Vision", "Video Intelligence", "Speech", "Natural Language"],
+          "items_at": ["Vision", "Intelligence", "Speech", "Natural"]
+        },
+        {
+          "say": "Forms and invoices? Document AI pulls out the fields.",
+          "device": "card",
+          "label": "Documents",
+          "head": "Document AI",
+          "headmark": "Document AI",
+          "headmark_at": "Document"
+        },
+        {
+          "say": "Translation turns text into other languages.",
+          "device": "card",
+          "label": "Languages",
+          "head": "Translation",
+          "headmark": "Translation",
+          "headmark_at": "Translation"
+        },
+        {
+          "say": "The trap: training a custom model to read invoices.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "A custom model for invoices",
+          "mark": "custom model",
+          "mark_at": "custom"
+        }
+      ]
+    },
+    {
+      "title": "Gemini and agents",
+      "check": {
+        "prompt": "Staff want to chat with company documents, with sources. What fits best?",
+        "options": ["Gemini Enterprise", "Train a new model", "Speech-to-Text"],
+        "answer": 0,
+        "why": "Gemini Enterprise grounds answers on company data and cites the sources."
+      },
+      "beats": [
+        {
+          "say": "Gemini Enterprise gives staff grounded chat, agents and NotebookLM.",
+          "device": "card",
+          "label": "Employees",
+          "head": "Gemini Enterprise for staff",
+          "headmark": "staff",
+          "headmark_at": "staff"
+        },
+        {
+          "say": "Customer agents are built on the Agent Platform.",
+          "device": "card",
+          "label": "Customers",
+          "head": "Agents on the Agent Platform",
+          "headmark": "Agent Platform",
+          "headmark_at": "Agent"
+        },
+        {
+          "say": "Model Garden holds Google, partner and open models.",
+          "device": "card",
+          "label": "Model Garden",
+          "head": "Many models, one catalogue",
+          "headmark": "catalogue",
+          "headmark_at": "partner"
+        },
+        {
+          "say": "To adapt a model: prompt first, then ground it, then tune it.",
+          "device": "list",
+          "label": "Adapt a model",
+          "items": ["Prompt", "Ground", "Tune"],
+          "items_at": ["prompt", "ground", "tune"]
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "API by data type. Gemini Enterprise for staff. Prompt, ground, then tune.",
+          "device": "list",
+          "label": "Station 2.5",
+          "items": ["API by data type", "Gemini Enterprise", "Prompt, ground, tune"],
+          "items_at": ["API", "Enterprise", "Prompt"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

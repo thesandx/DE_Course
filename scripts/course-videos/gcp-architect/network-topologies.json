@@ -1,0 +1,149 @@
+{
+  "station": "network-topologies",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The hospital needs a private link to Google.",
+          "device": "big",
+          "text": "A private link to Google"
+        },
+        {
+          "say": "Connect the sites, wire the VPCs, and guard the front door.",
+          "device": "card",
+          "label": "Station 2.1 · Network topologies",
+          "head": "Connect, wire and guard",
+          "headmark": "guard",
+          "headmark_at": "guard"
+        },
+        {
+          "say": "Start with how traffic gets in from your own data centre.",
+          "device": "card",
+          "label": "Hybrid",
+          "head": "From your data centre",
+          "headmark": "data centre",
+          "headmark_at": "data"
+        }
+      ]
+    },
+    {
+      "title": "Hybrid links",
+      "check": {
+        "prompt": "You need ten gigabits of private bandwidth, encrypted in transit. What do you build?",
+        "options": ["Interconnect with VPN or MACsec", "Interconnect alone", "Classic VPN"],
+        "answer": 0,
+        "why": "Interconnect gives the bandwidth; VPN or MACsec adds the encryption."
+      },
+      "beats": [
+        {
+          "say": "High availability VPN is quick to set up and encrypted.",
+          "device": "card",
+          "label": "HA VPN",
+          "head": "Quick and encrypted",
+          "headmark": "encrypted",
+          "headmark_at": "encrypted"
+        },
+        {
+          "say": "Interconnect is private and fast, but not encrypted by itself.",
+          "device": "card",
+          "label": "Interconnect",
+          "head": "Private, fast, not encrypted",
+          "headmark": "not encrypted",
+          "headmark_at": "encrypted"
+        },
+        {
+          "say": "Need both? Run VPN over the Interconnect, or use MACsec.",
+          "device": "card",
+          "label": "Both",
+          "head": "VPN over Interconnect",
+          "headmark": "over",
+          "headmark_at": "over"
+        },
+        {
+          "say": "Cloud Router shares the routes with BGP.",
+          "device": "card",
+          "label": "Routing",
+          "head": "Cloud Router speaks BGP",
+          "headmark": "Router",
+          "headmark_at": "Router"
+        },
+        {
+          "say": "The trap: thinking private means encrypted.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Private means encrypted",
+          "mark": "encrypted",
+          "mark_at": "encrypted"
+        }
+      ]
+    },
+    {
+      "title": "Load balancers and guards",
+      "check": {
+        "prompt": "Admins need SSH to VMs with no public IP, and bastions are banned. What do you use?",
+        "options": ["Identity-Aware Proxy TCP forwarding", "External IPs on every VM", "Cloud NAT"],
+        "answer": 0,
+        "why": "IAP checks identity and forwards SSH, so the VMs need no public IP."
+      },
+      "beats": [
+        {
+          "say": "Web traffic from the whole world? The global Application Load Balancer.",
+          "device": "card",
+          "label": "Load balancing",
+          "head": "Global Application LB",
+          "headmark": "Global",
+          "headmark_at": "global"
+        },
+        {
+          "say": "UDP, or the client's own IP? A passthrough Network Load Balancer.",
+          "device": "card",
+          "label": "Layer four",
+          "head": "Passthrough Network LB",
+          "headmark": "Passthrough",
+          "headmark_at": "passthrough"
+        },
+        {
+          "say": "Cloud Armor stops attacks at the front door.",
+          "device": "card",
+          "label": "Cloud Armor",
+          "head": "Stop attacks at the edge",
+          "headmark": "attacks",
+          "headmark_at": "attacks"
+        },
+        {
+          "say": "And Identity-Aware Proxy replaces the bastion host for SSH.",
+          "device": "card",
+          "label": "IAP",
+          "head": "No bastion host",
+          "headmark": "bastion",
+          "headmark_at": "bastion"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "VPN encrypts. Interconnect is fast and private. Cloud Armor guards. IAP replaces bastions.",
+          "device": "list",
+          "label": "Station 2.1",
+          "items": ["VPN encrypts", "Interconnect is fast", "Armor guards", "IAP, no bastion"],
+          "items_at": ["VPN", "Interconnect", "Armor", "IAP"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

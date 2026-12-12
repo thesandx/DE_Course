@@ -78,6 +78,9 @@ test('course pages send a signed-out visitor to sign in', async ({ page }) => {
     '/spotlight/acts/voice/pace-and-pause',
     '/spotlight/studio/mic',
     '/gcp-architect',
+    '/gcp-architect/lines/security/security-design',
+    '/gcp-architect/case-studies/cymbal-retail',
+    '/gcp-architect/practice/mock',
   ]) {
     await page.goto(path);
     await expect(page, `redirect from ${path}`).toHaveURL(/\/sign-in\?next=/);

@@ -1,0 +1,143 @@
+{
+  "station": "technical-processes",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "A typo in a config took the site down.",
+          "device": "big",
+          "text": "A typo took the site down"
+        },
+        {
+          "say": "Define the pipeline, the tests, the reviews and the recovery plan.",
+          "device": "card",
+          "label": "Station 4.1 · Technical processes",
+          "head": "Pipeline, tests and recovery",
+          "headmark": "recovery",
+          "headmark_at": "recovery"
+        },
+        {
+          "say": "Start with how code reaches production.",
+          "device": "card",
+          "label": "Delivery",
+          "head": "From commit to production",
+          "headmark": "production",
+          "headmark_at": "production"
+        }
+      ]
+    },
+    {
+      "title": "Pipeline and incidents",
+      "check": {
+        "prompt": "A deploy broke checkout ten minutes ago. What first?",
+        "options": [
+          "Roll back, then investigate",
+          "Read the code line by line",
+          "Write the postmortem"
+        ],
+        "answer": 0,
+        "why": "Restore service first; find the cause with the evidence afterwards."
+      },
+      "beats": [
+        {
+          "say": "Review the change. Build and test in Cloud Build. Store the image. Promote with Cloud Deploy.",
+          "device": "list",
+          "label": "Pipeline",
+          "items": ["Review", "Build and test", "Store", "Promote"],
+          "items_at": ["Review", "Build", "Store", "Promote"]
+        },
+        {
+          "say": "Build once, and promote the same image.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Build once, promote",
+          "headmark": "once",
+          "headmark_at": "once"
+        },
+        {
+          "say": "In an outage, mitigate first. Roll back, then investigate.",
+          "device": "card",
+          "label": "Incidents",
+          "head": "Mitigate first",
+          "headmark": "Mitigate",
+          "headmark_at": "mitigate"
+        },
+        {
+          "say": "Then write a blameless postmortem with action items.",
+          "device": "card",
+          "label": "Postmortem",
+          "head": "Blameless postmortem",
+          "headmark": "Blameless",
+          "headmark_at": "blameless"
+        },
+        {
+          "say": "The trap: hunting the root cause while users wait.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Root cause while users wait",
+          "mark": "users wait",
+          "mark_at": "users"
+        }
+      ]
+    },
+    {
+      "title": "Disaster recovery",
+      "check": {
+        "prompt": "The RTO is two days and the budget is tight. Which pattern?",
+        "options": ["Backup and restore", "Active-active", "Warm standby"],
+        "answer": 0,
+        "why": "A long RTO allows the cheapest pattern."
+      },
+      "beats": [
+        {
+          "say": "Four patterns, cheapest first: backup and restore, pilot light, warm standby, then both regions live.",
+          "device": "list",
+          "label": "DR patterns",
+          "items": ["Backup and restore", "Pilot light", "Warm standby", "Active-active"],
+          "items_at": ["backup", "pilot", "warm", "both"]
+        },
+        {
+          "say": "Pick the pattern that meets the RTO and RPO at the lowest cost.",
+          "device": "card",
+          "label": "The choice",
+          "head": "Meet the targets, cheaply",
+          "headmark": "cheaply",
+          "headmark_at": "cost"
+        },
+        {
+          "say": "And test the plan on a schedule. Untested plans fail.",
+          "device": "card",
+          "label": "Test it",
+          "head": "Untested plans fail",
+          "headmark": "fail",
+          "headmark_at": "fail"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Build once, promote. Mitigate first, blameless review. DR pattern by the targets.",
+          "device": "list",
+          "label": "Station 4.1",
+          "items": ["Build once", "Mitigate first", "DR by targets"],
+          "items_at": ["Build", "Mitigate", "pattern"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

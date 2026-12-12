@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.155
+Altostrat streams video to millions.
+
+2
+00:00:03.175 --> 00:00:07.315
+Pick the compute, storage, network and AI blocks, and say why.
+
+3
+00:00:07.335 --> 00:00:10.715
+Rule one: choose the least you have to manage.
+
+4
+00:00:10.735 --> 00:00:13.515
+From least to most work: functions, Cloud Run,
+
+5
+00:00:13.535 --> 00:00:17.225
+GKE Autopilot, GKE Standard, then VMs.
+
+6
+00:00:17.245 --> 00:00:20.000
+Need a custom kernel or a licence on cores?
+
+7
+00:00:20.020 --> 00:00:22.135
+That pushes you to VMs.
+
+8
+00:00:22.155 --> 00:00:25.973
+Cloud SQL regional, Spanner global, Bigtable huge lookups,
+
+9
+00:00:25.993 --> 00:00:29.095
+Firestore documents, BigQuery analytics.
+
+10
+00:00:29.115 --> 00:00:31.705
+Files and media go to Cloud Storage.
+
+11
+00:00:31.725 --> 00:00:34.505
+The trap: BigQuery as the app's main database.
+
+12
+00:00:34.525 --> 00:00:36.755
+It is for analytics.
+
+13
+00:00:36.775 --> 00:00:40.590
+Shared VPC: one network team, many app projects.
+
+14
+00:00:40.610 --> 00:00:43.800
+Peering is private, but it does not pass routes on.
+
+15
+00:00:43.820 --> 00:00:47.835
+Private Service Connect reaches a service through a private IP.
+
+16
+00:00:47.855 --> 00:00:52.410
+For AI, start with a Gemini model and ground it on your data.
+
+17
+00:00:52.430 --> 00:00:53.670
+Recap.
+
+18
+00:00:53.690 --> 00:00:55.182
+Least-managed compute.
+
+19
+00:00:55.202 --> 00:00:56.808
+Store by access pattern.
+
+20
+00:00:56.828 --> 00:00:59.530
+Shared VPC for central control.
+
+21
+00:00:59.550 --> 00:01:02.400
+Try the checkpoints below.

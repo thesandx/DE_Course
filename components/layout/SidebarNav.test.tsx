@@ -14,9 +14,9 @@ describe('SidebarNav', () => {
     expect(screen.getByRole('link', { name: /DE course/ })).toHaveAttribute('href', '/de');
     expect(screen.getByRole('link', { name: /GCP course/ })).toHaveTextContent('Join');
     expect(screen.getByRole('link', { name: /K8s course/ })).toHaveAttribute('href', '/k8s');
-    const soon = screen.getByRole('link', { name: /PCA/ });
-    expect(soon).toHaveAttribute('href', '/gcp-architect');
-    expect(soon).toHaveTextContent('Soon');
+    const pca = screen.getByRole('link', { name: /PCA course/ });
+    expect(pca).toHaveAttribute('href', '/gcp-architect');
+    expect(pca).toHaveTextContent('Join');
   });
 
   it("opens the current course's sections for a learner in it", () => {
@@ -25,6 +25,19 @@ describe('SidebarNav', () => {
     expect(screen.getByRole('link', { name: /Lines/ })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: /Dashboard/ })).toHaveAttribute('href', '/gcp');
     expect(screen.getByText('5')).toBeInTheDocument();
+  });
+
+  it('opens the architect course on its own, not as part of the GCP course', () => {
+    pathname = '/gcp-architect/case-studies';
+    render(<SidebarNav enrolled={['gcp', 'gcp-architect']} />);
+    expect(screen.getByRole('link', { name: /Dashboard/ })).toHaveAttribute(
+      'href',
+      '/gcp-architect',
+    );
+    expect(screen.getByRole('link', { name: /Lines/ })).toHaveAttribute(
+      'href',
+      '/gcp-architect/lines',
+    );
   });
 
   it('keeps the sections shut for a course the learner has not joined', () => {

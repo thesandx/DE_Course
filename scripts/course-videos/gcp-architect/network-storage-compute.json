@@ -1,0 +1,153 @@
+{
+  "station": "network-storage-compute",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Altostrat streams video to millions.",
+          "device": "big",
+          "text": "Streaming to millions"
+        },
+        {
+          "say": "Pick the compute, storage, network and AI blocks, and say why.",
+          "device": "card",
+          "label": "Station 1.3 · Resources",
+          "head": "Pick each block and say why",
+          "headmark": "say why",
+          "headmark_at": "say"
+        },
+        {
+          "say": "Rule one: choose the least you have to manage.",
+          "device": "card",
+          "label": "Rule one",
+          "head": "Manage the least you can",
+          "headmark": "least",
+          "headmark_at": "least"
+        }
+      ]
+    },
+    {
+      "title": "Compute and storage",
+      "check": {
+        "prompt": "Players' profiles must work offline and sync later. Which database?",
+        "options": ["Firestore", "Bigtable", "BigQuery"],
+        "answer": 0,
+        "why": "Firestore has offline sync for mobile clients built in."
+      },
+      "beats": [
+        {
+          "say": "From least to most work: functions, Cloud Run, GKE Autopilot, GKE Standard, then VMs.",
+          "device": "list",
+          "label": "Least work first",
+          "items": ["Functions", "Cloud Run", "GKE Autopilot", "GKE Standard", "VMs"],
+          "items_at": ["functions", "Run", "Autopilot", "Standard", "VMs"]
+        },
+        {
+          "say": "Need a custom kernel or a licence on cores? That pushes you to VMs.",
+          "device": "card",
+          "label": "VMs",
+          "head": "Special needs push to VMs",
+          "headmark": "VMs",
+          "headmark_at": "VMs"
+        },
+        {
+          "say": "Cloud SQL regional, Spanner global, Bigtable huge lookups, Firestore documents, BigQuery analytics.",
+          "device": "list",
+          "label": "Databases",
+          "items": [
+            "Cloud SQL: regional relational",
+            "Spanner: global relational",
+            "Bigtable: huge key lookups",
+            "Firestore: documents, offline",
+            "BigQuery: analytics"
+          ],
+          "items_at": ["SQL", "Spanner", "Bigtable", "Firestore", "BigQuery"]
+        },
+        {
+          "say": "Files and media go to Cloud Storage.",
+          "device": "card",
+          "label": "Objects",
+          "head": "Cloud Storage for files",
+          "headmark": "Cloud Storage",
+          "headmark_at": "Storage"
+        },
+        {
+          "say": "The trap: BigQuery as the app's main database. It is for analytics.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "BigQuery as an app database",
+          "mark": "app database",
+          "mark_at": "app's"
+        }
+      ]
+    },
+    {
+      "title": "Network and AI",
+      "check": {
+        "prompt": "A network team must own all subnets while ten app teams deploy. What do you use?",
+        "options": ["Shared VPC", "Ten peered VPCs", "One project for all"],
+        "answer": 0,
+        "why": "Shared VPC keeps the network in a host project and the apps in service projects."
+      },
+      "beats": [
+        {
+          "say": "Shared VPC: one network team, many app projects.",
+          "device": "card",
+          "label": "Shared VPC",
+          "head": "One network, many projects",
+          "headmark": "many projects",
+          "headmark_at": "many"
+        },
+        {
+          "say": "Peering is private, but it does not pass routes on.",
+          "device": "card",
+          "label": "VPC peering",
+          "head": "Peering is not transitive",
+          "headmark": "not transitive",
+          "headmark_at": "pass"
+        },
+        {
+          "say": "Private Service Connect reaches a service through a private IP.",
+          "device": "card",
+          "label": "Private Service Connect",
+          "head": "A service on a private IP",
+          "headmark": "private IP",
+          "headmark_at": "private"
+        },
+        {
+          "say": "For AI, start with a Gemini model and ground it on your data.",
+          "device": "card",
+          "label": "AI blocks",
+          "head": "Gemini, grounded on your data",
+          "headmark": "grounded",
+          "headmark_at": "ground"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Least-managed compute. Store by access pattern. Shared VPC for central control.",
+          "device": "list",
+          "label": "Station 1.3",
+          "items": ["Least-managed compute", "Store by access", "Shared VPC"],
+          "items_at": ["compute", "Store", "Shared"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "station": "observability",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Doctors found the outage before we did.",
+          "device": "big",
+          "text": "Users found it first"
+        },
+        {
+          "say": "Set up monitoring, logs, traces and alerts that find problems first.",
+          "device": "card",
+          "label": "Station 6.2 · Observability",
+          "head": "Find problems first",
+          "headmark": "first",
+          "headmark_at": "first"
+        },
+        {
+          "say": "Start with metrics and logs.",
+          "device": "card",
+          "label": "Signals",
+          "head": "Metrics and logs",
+          "headmark": "logs",
+          "headmark_at": "logs"
+        }
+      ]
+    },
+    {
+      "title": "Metrics, logs and traces",
+      "check": {
+        "prompt": "Which service in a chain of six adds the delay? Which tool?",
+        "options": ["Cloud Trace", "Cloud Profiler", "Billing export"],
+        "answer": 0,
+        "why": "Trace shows the time spent in each service of one request."
+      },
+      "beats": [
+        {
+          "say": "Install the Ops Agent on VMs for memory and app metrics.",
+          "device": "card",
+          "label": "Ops Agent",
+          "head": "Agent on every VM",
+          "headmark": "Agent",
+          "headmark_at": "Agent"
+        },
+        {
+          "say": "Log sinks route logs to storage, BigQuery or Pub/Sub.",
+          "device": "card",
+          "label": "Sinks",
+          "head": "Sinks route logs",
+          "headmark": "route",
+          "headmark_at": "route"
+        },
+        {
+          "say": "An organisation sink covers every project, new ones too.",
+          "device": "card",
+          "label": "Aggregated sink",
+          "head": "One sink for all projects",
+          "headmark": "all projects",
+          "headmark_at": "every"
+        },
+        {
+          "say": "Trace finds the slow service. Profiler finds the hungry code. Error Reporting finds new crashes.",
+          "device": "list",
+          "label": "Tools",
+          "items": ["Cloud Trace", "Cloud Profiler", "Error Reporting"],
+          "items_at": ["Trace", "Profiler", "Error"]
+        },
+        {
+          "say": "The trap: expecting memory metrics with no agent installed.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Memory metrics with no agent",
+          "mark": "no agent",
+          "mark_at": "agent"
+        }
+      ]
+    },
+    {
+      "title": "Alerts",
+      "check": {
+        "prompt": "On-call gets sixty CPU warnings a night. What is the best fix?",
+        "options": [
+          "Page only on SLO burn-rate alerts",
+          "Raise CPU thresholds",
+          "Add another engineer"
+        ],
+        "answer": 0,
+        "why": "Symptom alerts page only when users are hurt."
+      },
+      "beats": [
+        {
+          "say": "Page on what users feel: errors and latency.",
+          "device": "card",
+          "label": "Symptoms",
+          "head": "Page on symptoms",
+          "headmark": "symptoms",
+          "headmark_at": "feel"
+        },
+        {
+          "say": "Burn-rate alerts fire when the error budget burns too fast.",
+          "device": "card",
+          "label": "Burn rate",
+          "head": "Alert on the budget",
+          "headmark": "budget",
+          "headmark_at": "budget"
+        },
+        {
+          "say": "A metric-absence alert catches a job that went silent.",
+          "device": "card",
+          "label": "Absence",
+          "head": "Silent jobs",
+          "headmark": "Silent",
+          "headmark_at": "silent"
+        },
+        {
+          "say": "Delete alerts nobody acts on, or people ignore the real one.",
+          "device": "card",
+          "label": "Alert fatigue",
+          "head": "Fewer, better alerts",
+          "headmark": "Fewer",
+          "headmark_at": "nobody"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Agent on VMs. Organisation sinks. Trace, Profiler, Error Reporting. Page on symptoms.",
+          "device": "list",
+          "label": "Station 6.2",
+          "items": ["Ops Agent", "Org sinks", "Trace and Profiler", "Symptoms"],
+          "items_at": ["Agent", "sinks", "Trace", "symptoms"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

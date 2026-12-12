@@ -4,9 +4,10 @@ import type { SearchEntry } from '@/types/search';
 
 import { getCompany, getLesson, getProblem, getTrack } from './catalog';
 import { COURSE_SLUGS } from './courses';
-import { getLab, getLine, getStation } from './gcp/catalog';
+import { getCaseStudy } from './gcp-architect/catalog';
 import { getLesson as getK8sLesson, getPort, hasDrill } from './k8s/catalog';
 import { getDockerLab } from './labs';
+import { metroCourse } from './metro-courses';
 import { createSearcher, normalize, queryWords, sectionAnchor } from './search';
 import { browseEntries, SEARCH_EXAMPLES, searchIndex } from './search-index';
 import {
@@ -36,13 +37,17 @@ function resolves(href: string): boolean {
     if (section === 'companies') return getCompany(a) !== undefined;
     if (section === 'labs' && parts.length === 3) return getDockerLab(a) !== undefined;
   }
-  if (course === 'gcp') {
+  const metro = metroCourse(course);
+  if (metro !== undefined) {
     if (section === 'practice') return ['flashcards', 'sprint', 'mock'].includes(a);
-    if (section === 'labs' && parts.length === 3) return getLab(a) !== undefined;
-    if (section === 'lines' && parts.length === 3) return getLine(a) !== undefined;
-    if (section === 'lines' && b === 'boss') return getLine(a) !== undefined;
+    if (section === 'labs' && parts.length === 3) return metro.getLab(a) !== undefined;
+    if (section === 'lines' && parts.length === 3) return metro.getLine(a) !== undefined;
+    if (section === 'lines' && b === 'boss') return metro.getLine(a) !== undefined;
+    if (section === 'case-studies' && parts.length === 3) {
+      return course === 'gcp-architect' && getCaseStudy(a) !== undefined;
+    }
     if (section === 'lines' && parts.length === 4) {
-      const station = getStation(a, b)?.station;
+      const station = metro.getStation(a, b)?.station;
       if (station === undefined) return false;
       if (fragment === undefined) return true;
       const number = Number(fragment.replace('concept-', ''));

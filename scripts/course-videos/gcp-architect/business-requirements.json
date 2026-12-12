@@ -1,0 +1,148 @@
+{
+  "station": "business-requirements",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The CEO says: move to the cloud and use AI.",
+          "device": "big",
+          "text": "Move to the cloud and use AI"
+        },
+        {
+          "say": "That is a wish, not a requirement. Your job is to turn it into one.",
+          "device": "card",
+          "label": "Station 1.1 · Business requirements",
+          "head": "Turn a wish into requirements",
+          "headmark": "requirements",
+          "headmark_at": "requirement"
+        },
+        {
+          "say": "Every exam answer is decided by a requirement in the question.",
+          "device": "card",
+          "label": "The rule",
+          "head": "The requirement decides the answer",
+          "headmark": "decides",
+          "headmark_at": "decided"
+        }
+      ]
+    },
+    {
+      "title": "Goals and measures",
+      "check": {
+        "prompt": "A retailer has two engineers and four weeks. Traffic jumps during sales. What fits?",
+        "options": ["Cloud Run", "A GKE Standard cluster", "Bare metal servers"],
+        "answer": 0,
+        "why": "Cloud Run scales with traffic and needs no servers, so two engineers can run it."
+      },
+      "beats": [
+        {
+          "say": "First, ask what the business wants to change.",
+          "device": "big",
+          "text": "What must change for the business?"
+        },
+        {
+          "say": "Revenue, cost, speed to market, customer experience: write each as a number.",
+          "device": "list",
+          "label": "Goals as numbers",
+          "items": ["Revenue", "Cost", "Speed to market", "Customer experience"],
+          "items_at": ["Revenue", "cost", "speed", "customer"]
+        },
+        {
+          "say": "Then find the non-functional needs: availability, latency, cost, security and compliance.",
+          "device": "card",
+          "label": "Non-functional",
+          "head": "They pick the architecture",
+          "headmark": "pick",
+          "headmark_at": "availability"
+        },
+        {
+          "say": "A small team with a tight date points to managed and serverless products.",
+          "device": "card",
+          "label": "Signal",
+          "head": "Small team: managed services",
+          "headmark": "managed",
+          "headmark_at": "managed"
+        },
+        {
+          "say": "The trap is a clever design that the team cannot run.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "A design the team cannot run",
+          "mark": "cannot run",
+          "mark_at": "cannot"
+        }
+      ]
+    },
+    {
+      "title": "Build, buy and pay",
+      "check": {
+        "prompt": "Jobs run nightly and can restart from a checkpoint. Lowest cost?",
+        "options": ["Spot VMs", "A 3-year commitment", "Sole-tenant nodes"],
+        "answer": 0,
+        "why": "Spot VMs cost far less, and a checkpoint lets an interrupted job continue."
+      },
+      "beats": [
+        {
+          "say": "Build what makes you different. Buy the rest.",
+          "device": "big",
+          "text": "Build what makes you different"
+        },
+        {
+          "say": "For each system, choose: build, buy, modify, or retire.",
+          "device": "list",
+          "label": "Each system",
+          "items": ["Build", "Buy", "Modify", "Retire"],
+          "items_at": ["build", "buy", "modify", "retire"]
+        },
+        {
+          "say": "Then the cost model. Commitments for steady load, Spot for batch, serverless for spikes.",
+          "device": "list",
+          "label": "Cost models",
+          "items": ["Committed use: steady", "Spot: batch", "Serverless: spiky"],
+          "items_at": ["Commitments", "Spot", "serverless"]
+        },
+        {
+          "say": "Last, set recovery targets. RTO is how long you may be down.",
+          "device": "card",
+          "label": "RTO",
+          "head": "RTO: how long you are down",
+          "headmark": "down",
+          "headmark_at": "down"
+        },
+        {
+          "say": "RPO is how much data you may lose.",
+          "device": "card",
+          "label": "RPO",
+          "head": "RPO: how much data you lose",
+          "headmark": "data",
+          "headmark_at": "data"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Goals as numbers. Non-functional needs pick the design. Build only what makes you different.",
+          "device": "list",
+          "label": "Station 1.1",
+          "items": ["Goals as numbers", "Needs pick the design", "Build only your edge"],
+          "items_at": ["Goals", "design", "Build"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

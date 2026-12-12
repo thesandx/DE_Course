@@ -1,0 +1,140 @@
+{
+  "station": "future-improvements",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The design works today. Will it work in three years?",
+          "device": "big",
+          "text": "Will it work in three years?"
+        },
+        {
+          "say": "Build so the system can change as the business changes.",
+          "device": "card",
+          "label": "Station 1.5 · Future improvements",
+          "head": "Design for change",
+          "headmark": "change",
+          "headmark_at": "change"
+        },
+        {
+          "say": "Four habits make a design ready for the future.",
+          "device": "card",
+          "label": "The habits",
+          "head": "Four cloud-first habits",
+          "headmark": "Four",
+          "headmark_at": "Four"
+        }
+      ]
+    },
+    {
+      "title": "Cloud-first habits",
+      "check": {
+        "prompt": "Teams must release features without waiting for each other. What helps most?",
+        "options": [
+          "Loosely coupled services with clear APIs",
+          "One shared database for all",
+          "A bigger VM"
+        ],
+        "answer": 0,
+        "why": "Loose coupling with clear APIs lets each team change and release its own part."
+      },
+      "beats": [
+        {
+          "say": "Managed services. Loose coupling. Infrastructure as code. Automation.",
+          "device": "list",
+          "label": "Cloud-first",
+          "items": ["Managed services", "Loose coupling", "Infrastructure as code", "Automation"],
+          "items_at": ["Managed", "Loose", "Infrastructure", "Automation"]
+        },
+        {
+          "say": "Loose coupling lets a team change one part without the rest.",
+          "device": "card",
+          "label": "Loose coupling",
+          "head": "Change one part alone",
+          "headmark": "one part",
+          "headmark_at": "one"
+        },
+        {
+          "say": "Modernise step by step: VMs, then managed databases, then containers, then events.",
+          "device": "card",
+          "label": "A path",
+          "head": "Modernise step by step",
+          "headmark": "step by step",
+          "headmark_at": "step"
+        },
+        {
+          "say": "The trap: locking the design to one region when the business will grow.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Locked to one region",
+          "mark": "one region",
+          "mark_at": "region"
+        }
+      ]
+    },
+    {
+      "title": "New needs, new tech",
+      "check": {
+        "prompt": "Why write an architecture decision record?",
+        "options": [
+          "So a later team knows why, and can revisit it",
+          "Because Google requires it",
+          "To replace testing"
+        ],
+        "answer": 0,
+        "why": "An ADR keeps the context and the trade-off, so a decision can be checked again with facts."
+      },
+      "beats": [
+        {
+          "say": "New countries bring data rules and latency needs.",
+          "device": "card",
+          "label": "New markets",
+          "head": "New countries, new rules",
+          "headmark": "rules",
+          "headmark_at": "rules"
+        },
+        {
+          "say": "Google ships new services often, so review the design each year.",
+          "device": "card",
+          "label": "New technology",
+          "head": "Review the design each year",
+          "headmark": "each year",
+          "headmark_at": "year"
+        },
+        {
+          "say": "Write big decisions in an architecture decision record.",
+          "device": "card",
+          "label": "Decisions",
+          "head": "Keep an ADR",
+          "headmark": "ADR",
+          "headmark_at": "decision"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Managed and loosely coupled. Modernise in steps. Record decisions and review them.",
+          "device": "list",
+          "label": "Station 1.5",
+          "items": ["Managed, loosely coupled", "Modernise in steps", "Record decisions"],
+          "items_at": ["Managed", "Modernise", "Record"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

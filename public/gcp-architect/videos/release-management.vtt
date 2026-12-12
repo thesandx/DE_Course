@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.032
+One big release a quarter.
+
+2
+00:00:02.052 --> 00:00:03.580
+One big risk.
+
+3
+00:00:03.600 --> 00:00:07.040
+Move to small, frequent releases that you can stop.
+
+4
+00:00:07.060 --> 00:00:09.965
+Cloud Deploy runs the promotion.
+
+5
+00:00:09.985 --> 00:00:13.150
+A delivery pipeline lists the targets in order.
+
+6
+00:00:13.170 --> 00:00:14.338
+Create a release.
+
+7
+00:00:14.358 --> 00:00:15.375
+Roll it to staging.
+
+8
+00:00:15.395 --> 00:00:16.075
+Approve.
+
+9
+00:00:16.095 --> 00:00:17.910
+Canary to production.
+
+10
+00:00:17.930 --> 00:00:20.945
+Rollback is one click to the last good release.
+
+11
+00:00:20.965 --> 00:00:25.545
+The trap: a release that drops a column the old code still reads.
+
+12
+00:00:25.565 --> 00:00:27.270
+Deploy puts code on servers.
+
+13
+00:00:27.290 --> 00:00:29.580
+Release turns it on for users.
+
+14
+00:00:29.600 --> 00:00:33.140
+A feature flag turns a feature on or off in seconds.
+
+15
+00:00:33.160 --> 00:00:38.640
+Measure deploy frequency, lead time, change failure rate, and time to restore.
+
+16
+00:00:38.660 --> 00:00:39.900
+Recap.
+
+17
+00:00:39.920 --> 00:00:41.237
+Promote one release.
+
+18
+00:00:41.257 --> 00:00:42.563
+Canary and rollback.
+
+19
+00:00:42.583 --> 00:00:45.010
+Flags separate deploy from release.
+
+20
+00:00:45.030 --> 00:00:47.880
+Try the checkpoints below.

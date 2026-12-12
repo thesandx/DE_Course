@@ -2,6 +2,7 @@ import 'server-only';
 
 import { z } from 'zod';
 
+import { COURSE_SLUGS } from '@/lib/course/courses';
 import { logger } from '@/lib/logger';
 import { MAX_NOTE_CHARS } from '@/lib/notes/limits';
 import { type NoteTarget, noteTarget } from '@/lib/notes/targets';
@@ -52,8 +53,8 @@ export const NOTES_PAGE_SIZE = 200;
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 export const noteSchema = z.object({
-  course: z.enum(['de', 'gcp', 'k8s', 'spotlight']),
-  kind: z.enum(['lesson', 'problem', 'track', 'station', 'lab']),
+  course: z.enum(COURSE_SLUGS),
+  kind: z.enum(['lesson', 'problem', 'track', 'station', 'lab', 'case']),
   markdown: z.string().max(MAX_NOTE_CHARS),
   editedAt: z.iso.datetime(),
 });

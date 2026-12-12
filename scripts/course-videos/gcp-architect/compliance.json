@@ -1,0 +1,153 @@
+{
+  "station": "compliance",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "Patient records, in many countries.",
+          "device": "big",
+          "text": "Patient records, many countries"
+        },
+        {
+          "say": "Make the design pass health, privacy, payment and audit rules.",
+          "device": "card",
+          "label": "Station 3.2 · Compliance",
+          "head": "Pass the rules and the audits",
+          "headmark": "audits",
+          "headmark_at": "audit"
+        },
+        {
+          "say": "Google covers its part. You cover yours. That is shared responsibility.",
+          "device": "card",
+          "label": "The model",
+          "head": "Shared responsibility",
+          "headmark": "Shared",
+          "headmark_at": "shared"
+        }
+      ]
+    },
+    {
+      "title": "Laws and rules",
+      "check": {
+        "prompt": "A US clinic will store patient records. What must happen first?",
+        "options": ["Sign a BAA and use covered products", "Turn on Cloud Armor", "Nothing"],
+        "answer": 0,
+        "why": "HIPAA needs a BAA, and only covered products may hold the data."
+      },
+      "beats": [
+        {
+          "say": "Health data in the US needs a signed business associate agreement.",
+          "device": "card",
+          "label": "HIPAA",
+          "head": "Sign a BAA first",
+          "headmark": "BAA",
+          "headmark_at": "agreement"
+        },
+        {
+          "say": "Privacy laws and sovereignty need control over where data lives.",
+          "device": "card",
+          "label": "GDPR and sovereignty",
+          "head": "Control the location",
+          "headmark": "location",
+          "headmark_at": "where"
+        },
+        {
+          "say": "Assured Workloads packages controls for a regime.",
+          "device": "card",
+          "label": "Assured Workloads",
+          "head": "Controls for a regime",
+          "headmark": "regime",
+          "headmark_at": "regime"
+        },
+        {
+          "say": "For card data, shrink the scope. Tokenise, and keep card systems apart.",
+          "device": "card",
+          "label": "PCI DSS",
+          "head": "Shrink the PCI scope",
+          "headmark": "Shrink",
+          "headmark_at": "shrink"
+        },
+        {
+          "say": "The trap: thinking Google Cloud is compliant for you by default.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Compliant by default",
+          "mark": "by default",
+          "mark_at": "default"
+        }
+      ]
+    },
+    {
+      "title": "Audits and logs",
+      "check": {
+        "prompt": "Auditors need seven years of logs no one can delete. What do you set up?",
+        "options": [
+          "An organisation sink to a locked bucket",
+          "The default retention",
+          "A dashboard"
+        ],
+        "answer": 0,
+        "why": "An aggregated sink catches every project, and a locked retention policy stops early deletes."
+      },
+      "beats": [
+        {
+          "say": "Admin Activity audit logs are always on, and free.",
+          "device": "card",
+          "label": "Admin Activity",
+          "head": "Always on",
+          "headmark": "Always",
+          "headmark_at": "always"
+        },
+        {
+          "say": "Data Access logs are mostly off. Turn them on where a rule needs them.",
+          "device": "card",
+          "label": "Data Access",
+          "head": "Mostly off",
+          "headmark": "off",
+          "headmark_at": "off"
+        },
+        {
+          "say": "Send logs to a locked bucket for long, tamper-proof keeping.",
+          "device": "card",
+          "label": "Retention",
+          "head": "A locked bucket",
+          "headmark": "locked",
+          "headmark_at": "locked"
+        },
+        {
+          "say": "Compliance reports show Google's own certifications.",
+          "device": "card",
+          "label": "Certifications",
+          "head": "Google's reports",
+          "headmark": "reports",
+          "headmark_at": "reports"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "BAA for health. Location for privacy. Shrink PCI scope. Lock the audit logs.",
+          "device": "list",
+          "label": "Station 3.2",
+          "items": ["BAA for health", "Location for privacy", "Shrink PCI scope", "Lock the logs"],
+          "items_at": ["BAA", "privacy", "PCI", "logs"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

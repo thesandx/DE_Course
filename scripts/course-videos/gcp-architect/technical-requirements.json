@@ -1,0 +1,154 @@
+{
+  "station": "technical-requirements",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The clinic portal went down twice last month.",
+          "device": "big",
+          "text": "Down twice last month"
+        },
+        {
+          "say": "Design it to survive failures, spikes and mistakes.",
+          "device": "card",
+          "label": "Station 1.2 · Technical requirements",
+          "head": "Survive failures and spikes",
+          "headmark": "Survive",
+          "headmark_at": "survive"
+        },
+        {
+          "say": "Google's Well-Architected Framework is your checklist.",
+          "device": "card",
+          "label": "The checklist",
+          "head": "The Well-Architected Framework",
+          "headmark": "Well-Architected",
+          "headmark_at": "Framework"
+        }
+      ]
+    },
+    {
+      "title": "Six pillars",
+      "check": {
+        "prompt": "Which is NOT a pillar of the framework?",
+        "options": ["Vendor neutrality", "Sustainability", "Reliability"],
+        "answer": 0,
+        "why": "The six pillars are operational excellence, security, reliability, cost, performance and sustainability."
+      },
+      "beats": [
+        {
+          "say": "The framework has six pillars.",
+          "device": "big",
+          "text": "Six pillars, one review"
+        },
+        {
+          "say": "Operational excellence, security, reliability, cost, performance and sustainability.",
+          "device": "list",
+          "label": "The pillars",
+          "items": ["Operational excellence", "Security", "Reliability", "Cost", "Performance"],
+          "items_at": ["Operational", "security", "reliability", "cost", "performance"]
+        },
+        {
+          "say": "And sustainability: pick low-carbon regions and switch off what is idle.",
+          "device": "card",
+          "label": "Pillar six",
+          "head": "Sustainability",
+          "headmark": "Sustainability",
+          "headmark_at": "sustainability"
+        },
+        {
+          "say": "Gemini Cloud Assist can review a design against them.",
+          "device": "card",
+          "label": "Help",
+          "head": "Gemini Cloud Assist reviews it",
+          "headmark": "reviews",
+          "headmark_at": "review"
+        }
+      ]
+    },
+    {
+      "title": "Availability and recovery",
+      "check": {
+        "prompt": "A developer drops a production table. What recovers it with the least loss?",
+        "options": [
+          "Point-in-time recovery",
+          "Promote the read replica",
+          "Fail over to the standby"
+        ],
+        "answer": 0,
+        "why": "Only a backup or point-in-time recovery goes back to before the mistake."
+      },
+      "beats": [
+        {
+          "say": "Spread out to survive.",
+          "device": "big",
+          "text": "Spread out to survive a loss"
+        },
+        {
+          "say": "Several zones survive a zone. Several regions survive a region.",
+          "device": "card",
+          "label": "High availability",
+          "head": "Zones for a zone, regions for a region",
+          "headmark": "regions",
+          "headmark_at": "regions"
+        },
+        {
+          "say": "A regional managed instance group heals itself behind a load balancer.",
+          "device": "card",
+          "label": "Web tier",
+          "head": "Regional MIG plus load balancer",
+          "headmark": "Regional",
+          "headmark_at": "regional"
+        },
+        {
+          "say": "A chain of parts multiplies its availabilities, so the total is lower.",
+          "device": "card",
+          "label": "The maths",
+          "head": "A chain multiplies",
+          "headmark": "multiplies",
+          "headmark_at": "multiplies"
+        },
+        {
+          "say": "The trap: a replica is not a backup. A dropped table drops on the replica too.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "A replica is not a backup",
+          "mark": "not a backup",
+          "mark_at": "replica"
+        },
+        {
+          "say": "To undo a mistake, use backups or point-in-time recovery.",
+          "device": "card",
+          "label": "Recovery",
+          "head": "Point-in-time recovery",
+          "headmark": "Point-in-time",
+          "headmark_at": "recovery"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Six pillars. Zones and regions for availability. Backups, not replicas, for mistakes.",
+          "device": "list",
+          "label": "Station 1.2",
+          "items": ["Six pillars", "Zones and regions", "Backups for mistakes"],
+          "items_at": ["pillars", "Zones", "Backups"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

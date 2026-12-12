@@ -1,0 +1,131 @@
+{
+  "station": "release-management",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "One big release a quarter. One big risk.",
+          "device": "big",
+          "text": "One big release, one big risk"
+        },
+        {
+          "say": "Move to small, frequent releases that you can stop.",
+          "device": "card",
+          "label": "Station 6.3 · Releases",
+          "head": "Small and frequent",
+          "headmark": "frequent",
+          "headmark_at": "frequent"
+        },
+        {
+          "say": "Cloud Deploy runs the promotion.",
+          "device": "card",
+          "label": "The tool",
+          "head": "Cloud Deploy",
+          "headmark": "Deploy",
+          "headmark_at": "Deploy"
+        }
+      ]
+    },
+    {
+      "title": "Cloud Deploy",
+      "check": {
+        "prompt": "What moves from staging to production in Cloud Deploy?",
+        "options": ["The same release", "A new build", "The source code"],
+        "answer": 0,
+        "why": "You promote the tested release. Nothing is rebuilt."
+      },
+      "beats": [
+        {
+          "say": "A delivery pipeline lists the targets in order.",
+          "device": "card",
+          "label": "Pipeline",
+          "head": "Targets in order",
+          "headmark": "order",
+          "headmark_at": "order"
+        },
+        {
+          "say": "Create a release. Roll it to staging. Approve. Canary to production.",
+          "device": "list",
+          "label": "Promotion",
+          "items": ["Release", "Staging", "Approve", "Canary"],
+          "items_at": ["release", "staging", "Approve", "Canary"]
+        },
+        {
+          "say": "Rollback is one click to the last good release.",
+          "device": "card",
+          "label": "Rollback",
+          "head": "One-click rollback",
+          "headmark": "rollback",
+          "headmark_at": "Rollback"
+        },
+        {
+          "say": "The trap: a release that drops a column the old code still reads.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Breaking schema changes",
+          "mark": "schema",
+          "mark_at": "column"
+        }
+      ]
+    },
+    {
+      "title": "Flags and measures",
+      "check": {
+        "prompt": "Launch a feature at 9 a.m. and turn it off fast if it fails. What do you use?",
+        "options": ["A feature flag", "A deploy at 9 a.m.", "A change freeze"],
+        "answer": 0,
+        "why": "The code is already in production; the flag is the switch."
+      },
+      "beats": [
+        {
+          "say": "Deploy puts code on servers. Release turns it on for users.",
+          "device": "card",
+          "label": "Deploy and release",
+          "head": "Two different steps",
+          "headmark": "different",
+          "headmark_at": "release"
+        },
+        {
+          "say": "A feature flag turns a feature on or off in seconds.",
+          "device": "card",
+          "label": "Feature flags",
+          "head": "On or off in seconds",
+          "headmark": "seconds",
+          "headmark_at": "seconds"
+        },
+        {
+          "say": "Measure deploy frequency, lead time, change failure rate, and time to restore.",
+          "device": "list",
+          "label": "DORA metrics",
+          "items": ["Deploy frequency", "Lead time", "Change failure rate", "Time to restore"],
+          "items_at": ["deploy", "lead", "failure", "restore"]
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Promote one release. Canary and rollback. Flags separate deploy from release.",
+          "device": "list",
+          "label": "Station 6.3",
+          "items": ["Promote one release", "Canary and rollback", "Feature flags"],
+          "items_at": ["Promote", "Canary", "Flags"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

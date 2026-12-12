@@ -1,0 +1,155 @@
+{
+  "station": "business-processes",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "The tech is ready. The people are not.",
+          "device": "big",
+          "text": "The people are not ready"
+        },
+        {
+          "say": "Lead the people and the money side of the change.",
+          "device": "card",
+          "label": "Station 4.2 · Business processes",
+          "head": "People and money",
+          "headmark": "money",
+          "headmark_at": "money"
+        },
+        {
+          "say": "Start with who is affected, and who decides.",
+          "device": "card",
+          "label": "Stakeholders",
+          "head": "Who is affected?",
+          "headmark": "affected",
+          "headmark_at": "affected"
+        }
+      ]
+    },
+    {
+      "title": "People and decisions",
+      "check": {
+        "prompt": "Operations staff fear the move. What is the best first step?",
+        "options": [
+          "Explain the goals, train them, start a pilot",
+          "Move everything at once",
+          "Keep the plan secret"
+        ],
+        "answer": 0,
+        "why": "People back a change they understand and can succeed in."
+      },
+      "beats": [
+        {
+          "say": "Speak to each group's goal: cost for finance, risk for security.",
+          "device": "card",
+          "label": "Stakeholders",
+          "head": "Speak to their goals",
+          "headmark": "goals",
+          "headmark_at": "goal"
+        },
+        {
+          "say": "Lead change with the why, a pilot, and training.",
+          "device": "list",
+          "label": "Change",
+          "items": ["The why", "A pilot", "Training"],
+          "items_at": ["why", "pilot", "training"]
+        },
+        {
+          "say": "Match the design to the team's skills, or close the gap.",
+          "device": "card",
+          "label": "Skills",
+          "head": "Match skills to design",
+          "headmark": "skills",
+          "headmark_at": "skills"
+        },
+        {
+          "say": "Agree success criteria before a proof of concept starts.",
+          "device": "card",
+          "label": "Decisions",
+          "head": "Criteria before the test",
+          "headmark": "Criteria",
+          "headmark_at": "criteria"
+        },
+        {
+          "say": "The trap: a Kubernetes design for a team with no Kubernetes skills.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Designs the team cannot run",
+          "mark": "cannot run",
+          "mark_at": "skills"
+        }
+      ]
+    },
+    {
+      "title": "Cost and continuity",
+      "check": {
+        "prompt": "Finance wants spend per team each month. What is simplest?",
+        "options": [
+          "Labels plus billing export to BigQuery",
+          "A billing account per VM",
+          "Budget alerts only"
+        ],
+        "answer": 0,
+        "why": "Labels mark the owner, and the export holds every cost line to group."
+      },
+      "beats": [
+        {
+          "say": "Cloud moves spend from capital to operating cost.",
+          "device": "card",
+          "label": "CapEx and OpEx",
+          "head": "From CapEx to OpEx",
+          "headmark": "OpEx",
+          "headmark_at": "operating"
+        },
+        {
+          "say": "See it with labels and billing export. Control it with budgets. Cut it with recommendations.",
+          "device": "list",
+          "label": "FinOps",
+          "items": ["See: labels, export", "Control: budgets", "Cut: recommendations"],
+          "items_at": ["labels", "budgets", "recommendations"]
+        },
+        {
+          "say": "The trap: a budget alert does not stop spending.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Budgets stop spending",
+          "mark": "stop spending",
+          "mark_at": "stop"
+        },
+        {
+          "say": "Continuity covers people and suppliers too, not only IT.",
+          "device": "card",
+          "label": "Continuity",
+          "head": "More than IT",
+          "headmark": "More than IT",
+          "headmark_at": "only"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Speak to goals. Why, pilot, training. Labels and billing export. Budgets only alert.",
+          "device": "list",
+          "label": "Station 4.2",
+          "items": ["Speak to goals", "Why, pilot, training", "Labels and export", "Budgets alert"],
+          "items_at": ["goals", "pilot", "Labels", "alert"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

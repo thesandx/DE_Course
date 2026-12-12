@@ -6,6 +6,7 @@ import { copyrightLine } from '@/lib/contact';
 import { PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { type CourseSlug, getCourse } from '@/lib/course/courses';
 import { CARDS, LINES } from '@/lib/course/gcp/catalog';
+import { PCA } from '@/lib/course/gcp-architect/catalog';
 import { INCIDENTS, PORTS } from '@/lib/course/k8s/catalog';
 import type { ShellStats } from '@/lib/course/shell-stats';
 import { ACTS, ROOMS } from '@/lib/course/spotlight/catalog';
@@ -52,6 +53,7 @@ const FOOTER_LINKS = [
   { href: '/de/mock', label: 'Timed mock loops' },
   { href: '/de/labs', label: 'Docker labs' },
   { href: '/gcp/practice/mock', label: 'GCP mock exam' },
+  { href: '/gcp-architect/case-studies', label: 'PCA case studies' },
   { href: '/k8s/practice/cheatsheet', label: 'kubectl cheatsheet' },
   { href: '/spotlight/studio/mic', label: 'Spotlight Mic Lab' },
   { href: '/design', label: 'Design system' },
@@ -111,6 +113,8 @@ const SIDEBAR_COUNTS: Readonly<Record<string, number>> = {
   '/de/problems': PROBLEMS.length,
   '/gcp/lines': LINES.length,
   '/gcp/practice': CARDS.length,
+  '/gcp-architect/lines': PCA.lines.length,
+  '/gcp-architect/practice': PCA.cards.length,
   '/k8s/ports': PORTS.length,
   '/k8s/practice': INCIDENTS.length,
   '/spotlight/acts': ACTS.length,

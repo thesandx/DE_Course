@@ -1,7 +1,8 @@
 /**
  * The hands-on labs of the GCP course: one lab per station, in study order.
- * Pure data and pure functions. The rules for writing a lab are in
- * `lib/course/gcp/README.md` > Hands-on labs.
+ * Pure data and pure functions. The steps that every lab shares (setup and
+ * sample files) are built here for both metro courses. The rules for writing
+ * a lab are in `lib/course/gcp/README.md` > Hands-on labs.
  */
 
 import { LABS as analysis } from '@/lib/course/gcp/labs/analysis';
@@ -11,6 +12,8 @@ import { LABS as operations } from '@/lib/course/gcp/labs/operations';
 import { LABS as storage } from '@/lib/course/gcp/labs/storage';
 import type { GcpLab, LabFile, LabStep } from '@/types/gcp';
 
+export { LAB_XP, labId } from '@/lib/course/metro';
+
 export const LABS: readonly GcpLab[] = [
   ...design,
   ...ingest,
@@ -18,18 +21,6 @@ export const LABS: readonly GcpLab[] = [
   ...analysis,
   ...operations,
 ];
-
-/** A lab is worth this much XP. Labs do not count toward exam readiness. */
-export const LAB_XP = 50;
-
-/** The progress id of a lab. Do not rename a station slug after release. */
-export function labId(station: string): string {
-  return `lab:${station}`;
-}
-
-export function getLab(station: string): GcpLab | undefined {
-  return LABS.find((lab) => lab.station === station);
-}
 
 /** The Cloud Shell command that writes a file, so the learner needs no download. */
 export function fileCommand(file: LabFile): string {

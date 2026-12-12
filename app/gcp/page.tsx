@@ -4,7 +4,7 @@ import { CourseJoin } from '@/components/course/CourseJoin';
 import { GcpDashboard } from '@/components/gcp/GcpDashboard';
 import { AppShell } from '@/components/layout/AppShell';
 import { getCourse } from '@/lib/course/courses';
-import { LINES } from '@/lib/course/gcp/catalog';
+import { GCP, LINES } from '@/lib/course/gcp/catalog';
 import { requireGcpLearner } from '@/services/learner.service';
 
 /**
@@ -29,7 +29,14 @@ export default async function GcpCoursePage() {
   return (
     <AppShell {...shell}>
       {joined ? (
-        <GcpDashboard name={name} progress={progress} summary={summary} today={today} />
+        <GcpDashboard
+          course={GCP}
+          questionCount={GCP.questions.length}
+          name={name}
+          progress={progress}
+          summary={summary}
+          today={today}
+        />
       ) : (
         <CourseJoin
           course={getCourse('gcp')}

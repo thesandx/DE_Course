@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.230
+A typo in a config took the site down.
+
+2
+00:00:03.250 --> 00:00:07.540
+Define the pipeline, the tests, the reviews and the recovery plan.
+
+3
+00:00:07.560 --> 00:00:10.590
+Start with how code reaches production.
+
+4
+00:00:10.610 --> 00:00:11.653
+Review the change.
+
+5
+00:00:11.673 --> 00:00:13.427
+Build and test in Cloud Build.
+
+6
+00:00:13.447 --> 00:00:14.365
+Store the image.
+
+7
+00:00:14.385 --> 00:00:16.375
+Promote with Cloud Deploy.
+
+8
+00:00:16.395 --> 00:00:19.085
+Build once, and promote the same image.
+
+9
+00:00:19.105 --> 00:00:20.997
+In an outage, mitigate first.
+
+10
+00:00:21.017 --> 00:00:23.170
+Roll back, then investigate.
+
+11
+00:00:23.190 --> 00:00:26.580
+Then write a blameless postmortem with action items.
+
+12
+00:00:26.600 --> 00:00:30.230
+The trap: hunting the root cause while users wait.
+
+13
+00:00:30.250 --> 00:00:33.280
+Four patterns, cheapest first: backup and restore,
+
+14
+00:00:33.300 --> 00:00:36.790
+pilot light, warm standby, then both regions live.
+
+15
+00:00:36.810 --> 00:00:41.275
+Pick the pattern that meets the RTO and RPO at the lowest cost.
+
+16
+00:00:41.295 --> 00:00:43.000
+And test the plan on a schedule.
+
+17
+00:00:43.020 --> 00:00:45.500
+Untested plans fail.
+
+18
+00:00:45.520 --> 00:00:46.760
+Recap.
+
+19
+00:00:46.780 --> 00:00:48.097
+Build once, promote.
+
+20
+00:00:48.117 --> 00:00:50.273
+Mitigate first, blameless review.
+
+21
+00:00:50.293 --> 00:00:52.495
+DR pattern by the targets.
+
+22
+00:00:52.515 --> 00:00:55.365
+Try the checkpoints below.

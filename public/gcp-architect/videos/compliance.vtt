@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.005
+Patient records, in many countries.
+
+2
+00:00:03.025 --> 00:00:07.140
+Make the design pass health, privacy, payment and audit rules.
+
+3
+00:00:07.160 --> 00:00:08.665
+Google covers its part.
+
+4
+00:00:08.685 --> 00:00:09.865
+You cover yours.
+
+5
+00:00:09.885 --> 00:00:12.540
+That is shared responsibility.
+
+6
+00:00:12.560 --> 00:00:17.075
+Health data in the US needs a signed business associate agreement.
+
+7
+00:00:17.095 --> 00:00:21.435
+Privacy laws and sovereignty need control over where data lives.
+
+8
+00:00:21.455 --> 00:00:24.670
+Assured Workloads packages controls for a regime.
+
+9
+00:00:24.690 --> 00:00:26.632
+For card data, shrink the scope.
+
+10
+00:00:26.652 --> 00:00:29.530
+Tokenise, and keep card systems apart.
+
+11
+00:00:29.550 --> 00:00:34.105
+The trap: thinking Google Cloud is compliant for you by default.
+
+12
+00:00:34.125 --> 00:00:37.640
+Admin Activity audit logs are always on, and free.
+
+13
+00:00:37.660 --> 00:00:39.803
+Data Access logs are mostly off.
+
+14
+00:00:39.823 --> 00:00:42.100
+Turn them on where a rule needs them.
+
+15
+00:00:42.120 --> 00:00:45.885
+Send logs to a locked bucket for long, tamper-proof keeping.
+
+16
+00:00:45.905 --> 00:00:49.835
+Compliance reports show Google's own certifications.
+
+17
+00:00:49.855 --> 00:00:51.095
+Recap.
+
+18
+00:00:51.115 --> 00:00:51.820
+BAA for health.
+
+19
+00:00:51.840 --> 00:00:53.332
+Location for privacy.
+
+20
+00:00:53.352 --> 00:00:54.795
+Shrink PCI scope.
+
+21
+00:00:54.815 --> 00:00:56.605
+Lock the audit logs.
+
+22
+00:00:56.625 --> 00:00:59.475
+Try the checkpoints below.

@@ -14,7 +14,7 @@
  */
 
 /** The courses a learner can enroll in. Each one keeps its own tracker. */
-export const COURSE_SLUGS = ['de', 'gcp', 'k8s', 'spotlight'] as const;
+export const COURSE_SLUGS = ['de', 'gcp', 'k8s', 'spotlight', 'gcp-architect'] as const;
 
 export type CourseSlug = (typeof COURSE_SLUGS)[number];
 
@@ -114,21 +114,13 @@ export const COURSES: readonly CourseInfo[] = [
     short: 'PCA',
     tagline: 'Google Cloud Certified exam prep',
     summary:
-      'Prep for the Google Cloud Certified Professional Cloud Architect exam: design, build, secure and run solutions on Google Cloud, with the case studies the exam is built on.',
-    status: 'soon',
+      'Six exam sections as six metro lines: design, build, secure, improve, implement and run solutions on Google Cloud. Every station has diagrams, a video and a hands-on lab, and four case-study drills train you for the case questions.',
+    status: 'open',
     hue: 4,
     href: '/gcp-architect',
-    learn: { href: '/gcp-architect', label: 'Outline' },
-    practice: { href: '/gcp-architect', label: 'Outline' },
-    facts: ['6 exam sections', 'Case studies'],
-    plan: [
-      'Design and plan a cloud solution architecture',
-      'Manage and provision a solution infrastructure',
-      'Design for security and compliance',
-      'Analyze and optimize technical and business processes',
-      'Manage the implementation',
-      'Make the solution and its operations reliable',
-    ],
+    learn: { href: '/gcp-architect/lines', label: 'Lines' },
+    practice: { href: '/gcp-architect/practice', label: 'Drills' },
+    facts: ['6 lines', '22 stations', '4 case studies', '184 exam questions'],
   },
 ];
 

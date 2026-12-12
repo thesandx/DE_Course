@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:02.955
+The data centre lease ends in a year.
+
+2
+00:00:02.975 --> 00:00:06.265
+Plan the move: what goes, how, when, and what it costs.
+
+3
+00:00:06.285 --> 00:00:09.515
+Rule one: assess before you move anything.
+
+4
+00:00:09.535 --> 00:00:14.675
+Migration Center finds your servers and estimates the cost on Google Cloud.
+
+5
+00:00:14.695 --> 00:00:16.137
+Map the dependencies.
+
+6
+00:00:16.157 --> 00:00:18.560
+Apps that talk a lot move together.
+
+7
+00:00:18.580 --> 00:00:23.320
+Build the landing zone first: folders, network, identity and logging.
+
+8
+00:00:23.340 --> 00:00:27.555
+Then pick a path: rehost, replatform, refactor, or retire.
+
+9
+00:00:27.575 --> 00:00:30.180
+The trap: rewriting every app when time is short.
+
+10
+00:00:30.200 --> 00:00:32.280
+Rehost first.
+
+11
+00:00:32.300 --> 00:00:34.868
+VMs with Migrate to Virtual Machines.
+
+12
+00:00:34.888 --> 00:00:37.655
+Databases with Database Migration Service.
+
+13
+00:00:37.675 --> 00:00:39.990
+Files with Storage Transfer.
+
+14
+00:00:40.010 --> 00:00:41.852
+Check how long the copy takes.
+
+15
+00:00:41.872 --> 00:00:45.900
+A hundred terabytes over one gigabit takes about ten days.
+
+16
+00:00:45.920 --> 00:00:48.100
+Some licences count physical cores.
+
+17
+00:00:48.120 --> 00:00:50.160
+They need sole-tenant nodes.
+
+18
+00:00:50.180 --> 00:00:53.985
+And plan the cost of running both sides during the move.
+
+19
+00:00:54.005 --> 00:00:55.245
+Recap.
+
+20
+00:00:55.265 --> 00:00:56.395
+Assess and map.
+
+21
+00:00:56.415 --> 00:00:57.695
+Landing zone first.
+
+22
+00:00:57.715 --> 00:00:59.755
+Rehost when time is short.
+
+23
+00:00:59.775 --> 00:01:02.625
+Try the checkpoints below.

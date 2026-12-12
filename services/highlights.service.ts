@@ -2,6 +2,7 @@ import 'server-only';
 
 import { z } from 'zod';
 
+import { COURSE_SLUGS } from '@/lib/course/courses';
 import type { TextHighlight } from '@/lib/notes/highlights';
 import { textHighlightsSchema } from '@/lib/notes/schema';
 import { noteTarget } from '@/lib/notes/targets';
@@ -42,8 +43,8 @@ export const HIGHLIGHTS_SUBCOLLECTION = 'highlights';
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 export const highlightsSchema = z.object({
-  course: z.enum(['de', 'gcp', 'k8s', 'spotlight']),
-  kind: z.enum(['lesson', 'problem', 'track', 'station', 'lab']),
+  course: z.enum(COURSE_SLUGS),
+  kind: z.enum(['lesson', 'problem', 'track', 'station', 'lab', 'case']),
   items: textHighlightsSchema,
   editedAt: z.iso.datetime(),
 });

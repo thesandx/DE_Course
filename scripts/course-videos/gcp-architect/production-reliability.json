@@ -1,0 +1,140 @@
+{
+  "station": "production-reliability",
+  "chapters": [
+    {
+      "title": "The mission",
+      "beats": [
+        {
+          "say": "They say the platform is resilient.",
+          "device": "big",
+          "text": "They say it is resilient"
+        },
+        {
+          "say": "Prove it before the peak: break it, attack it, and load it.",
+          "device": "card",
+          "label": "Station 6.6 · Reliability",
+          "head": "Break, attack and load",
+          "headmark": "attack",
+          "headmark_at": "attack"
+        },
+        {
+          "say": "Start by breaking it on purpose.",
+          "device": "card",
+          "label": "Chaos",
+          "head": "Break it on purpose",
+          "headmark": "purpose",
+          "headmark_at": "purpose"
+        }
+      ]
+    },
+    {
+      "title": "Chaos engineering",
+      "check": {
+        "prompt": "What comes before you inject the fault?",
+        "options": ["A hypothesis and the steady-state SLIs", "The postmortem", "Nothing"],
+        "answer": 0,
+        "why": "The experiment tests a stated belief against measured health."
+      },
+      "beats": [
+        {
+          "say": "Pick the steady state. State a hypothesis. Inject a fault. Watch. Learn.",
+          "device": "list",
+          "label": "The experiment",
+          "items": ["Steady state", "Hypothesis", "Inject", "Watch", "Learn"],
+          "items_at": ["steady", "hypothesis", "Inject", "Watch", "Learn"]
+        },
+        {
+          "say": "Stop the instances in one zone and watch the SLIs.",
+          "device": "card",
+          "label": "A zone test",
+          "head": "Remove a zone",
+          "headmark": "zone",
+          "headmark_at": "zone"
+        },
+        {
+          "say": "Start small, with a way to stop at once.",
+          "device": "card",
+          "label": "Blast radius",
+          "head": "Small, with an abort",
+          "headmark": "abort",
+          "headmark_at": "stop"
+        },
+        {
+          "say": "The trap: trusting a failover that was never tested.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Untested failover",
+          "mark": "Untested",
+          "mark_at": "never"
+        }
+      ]
+    },
+    {
+      "title": "Attack and load",
+      "check": {
+        "prompt": "Scaling stops at four hundred VMs although the maximum is a thousand. Likely cause?",
+        "options": ["A regional quota", "The load balancer limit", "The test tool"],
+        "answer": 0,
+        "why": "Quotas cap resources per region. Raise them before the peak."
+      },
+      "beats": [
+        {
+          "say": "Penetration tests on your own projects need no request to Google.",
+          "device": "card",
+          "label": "Pen testing",
+          "head": "No need to ask Google",
+          "headmark": "ask",
+          "headmark_at": "request"
+        },
+        {
+          "say": "Follow the acceptable use policy, and test only your resources.",
+          "device": "card",
+          "label": "The rules",
+          "head": "Only your own resources",
+          "headmark": "own",
+          "headmark_at": "only"
+        },
+        {
+          "say": "Load test above the forecast peak, from many regions.",
+          "device": "card",
+          "label": "Load testing",
+          "head": "Above the peak",
+          "headmark": "Above",
+          "headmark_at": "above"
+        },
+        {
+          "say": "Watch the quotas. They are often the first wall.",
+          "device": "card",
+          "label": "Quotas",
+          "head": "Quotas hit first",
+          "headmark": "Quotas",
+          "headmark_at": "quotas"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Recap.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Chaos with a hypothesis. Pen test your own projects. Load test past the peak and watch quotas.",
+          "device": "list",
+          "label": "Station 6.6",
+          "items": ["Chaos tests", "Pen tests", "Load and quotas"],
+          "items_at": ["Chaos", "Pen", "quotas"]
+        },
+        {
+          "say": "Try the checkpoints below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Pass the checkpoints below.",
+          "submark": "checkpoints"
+        }
+      ]
+    }
+  ]
+}

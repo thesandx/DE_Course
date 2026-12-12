@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { COURSE_SLUGS, type CourseSlug } from '@/lib/course/courses';
 import { type GcpSummary, summarizeGcp } from '@/lib/course/gcp/summary';
+import { type PcaSummary, summarizePca } from '@/lib/course/gcp-architect/summary';
 import { type K8sSummary, summarizeK8s } from '@/lib/course/k8s/summary';
 import {
   courseRecord,
@@ -133,6 +134,22 @@ export async function requireGcpLearner(
     const summary = summarizeGcp(progress, today);
     return { summary, stats: gcpShellStats(summary) };
   });
+}
+
+/** The signed-in Cloud Architect learner, their PCA tracker and the PCA summary. */
+export async function requirePcaLearner(
+  returnTo: string,
+  options: CourseOptions = {},
+): Promise<CourseLearner<PcaSummary>> {
+  return courseLearner(
+    await requireLearner(returnTo),
+    'gcp-architect',
+    options,
+    (progress, today) => {
+      const summary = summarizePca(progress, today);
+      return { summary, stats: gcpShellStats(summary) };
+    },
+  );
 }
 
 /** The signed-in Kubernetes learner, their Kubernetes tracker and its summary. */
