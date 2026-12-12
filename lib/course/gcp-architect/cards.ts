@@ -463,4 +463,270 @@ export const CARDS: readonly Flashcard[] = [
     front: 'Load test checklist',
     back: 'Real traffic mix, above the forecast peak, from many regions; watch SLIs, autoscaling, database limits and quotas.',
   },
+  // Added after the 100-question review. New cards go at the end, so earlier ids stay the same.
+  {
+    line: 'design',
+    front: 'Hard constraint vs requirement vs wish',
+    back: 'Constraint: fixed by law, contract or physics (data residency, a signed SLA). Requirement: measurable, decides the design (RTO, latency). Wish: matters, but does not pick the topology (new look, lower cost).',
+  },
+  {
+    line: 'design',
+    front: 'Unit cost',
+    back: 'Cost per order, stream, patient or user. It shows efficiency while the business grows; the total bill rises with success.',
+  },
+  {
+    line: 'design',
+    front: 'Discount types side by side',
+    back: 'Sustained use: automatic on older families. Resource CUD: vCPU and memory in one region, 1 or 3 years. Flexible CUD: spend on Compute, GKE and Cloud Run, any family. Spot: 60-91% off, can stop.',
+  },
+  {
+    line: 'design',
+    front: 'RTO and RPO to DR pattern',
+    back: 'Hours to days: backup and restore. Hours: cold standby or pilot light. Minutes: warm standby. Near zero: active-active.',
+  },
+  {
+    line: 'design',
+    front: 'Idempotent consumer',
+    back: 'Processing the same message twice gives the same result, keyed on a message or request id. Needed because Pub/Sub delivers at least once and partners retry.',
+  },
+  {
+    line: 'design',
+    front: 'Backups an attacker cannot delete',
+    back: 'Backup and DR Service vault with enforced minimum retention, in a separate project with separate admins. Restore into another project.',
+  },
+  {
+    line: 'design',
+    front: 'Cloud Run limits worth knowing',
+    back: 'Concurrency 80 by default, up to 1,000. Request timeout up to 60 minutes; gRPC streaming and WebSockets work. Jobs: up to 10,000 parallel tasks, each up to 7 days.',
+  },
+  {
+    line: 'design',
+    front: 'What GKE Autopilot does not run',
+    back: 'Privileged pods and host networking (except allowed partner tools), Windows node pools, SSH to nodes. Use GKE Standard for those.',
+  },
+  {
+    line: 'design',
+    front: 'PSC producer and consumer',
+    back: 'The producer publishes a service attachment behind an internal LB and accepts named projects. The consumer makes a PSC endpoint: a private IP in its own VPC. No IP coordination; only the consumer opens connections.',
+  },
+  {
+    line: 'design',
+    front: 'Nearest managed twin for each database',
+    back: 'MySQL, PostgreSQL, SQL Server: Cloud SQL. Redis: Memorystore. MongoDB: Firestore with MongoDB compatibility or Atlas. Oracle: Oracle Database@Google Cloud. HBase: Bigtable.',
+  },
+  {
+    line: 'design',
+    front: 'The AI ladder',
+    back: 'Prebuilt API, then a foundation model with a prompt, then grounding or RAG, then tools (function calling), then tuning, then custom training. Climb only as far as the need.',
+  },
+  {
+    line: 'design',
+    front: 'Microsoft licences on Google Cloud',
+    back: 'Windows Server BYOL: sole-tenant nodes. SQL Server with Software Assurance: License Mobility on shared VMs, with evidence. Core-based licences: right-size first.',
+  },
+  {
+    line: 'design',
+    front: 'Strangler fig',
+    back: 'A façade in front of the monolith routes one capability at a time to new services, until the monolith can be retired. Contract tests protect each step.',
+  },
+  {
+    line: 'design',
+    front: '99.99% Interconnect',
+    back: 'Four connections, two in each of two metros, in different edge availability domains, with Cloud Routers in two regions and global dynamic routing.',
+  },
+  {
+    line: 'provision',
+    front: 'goto_next',
+    back: 'A hierarchical firewall policy action that passes the decision to the next level down (folder, then VPC). Deny at the top for must-block traffic; goto_next for the rest.',
+  },
+  {
+    line: 'provision',
+    front: 'Overlapping IP ranges in a migration',
+    back: 'Use PSC endpoints for the services and NAT (Private NAT or hybrid NAT) for the overlap. Never public endpoints, never a longer-prefix trick.',
+  },
+  {
+    line: 'provision',
+    front: 'Network Connectivity Center',
+    back: 'One hub for VPC spokes (mesh or star) and hybrid spokes (VPN, Interconnect, router appliances), with site-to-site transfer between branches.',
+  },
+  {
+    line: 'provision',
+    front: 'Autoclass vs lifecycle rules',
+    back: 'Autoclass: per-object moves for unpredictable access, no retrieval fees for its moves. Lifecycle: fixed ages for predictable access. Do not mix class-changing lifecycle rules with Autoclass.',
+  },
+  {
+    line: 'provision',
+    front: 'Event-based hold',
+    back: 'Keeps an object until you release the hold on an event, such as a contract ending; the bucket retention period then starts.',
+  },
+  {
+    line: 'provision',
+    front: 'Immutable patching',
+    back: 'Build a hardened image each month in a pipeline, publish to an image family, roll the MIG to the new template. Rollback: the old template. VM Manager patches in place instead.',
+  },
+  {
+    line: 'provision',
+    front: 'Config Connector',
+    back: 'Manages Google Cloud resources (buckets, topics, Cloud SQL, IAM) as Kubernetes objects, applied from Git by Config Sync.',
+  },
+  {
+    line: 'provision',
+    front: 'Release channels and maintenance exclusions',
+    back: 'The channel keeps GKE on supported versions automatically; a maintenance exclusion blocks upgrades during a busy period.',
+  },
+  {
+    line: 'provision',
+    front: 'Calendar mode vs Flex-start',
+    back: 'Calendar mode: accelerators reserved for fixed dates, no preemption. Flex-start: wait in a queue, then get all the accelerators at once, at a discount.',
+  },
+  {
+    line: 'provision',
+    front: 'Pathways',
+    back: 'Google’s runtime that runs one large JAX model across many TPU hosts and slices as a single program, with recovery from failures.',
+  },
+  {
+    line: 'provision',
+    front: 'Human review without a waiting process',
+    back: 'Store AI proposals in a review queue, end the run, and resume the publish step from approval events (Workflows callbacks or Pub/Sub).',
+  },
+  {
+    line: 'provision',
+    front: 'Imagen editing',
+    back: 'Change one area by mask (recolour), replace the background, outpaint and upscale, with no training. Pair with Gemini for grounded product text.',
+  },
+  {
+    line: 'provision',
+    front: 'Grounding vs tools vs tuning',
+    back: 'Grounding: answers from documents or search, with citations. Tools: live data from your systems at answer time. Tuning: style and task, not fresh facts.',
+  },
+  {
+    line: 'provision',
+    front: 'Gen AI evaluation service',
+    back: 'Scores answers on a fixed evaluation set (groundedness, safety, task success) and compares two models side by side, with a model as the judge.',
+  },
+  {
+    line: 'security',
+    front: 'Fix inherited Editor on production',
+    back: 'Remove the basic role at the folder, grant predefined roles to groups, give production write time-bound (IAM Condition or PAM), and change production through an impersonated service account.',
+  },
+  {
+    line: 'security',
+    front: 'Privileged Access Manager',
+    back: 'Request an elevated role for a set time with a reason; an approver grants it; it expires by itself; every step is logged.',
+  },
+  {
+    line: 'security',
+    front: 'Client-side encryption',
+    back: 'You encrypt before upload with keys Google never sees. Google cannot decrypt, and its services cannot process that data.',
+  },
+  {
+    line: 'security',
+    front: 'Key Access Justifications',
+    back: 'With Cloud EKM, shows the reason for each request to use your external key, and lets you refuse it.',
+  },
+  {
+    line: 'security',
+    front: 'VPC-SC ingress and egress rules',
+    back: 'Ingress: let a named outside identity call named methods on named projects in the perimeter. Egress: let calls go out to named outside projects. Start in dry-run.',
+  },
+  {
+    line: 'security',
+    front: 'WIF attribute condition',
+    back: 'Limits which external tokens a pool accepts, such as one GitHub repository and branch. Without it, any repository on that issuer could match.',
+  },
+  {
+    line: 'security',
+    front: 'AD to Google Cloud',
+    back: 'GCDS copies users and groups one way from AD to Cloud Identity; SAML SSO sends sign-in to AD. Or Workforce Identity Federation with no sync.',
+  },
+  {
+    line: 'security',
+    front: 'Break-glass accounts',
+    back: 'Two or three emergency admin accounts that do not depend on SSO, with hardware keys, sign-in alerts and a regular test.',
+  },
+  {
+    line: 'security',
+    front: 'Artifact Registry remote repository',
+    back: 'A caching proxy for Docker Hub, Maven, npm or PyPI, in your region, scanned automatically. Deploy by digest, not tag.',
+  },
+  {
+    line: 'security',
+    front: 'Deterministic encryption vs hashing',
+    back: 'Deterministic encryption: same token for the same value, reversible with the KMS-wrapped key. Keyed hash: same token, not reversible. Plain hash: guessable.',
+  },
+  {
+    line: 'security',
+    front: 'Access Transparency vs Access Approval',
+    back: 'Transparency logs Google staff actions on your content with the reason. Approval makes them wait for your consent first.',
+  },
+  {
+    line: 'processes',
+    front: 'Ephemeral environment',
+    back: 'A short-lived project made per pull request from the same Terraform modules, tested, then destroyed. No permanent copy of production.',
+  },
+  {
+    line: 'processes',
+    front: 'Evidence that DR works',
+    back: 'Measured restores into an isolated project, measured failovers against RTO and RPO, and lag and backup-age SLIs with alerts.',
+  },
+  {
+    line: 'processes',
+    front: 'Showback then chargeback',
+    back: 'Labels, then a detailed billing export, then each team sees its costs (showback), then the costs move to its budget (chargeback).',
+  },
+  {
+    line: 'processes',
+    front: 'BigQuery pricing choice',
+    back: 'On-demand per TB scanned for light or spiky use; editions per slot-hour with autoscaling and commitments for steady heavy use. Partition and cluster either way.',
+  },
+  {
+    line: 'processes',
+    front: 'Cloud centre of excellence',
+    back: 'A small cross-functional team that sets standards, builds the landing zone and templates, and coaches teams. It enables; it does not approve every change.',
+  },
+  {
+    line: 'implementation',
+    front: 'gcloud storage rsync',
+    back: 'Copies only what changed, in parallel; --recursive for folders; --delete-unmatched-destination-objects removes files deleted at the source.',
+  },
+  {
+    line: 'implementation',
+    front: 'Noisy tenant on a shared project',
+    back: 'Quotas are per project. Put big tenants in their own projects with their own quotas, and enforce per-tenant rate limits.',
+  },
+  {
+    line: 'implementation',
+    front: 'Apigee hybrid',
+    back: 'Apigee’s runtime runs in your own Kubernetes clusters near on-premises back ends, managed from Google Cloud.',
+  },
+  {
+    line: 'implementation',
+    front: 'Cloud Run revision tag',
+    back: 'Deploy a revision with no traffic and a tag: it gets its own URL for smoke tests before any users reach it.',
+  },
+  {
+    line: 'operations',
+    front: 'Metrics scope',
+    back: 'One scoping project that sees metrics from many projects, for shared dashboards, alerts and SLOs.',
+  },
+  {
+    line: 'operations',
+    front: 'Move off Grafana and Prometheus servers',
+    back: 'Managed Service for Prometheus takes the same scrape configs and PromQL, so Grafana dashboards and rules keep working.',
+  },
+  {
+    line: 'operations',
+    front: 'Pipeline-only production',
+    back: 'Only the pipeline service account writes to production. People have read roles and time-bound break-glass access with approval.',
+  },
+  {
+    line: 'operations',
+    front: 'Custom organisation policy constraint',
+    back: 'A condition on a resource’s fields that no built-in constraint covers, set on a folder, tried in dry-run, then enforced.',
+  },
+  {
+    line: 'operations',
+    front: 'Quality control for generated content',
+    back: 'Staging layer, automated checks, human review of flagged items plus a random sample, then publish.',
+  },
 ];

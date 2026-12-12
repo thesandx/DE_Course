@@ -543,6 +543,52 @@ export const DIAGRAMS: Readonly<Record<string, readonly GcpDiagram[]>> = {
       caption:
         'Small, frequent releases improve both sides. Add the SLO of each service to show quality as users see it.',
     },
+    {
+      concept: 3,
+      kind: 'layers',
+      title: 'Policy as code: prevent, check, detect, correct',
+      scenario:
+        'A bank with 300 projects keeps finding public buckets, VMs with external IPs and debug firewall rules in its quarterly spot checks. It wants every project to match policy all the time, with evidence.',
+      rail: 'Each layer catches what the one above missed',
+      layers: [
+        {
+          n: 1,
+          icon: 'org',
+          label: 'Organization Policy',
+          note: 'Built-in and custom constraints refuse bad settings at the API.',
+          tone: 'iris',
+        },
+        {
+          n: 2,
+          icon: 'cloud-build',
+          label: 'Pipeline policy gate',
+          note: 'The Terraform plan is checked before any apply.',
+          tone: 'brand',
+        },
+        {
+          n: 3,
+          icon: 'scc',
+          label: 'Continuous detection',
+          note: 'SCC findings, asset feeds and scheduled drift checks.',
+          tone: 'gold',
+        },
+        {
+          n: 4,
+          icon: 'refresh',
+          label: 'Correct and record',
+          note: 'Automatic fixes, owned tickets, and the logs as evidence.',
+          tone: 'easy',
+        },
+      ],
+      walk: [
+        'Organisation policies, set on folders, stop a public bucket or an external IP whatever tool makes the call.',
+        'The pipeline checks each plan against the same rules, so authors learn early.',
+        'Security Command Center and Cloud Asset Inventory feeds report changes and misconfigurations within minutes.',
+        'A function or a ticket fixes each finding; denials, findings and pipeline logs are the audit evidence.',
+      ],
+      caption:
+        'Sampling twenty resources a quarter finds problems late. Policies at the API, gates in the pipeline and continuous detection cover every project, every day.',
+    },
   ],
 
   'production-reliability': [

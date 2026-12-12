@@ -398,4 +398,233 @@ export const QUESTIONS: readonly BankQuestion[] = [
     answers: [0],
     why: 'Web Security Scanner crawls the app and reports common vulnerabilities.',
   },
+  // Deeper scenario questions, added after the 100-question review
+  {
+    station: 'observability',
+    prompt:
+      'Checkout on GKE has eight services. p99 latency doubled last week, but no service shows more errors and each median looks normal. The team must see where time goes inside one request and which code is hot, without replaying traffic. What should it use? Choose two.',
+    options: [
+      'Cloud Trace with OpenTelemetry in every service, comparing slow traces with normal ones',
+      'Cloud Profiler on the service with the slow spans',
+      'Uptime checks every minute from several regions',
+      'Log-based metrics on request duration only',
+      'Network Intelligence Center dashboards only',
+    ],
+    answers: [0, 1],
+    why: 'Trace shows the slow span across service boundaries, and Profiler shows the hot function in production. Uptime checks and averages cannot point at the code.',
+  },
+  {
+    station: 'observability',
+    prompt:
+      'A financial group has 40 workload projects under one folder. Regulators require seven years of audit logs, security needs one place to search all projects, and each team must be paged only for its own services. What should you design? Choose three.',
+    options: [
+      'A central log bucket in an observability project, fed by aggregated sinks, with the required retention',
+      'A metrics scope in the observability project that includes all 40 projects',
+      'Alerting policies and channels defined as code and routed to each team’s on-call',
+      'Project Editor on the observability project for every engineer',
+      'Logs kept only in each project’s own bucket',
+    ],
+    answers: [0, 1, 2],
+    why: 'Aggregated sinks give one retained store, the metrics scope gives one view, and routed alert policies page only the owning team. Editor for all breaks least privilege, and per-project logs defeat central search.',
+  },
+  {
+    station: 'observability',
+    prompt:
+      'A retailer monitors with Grafana, Nagios and Elastic across on-premises and cloud systems, and is moving to GKE and managed databases. It wants to standardise without losing its dashboards during the move. What should it adopt?',
+    options: [
+      'Cloud Monitoring and Logging with the Ops Agent on VMs, Managed Service for Prometheus so Grafana dashboards and alert rules keep working, and SLOs for key journeys',
+      'A second Nagios server for the cloud',
+      'Cloud Audit Logs as the only monitoring source',
+      'Trace on one new service only',
+    ],
+    answers: [0],
+    why: 'Managed Prometheus accepts the existing queries and dashboards, the Ops Agent covers VMs, and SLOs focus alerts on what customers feel. Audit logs record API calls, not service health.',
+  },
+  {
+    station: 'observability',
+    prompt:
+      'A nightly import job sometimes stops without any error, and nobody notices for days. Which alert catches it?',
+    options: [
+      'A metric-absence condition on the job’s success metric',
+      'A CPU threshold alert on the VM',
+      'An uptime check on the home page',
+      'A log-based metric for error lines only',
+    ],
+    answers: [0],
+    why: 'When the job stops, it stops sending data, so an absence condition fires. Error-based alerts stay silent when nothing runs.',
+  },
+  {
+    station: 'observability',
+    prompt:
+      'On-call engineers ignore pages because most are about CPU and disk and need no action. What should the team change? Choose two.',
+    options: [
+      'Page on SLO burn rate for user-facing symptoms such as errors and latency',
+      'Move cause metrics like CPU to dashboards, and delete alerts nobody acts on',
+      'Page on every metric above 80%',
+      'Send all alerts to a shared email inbox',
+      'Add more people to the rotation',
+    ],
+    answers: [0, 1],
+    why: 'Burn-rate alerts page only when users are hurt and the error budget is at risk, and removing noisy alerts restores trust in the pager. More alerts or more people do not fix alert fatigue.',
+  },
+  {
+    station: 'release-management',
+    prompt:
+      'A health insurer had incidents from a console edit during an outage and an unreviewed Terraform apply from a laptop. The CTO wants the safe path to be the only path, with emergency fixes still possible. What should change? Choose three.',
+    options: [
+      'Only a pipeline service account may write to production; people get reviewed, time-bound break-glass roles',
+      'Each production promotion records an independent approver, the artifact digest and the change ticket',
+      'A blocking pipeline stage runs terraform plan with policy validation before any apply',
+      'Engineers keep local state to apply when the pipeline is down',
+      'Staging is removed so changes reach production faster',
+    ],
+    answers: [0, 1, 2],
+    why: 'Pipeline-only writes close the side doors, recorded approvals give traceability, and blocking policy checks stop bad plans. Local state and fewer stages bring back the risks.',
+  },
+  {
+    station: 'release-management',
+    prompt:
+      'A team must release a schema change that renames a column, while old and new versions of the app run together during a canary. How should it roll out the database change?',
+    options: [
+      'Expand: add the new column, write to both, migrate the data, switch reads, and remove the old column in a later release',
+      'Rename the column in the same release as the code',
+      'Stop all traffic, rename, then deploy',
+      'Keep both versions of the database forever',
+    ],
+    answers: [0],
+    why: 'Expand and contract keeps the schema compatible with both versions, so the canary and a rollback both work. Renaming in one step breaks the version still running.',
+  },
+  {
+    station: 'release-management',
+    prompt:
+      'Marketing wants a feature live at 09:00 on launch day, but the code was deployed a week earlier. What should the team use?',
+    options: [
+      'A feature flag, turned on for staff first, then for all users at 09:00',
+      'A new deployment at 09:00',
+      'A DNS change at 09:00',
+      'A blue-green switch of the whole app at 09:00',
+    ],
+    answers: [0],
+    why: 'A flag separates release from deploy, so the launch is a switch with no new code, and it can be turned off at once if something is wrong.',
+  },
+  {
+    station: 'release-management',
+    prompt:
+      'A team uses Cloud Deploy to release to GKE and wants each canary phase checked by automated tests, with an automatic rollback when they fail, and no releases during the holiday freeze. What should it configure? Choose two.',
+    options: [
+      'A canary strategy with a verification step after each phase',
+      'A deploy policy that blocks rollouts during the freeze window',
+      'Manual kubectl applies for each phase',
+      'A rolling update with no checks',
+      'Releases only on Fridays',
+    ],
+    answers: [0, 1],
+    why: 'Verification runs tests after each phase and stops a bad rollout, and deploy policies block rollouts in a freeze. Manual applies skip the pipeline’s records.',
+  },
+  {
+    station: 'supporting-solutions',
+    prompt:
+      'A bank’s trading platform needs a 15-minute response for critical cases and a named Google contact who knows its architecture. Which support plan fits?',
+    options: [
+      'Premium Support, with a Technical Account Manager',
+      'Enhanced Support',
+      'Standard Support',
+      'Basic Support',
+    ],
+    answers: [0],
+    why: 'Only Premium answers P1 cases in 15 minutes and includes a Technical Account Manager. Enhanced answers P1 in one hour.',
+  },
+  {
+    station: 'supporting-solutions',
+    prompt:
+      'Users report errors in one region, and the team suspects a Google incident. What should it check first?',
+    options: [
+      'Personalized Service Health for incidents that affect its projects',
+      'Restart every service in the region',
+      'Open a P1 case with no details',
+      'Wait for the next status email',
+    ],
+    answers: [0],
+    why: 'Personalized Service Health shows Google incidents that touch your resources. If there is none, the cause is probably your own change or configuration.',
+  },
+  {
+    station: 'quality-control',
+    prompt:
+      'An AI pipeline generates product attributes and images at scale. People cannot review everything, but unreviewed content must not reach the sales channels. Which design fits?',
+    options: [
+      'A staging layer, automated checks on schema, plausibility and policy, and human review of the flagged items plus a random sample before publishing',
+      'Publish at once and fix what customers report',
+      'Review one percent each month in a report',
+      'Review every item by hand before publishing',
+    ],
+    answers: [0],
+    why: 'Automated checks handle volume, people review the risky items, and a sample measures quality, so humans are not the bottleneck and nothing unchecked goes live.',
+  },
+  {
+    station: 'quality-control',
+    prompt:
+      'Leaders want to know if software delivery is improving. Which measures should the team report? Choose two.',
+    options: [
+      'Deployment frequency and lead time for changes',
+      'Change failure rate and time to restore service',
+      'Lines of code written each week',
+      'Number of tests in the repository',
+      'Hours worked by each engineer',
+    ],
+    answers: [0, 1],
+    why: 'The four DORA measures cover speed and stability. Lines, test counts and hours measure activity, not outcomes.',
+  },
+  {
+    station: 'quality-control',
+    prompt:
+      'A security rule says every GKE cluster must have Binary Authorization turned on, and no built-in organisation policy covers it. How should the platform team enforce it?',
+    options: [
+      'Write a custom organisation policy constraint on the cluster resource, test it in dry-run, then enforce it on the folders',
+      'Check clusters by hand each quarter',
+      'Add a line to the onboarding guide',
+      'Ask teams to enable it when they remember',
+    ],
+    answers: [0],
+    why: 'Custom constraints enforce rules on resource fields at the API, for every project in the folder. Dry-run shows what would break before you enforce.',
+  },
+  {
+    station: 'production-reliability',
+    prompt:
+      'Before a peak season, a company wants evidence that its platform will hold. Which tests should it run? Choose three.',
+    options: [
+      'A load test above the expected peak in a production-like environment',
+      'A restore test of the main databases, checked at the application level',
+      'A chaos test that removes a zone and slows a dependency while watching SLOs',
+      'A survey asking engineers if they feel ready',
+      'Turning off monitoring to reduce noise during the test',
+    ],
+    answers: [0, 1, 2],
+    why: 'Load, restore and chaos tests each prove a different part of readiness against the SLOs. A survey proves nothing, and the tests need monitoring to be useful.',
+  },
+  {
+    station: 'production-reliability',
+    prompt:
+      'A team wants to know whether checkout stays within its SLO if the payment API becomes slow. What should it do?',
+    options: [
+      'Inject latency on calls to the payment API in a controlled test with a small blast radius, and watch the checkout SLIs',
+      'Wait for the payment API to fail in production',
+      'Add more checkout instances',
+      'Remove timeouts from the payment client',
+    ],
+    answers: [0],
+    why: 'Fault injection shows how the system behaves under that failure before it happens for real. Removing timeouts makes a slow dependency far worse.',
+  },
+  {
+    station: 'production-reliability',
+    prompt:
+      'A team wants to run a penetration test against its own Google Cloud projects. What must it do?',
+    options: [
+      'Follow the Acceptable Use Policy and Terms of Service and test only its own resources; no request to Google is needed',
+      'Get written approval from Google first',
+      'Test other customers’ projects for comparison',
+      'Turn off Cloud Armor permanently',
+    ],
+    answers: [0],
+    why: 'Google does not require notice for tests of your own projects, as long as you follow its policies and stay within your own resources.',
+  },
 ];

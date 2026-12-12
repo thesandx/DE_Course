@@ -273,5 +273,72 @@ export const study: CaseStudy = {
       answers: [0],
       why: 'Autoscaling managed services follow demand, so growth does not need re-planning or manual work.',
     },
+    {
+      station: 'network-topologies',
+      prompt:
+        'During its move off the data centre, Cymbal’s on-premises ETL hosts use ranges that overlap its VPC. They must reach Cloud SQL and the Agent Platform privately, and renumbering must wait until after the migration. What should you design?',
+      options: [
+        'Connect over Interconnect or HA VPN, use Private Service Connect endpoints for the managed services, and translate the overlap with NAT',
+        'Give Cloud SQL a public IP with authorised networks',
+        'Turn on Private Google Access for the on-premises hosts',
+        'Peer the on-premises network with the VPC',
+      ],
+      answers: [0],
+      why: 'PSC endpoints need only their own addresses to be reachable, and NAT handles the overlap, so the services stay private. Private Google Access is for hosts inside VPC subnets.',
+    },
+    {
+      station: 'ml-workflows',
+      prompt:
+        'Cymbal’s enrichment job proposes attributes for hundreds of thousands of products each night, and associates review them over the following days. The team needs per-stage lineage and no process waiting during reviews. What should you design? Choose two.',
+      options: [
+        'Store proposals in a review queue keyed by product, and resume the publish step from approval events with a workflow orchestrator',
+        'Record each run’s inputs, prompts, model version and outputs in ML Metadata',
+        'A pipeline step that blocks until every review is done',
+        'Write proposals straight to the live catalogue',
+        'Keep proposals only in the memory of a Cloud Run job',
+      ],
+      answers: [0, 1],
+      why: 'Queuing the proposals and resuming on approvals avoids idle waiting and repeats no generation, and ML Metadata gives the lineage. Blocking steps and memory queues fail on restart.',
+    },
+    {
+      station: 'prebuilt-ai',
+      prompt:
+        'Cymbal must generate attributes for two million supplier products in a nightly window, and results are not needed in real time. How should it call Gemini to keep cost low?',
+      options: [
+        'Batch prediction (batch inference) on the Agent Platform, reading inputs from BigQuery or Cloud Storage',
+        'One online request per product from a loop on a VM',
+        'A dedicated online endpoint sized for the peak',
+        'Fine-tune a model first',
+      ],
+      answers: [0],
+      why: 'Batch inference processes large jobs at a lower price than online calls and handles quotas and retries for you. Online calls one by one cost more and are slower to manage.',
+    },
+    {
+      station: 'storage-systems',
+      prompt:
+        'Cymbal’s generated image variants are read heavily for a few weeks, then rarely, and compliance requires keeping each one for seven years. What bucket design keeps cost low with no risk of early deletion?',
+      options: [
+        'Autoclass on, with a seven-year retention policy',
+        'Standard with a lifecycle rule that deletes after 90 days',
+        'Nearline from day one, with no rules',
+        'A Filestore share for the pipeline',
+      ],
+      answers: [0],
+      why: 'Autoclass makes old variants cheaper with no retrieval fees, and the retention policy blocks deletion for seven years. A 90-day delete rule breaks compliance.',
+    },
+    {
+      station: 'observability',
+      prompt:
+        'Cymbal’s conversational shopping agent is customer-facing, and slow answers lose sales. What should the team set up? Choose two.',
+      options: [
+        'An SLO on agent response latency and success, with burn-rate alerts',
+        'Cloud Trace across the agent, its tools and the search calls, to find slow steps',
+        'A CPU alert on the agent’s containers only',
+        'A weekly manual test of a few prompts',
+        'Logging of every prompt with no retention limit',
+      ],
+      answers: [0, 1],
+      why: 'An SLO pages when customers are affected, and tracing shows which step, such as a tool call, is slow. CPU alone misses latency in calls to other services.',
+    },
   ],
 };

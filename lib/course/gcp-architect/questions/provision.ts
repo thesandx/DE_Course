@@ -425,4 +425,327 @@ export const QUESTIONS: readonly BankQuestion[] = [
     answers: [0],
     why: 'The Vision API labels images and detects unsafe content with no training.',
   },
+  // Deeper scenario questions, added after the 100-question review
+  {
+    station: 'network-topologies',
+    prompt:
+      'During a migration, on-premises ETL hosts use ranges that overlap the VPC. They must reach Cloud SQL and the Agent Platform privately, managed services must not get public endpoints, and renumbering is not possible before the move ends. What should you design?',
+    options: [
+      'Connect over Interconnect or HA VPN, publish the services as Private Service Connect endpoints, and translate the overlapping ranges with NAT',
+      'Turn on Private Google Access so on-premises hosts reach the APIs',
+      'Give Cloud SQL a public IP restricted by authorised networks',
+      'Advertise the overlapping range from on premises with a longer prefix',
+    ],
+    answers: [0],
+    why: 'PSC endpoints need only one routable address each, and NAT hides the overlap. Private Google Access works only for hosts inside the VPC subnets, and public endpoints break the rule.',
+  },
+  {
+    station: 'network-topologies',
+    prompt:
+      'A company needs 99.99% availability for its Dedicated Interconnect to Google Cloud. Which design meets it? Choose two.',
+    options: [
+      'Four connections: two in each of two metropolitan areas, in different edge availability domains',
+      'Cloud Routers in two regions with global dynamic routing on the VPC',
+      'Two connections in one metro on the same edge availability domain',
+      'One 100 Gbps connection instead of several 10 Gbps ones',
+      'Static routes instead of BGP',
+    ],
+    answers: [0, 1],
+    why: 'The 99.99% topology needs two metros, two connections each, and Cloud Routers in two regions with global routing. One metro gives at most 99.9%, and bandwidth does not add redundancy.',
+  },
+  {
+    station: 'network-topologies',
+    prompt:
+      'An organisation’s security team wants to block inbound RDP from the internet in every project, while each business unit’s network team writes its own other rules. How should the organisation-level firewall policy look?',
+    options: [
+      'A deny rule for TCP 3389 from 0.0.0.0/0, then goto_next for other traffic',
+      'An allow rule for all traffic, so business units can decide',
+      'A deny rule for all inbound traffic',
+      'No rule at the organisation, and a reminder email to each team',
+    ],
+    answers: [0],
+    why: 'A deny at the organisation holds everywhere and cannot be overridden lower down. goto_next passes all other traffic to the folder and VPC rules. An allow at the top would end evaluation there.',
+  },
+  {
+    station: 'network-topologies',
+    prompt:
+      'Forty VPCs in different projects and twelve branch offices on VPN must all reach each other. Peering between every pair is hitting limits and is hard to manage. What should the network team use?',
+    options: [
+      'Network Connectivity Center with VPC spokes and hybrid spokes on one hub',
+      'More VPC peerings, with a script to manage them',
+      'One VPN tunnel from each branch to each VPC',
+      'Move all workloads into one project',
+    ],
+    answers: [0],
+    why: 'An NCC hub joins VPC and hybrid spokes in one place, with site-to-site traffic between branches. A full mesh of peerings or tunnels grows with the square of the sites.',
+  },
+  {
+    station: 'network-topologies',
+    prompt:
+      'A global web app on the external Application Load Balancer must serve 30 customer domains over HTTPS with certificates renewed automatically, and block SQL injection. What should you configure? Choose two.',
+    options: [
+      'Google-managed certificates through Certificate Manager on the load balancer',
+      'A Cloud Armor security policy with the preconfigured SQL injection rules',
+      'Self-signed certificates on each backend VM',
+      'A passthrough Network Load Balancer for TLS',
+      'Firewall rules that block port 443 from unknown countries',
+    ],
+    answers: [0, 1],
+    why: 'Certificate Manager issues and renews many certificates at the load balancer, and Cloud Armor WAF rules stop SQL injection at the edge. Passthrough load balancers cannot inspect HTTP.',
+  },
+  {
+    station: 'storage-systems',
+    prompt:
+      'A broadcaster adds about 800 TB of finished video each quarter. Some clips are downloaded daily for weeks, others are not touched for a year, and old clips are sometimes revived. The two storage admins do not want to tune rules or get retrieval bills. Which bucket setup fits?',
+    options: [
+      'Autoclass on, with no lifecycle rules that change the storage class',
+      'Write straight to Archive',
+      'Standard, with a lifecycle rule to Nearline after 90 days',
+      'Coldline, with a lifecycle rule that deletes after 30 days',
+    ],
+    answers: [0],
+    why: 'Autoclass moves each object by its own access, back to Standard when read, with no retrieval fees for those moves. Fixed rules guess wrong for unpredictable access, and Archive charges for reads.',
+  },
+  {
+    station: 'storage-systems',
+    prompt:
+      'A hospital requires that backups of 500 VMs and their Cloud SQL instances cannot be deleted or shortened by anyone for 30 days, and that restores work into a separate recovery project. A small platform team runs it. What should you implement? Choose two.',
+    options: [
+      'Backup and DR Service with a backup vault that enforces a 30-day minimum retention',
+      'Backup plans applied centrally to the VMs and Cloud SQL instances, with restores into the recovery project',
+      'Snapshot schedules with 30-day retention in each project',
+      'Cloud SQL point-in-time recovery alone',
+      'A weekly export to a bucket in the same project',
+    ],
+    answers: [0, 1],
+    why: 'The vault makes backups immutable for the period, and central backup plans with cross-project restore keep the work small. Snapshots and exports in each project can still be deleted by an owner.',
+  },
+  {
+    station: 'storage-systems',
+    prompt:
+      'An analytics team runs heavy reporting queries on the PostgreSQL database that serves a busy app, and the app slows down at month end. Which options separate the workloads? Choose two.',
+    options: [
+      'Add a read replica and point the reports at it',
+      'Move to AlloyDB and use a read pool or its columnar engine for the reports',
+      'Give the primary a larger disk',
+      'Add a second primary in the same zone',
+      'Run the reports during peak hours to finish sooner',
+    ],
+    answers: [0, 1],
+    why: 'A replica or an AlloyDB read pool takes the read load off the primary, and AlloyDB’s columnar engine speeds analytics. A bigger disk or more load at peak does not separate anything.',
+  },
+  {
+    station: 'storage-systems',
+    prompt:
+      'Legal must keep contract files for ten years after each contract ends, and end dates differ by contract. Files must not be deletable during that time. Which Cloud Storage features fit?',
+    options: [
+      'A retention policy with event-based holds, released when each contract ends',
+      'A lifecycle rule that deletes files after ten years from upload',
+      'Object versioning alone',
+      'A Nearline bucket with no other settings',
+    ],
+    answers: [0],
+    why: 'An event-based hold keeps a file until you release it at the contract end, and the retention period then starts. A rule based on upload age would start the clock at the wrong time.',
+  },
+  {
+    station: 'storage-systems',
+    prompt:
+      'A global mobile game stores player profiles as documents and must keep working if a region fails, with no servers for the team to run. Which store fits?',
+    options: [
+      'Firestore in a multi-region location',
+      'Cloud SQL with a cross-region replica',
+      'A single-region Bigtable instance',
+      'Memorystore with persistence',
+    ],
+    answers: [0],
+    why: 'Firestore is serverless, holds documents, and replicates synchronously across regions in a multi-region location. Cloud SQL needs a failover, and single-region stores do not survive a region loss.',
+  },
+  {
+    station: 'compute-systems',
+    prompt:
+      'A firm runs 600 VMs from hand-built images. Auditors found drift and old packages, and the new rule is: no patching in place, every host replaced monthly from a vetted image, with rollback and no SSH. What should you build? Choose two.',
+    options: [
+      'A monthly image pipeline that builds, scans and publishes hardened images to an image family',
+      'Rolling updates of the managed instance groups to a template that uses the new image',
+      'VM Manager patch jobs in a maintenance window',
+      'A cron job that runs package upgrades and reboots',
+      'An SSH-based configuration tool that upgrades packages',
+    ],
+    answers: [0, 1],
+    why: 'An image pipeline gives identical, vetted hosts, and a rolling MIG update replaces them with an easy rollback to the old template. The other options patch running VMs in place.',
+  },
+  {
+    station: 'compute-systems',
+    prompt:
+      'A platform team runs everything through Kubernetes and GitOps. It wants app teams to request Pub/Sub topics, buckets and Cloud SQL instances the same way they deploy apps. What should it use?',
+    options: [
+      'Config Connector, with the resources stored in Git and applied by Config Sync',
+      'A shared console account for app teams',
+      'A ticket queue for the platform team',
+      'Shell scripts in each app repository',
+    ],
+    answers: [0],
+    why: 'Config Connector models Google Cloud resources as Kubernetes objects, so the same review, GitOps flow and policy apply to them. Shared accounts and tickets slow teams and lose the audit trail.',
+  },
+  {
+    station: 'compute-systems',
+    prompt:
+      'A retailer’s GKE clusters must not upgrade during the two weeks before a holiday sale, but must stay on supported versions the rest of the year. What should the team set? Choose two.',
+    options: [
+      'A release channel, so Google keeps the cluster on supported versions',
+      'A maintenance exclusion for the two weeks before the sale',
+      'Turn off auto-upgrade for good',
+      'Pin the cluster to today’s version forever',
+      'Recreate the cluster after the sale',
+    ],
+    answers: [0, 1],
+    why: 'A release channel keeps clusters current, and a maintenance exclusion blocks upgrades for a busy period. Turning off upgrades leaves the cluster on unsupported versions.',
+  },
+  {
+    station: 'compute-systems',
+    prompt:
+      'A rendering company runs a large batch each night that can lose any machine and resume from checkpoints. It wants the lowest cost while keeping a small base that never stops. What should it use?',
+    options: [
+      'A small group of standard VMs plus a larger managed instance group of Spot VMs',
+      'Only standard VMs with a three-year commitment',
+      'Sole-tenant nodes',
+      'Only Spot VMs for everything, including the coordinator',
+    ],
+    answers: [0],
+    why: 'Spot VMs cost much less and suit work that can restart, while a small standard base keeps the coordinator alive. Committing to idle capacity for a nightly job wastes money.',
+  },
+  {
+    station: 'compute-systems',
+    prompt:
+      'A Cloud Run service must read from a Cloud SQL instance that has only a private IP. Requests fail with timeouts. What is missing?',
+    options: [
+      'Direct VPC egress (or a Serverless VPC Access connector) to the VPC that holds the instance',
+      'A larger Cloud Run memory limit',
+      'A public IP on the Cloud SQL instance',
+      'More minimum instances',
+    ],
+    answers: [0],
+    why: 'Cloud Run reaches private IPs only through VPC egress. Without it, traffic to the private address has no route. A public IP would work but breaks the private design.',
+  },
+  {
+    station: 'ml-workflows',
+    prompt:
+      'A risk-scoring team retrains weekly: validate data, build features, tune, evaluate, and promote to an endpoint only after a model-risk officer approves. It needs lineage and reproducible runs, and does not want to operate Kubernetes or Airflow. What should it use? Choose two.',
+    options: [
+      'Agent Platform Pipelines, with ML Metadata recording each run’s inputs and outputs',
+      'The Model Registry, with promotion after an evaluation gate and the approval',
+      'Cloud Composer with a new Airflow environment',
+      'Notebooks run by hand each Monday',
+      'Cloud Run jobs chained by Cloud Scheduler with no metadata',
+    ],
+    answers: [0, 1],
+    why: 'Pipelines are serverless and record lineage in ML Metadata; the registry versions the models and promotes only approved ones. Composer means running Airflow, and notebooks or chained jobs give no lineage.',
+  },
+  {
+    station: 'ml-workflows',
+    prompt:
+      'A lab must train a large model on 512 accelerators for three weeks starting on a fixed date set by a conference. The run must not be stopped, and idle accelerators outside the window waste the budget. Which capacity choice fits?',
+    options: [
+      'A Dynamic Workload Scheduler reservation in Calendar mode for those dates',
+      'Spot accelerators with frequent checkpoints',
+      'On-demand capacity requested on the start date',
+      'A three-year committed use discount',
+    ],
+    answers: [0],
+    why: 'Calendar mode reserves the accelerators for exactly the chosen window. Spot can be stopped, on-demand may not be available on the day, and a three-year commitment pays far beyond the window.',
+  },
+  {
+    station: 'ml-workflows',
+    prompt:
+      'A retailer’s nightly job proposes attributes for 200,000 products, and staff review the proposals, sometimes days later, before anything reaches the catalogue. The team wants lineage, retries that do not repeat generation, and no process left waiting. How should the workflow work?',
+    options: [
+      'Generate in batch, store proposals in a review queue keyed by product, and resume a workflow on approval events, with lineage in ML Metadata',
+      'One pipeline whose review step waits until every decision is in',
+      'A Cloud Run job that polls for approvals in memory',
+      'Write generated attributes straight to the live catalogue',
+    ],
+    answers: [0],
+    why: 'Ending the run after generation and resuming on approval events wastes nothing and keeps each stage traceable. A step that waits for days ties up resources and fails if anything restarts.',
+  },
+  {
+    station: 'ml-workflows',
+    prompt:
+      'Predictions from a deployed model get worse each month because customer behaviour changes. What should the team set up? Choose two.',
+    options: [
+      'Model monitoring for drift on the live inputs and predictions',
+      'A pipeline that retrains and re-evaluates on fresh data when drift crosses a threshold',
+      'A larger endpoint machine type',
+      'A one-time retrain with no monitoring',
+      'Deleting old training data',
+    ],
+    answers: [0, 1],
+    why: 'Monitoring detects drift, and a pipeline retrains and gates the new model on evaluation. More machine power does not fix stale learning.',
+  },
+  {
+    station: 'prebuilt-ai',
+    prompt:
+      'A brand has one photo per product and needs recoloured variants, seasonal backgrounds and a short description that stays true to the supplier spec sheet. It will not train or host a model. What should it use?',
+    options: [
+      'Imagen editing and generation for the images, and Gemini with the spec sheet as grounding context for the text',
+      'Fine-tune an open image model on the brand’s photos',
+      'Cloud Vision labels and OCR to build descriptions',
+      'Document AI only, leaving the images unchanged',
+    ],
+    answers: [0],
+    why: 'Imagen edits a region (colour) and replaces backgrounds with no training, and Gemini writes text grounded in the spec sheet. Tuning adds work, and Vision or Document AI do not create images.',
+  },
+  {
+    station: 'prebuilt-ai',
+    prompt:
+      'An online shop wants a shopping assistant: a customer asks for "a gift for a hiker under 80 euros" and the assistant keeps a multi-turn conversation that returns real catalogue items. The team wants the least custom ML. Which two capabilities should it combine? Choose two.',
+    options: [
+      'AI Commerce Search with the catalogue imported and a serving config for the site and app',
+      'A Gemini model that runs the conversation and grounds its replies in the returned products',
+      'A self-managed open-source search cluster on GKE',
+      'A custom retrieval model trained on clickstream data',
+      'Keyword search with LIKE on Cloud SQL',
+    ],
+    answers: [0, 1],
+    why: 'The commerce search product finds relevant items in the catalogue, and Gemini handles the conversation grounded in those results. Self-run clusters and custom models add a lot of ML and operations work.',
+  },
+  {
+    station: 'prebuilt-ai',
+    prompt:
+      'A media firm must flag harmful content in audio and video before publishing, and reviewers must be able to see why each asset was flagged. Which design fits? Choose two.',
+    options: [
+      'Score each asset with a Gemini multimodal model on the Agent Platform, with Model Armor on the outputs',
+      'Store the scores, the model’s reason and the model version per asset in BigQuery, with the requests in Cloud Logging',
+      'Run SafeSearch on a few sampled frames only',
+      'Have people watch every asset and record results in a spreadsheet',
+      'Keep no record, to save storage',
+    ],
+    answers: [0, 1],
+    why: 'A multimodal model judges audio and video, and a per-asset record of scores, reasons and versions makes each decision explainable and auditable. Sampled frames miss audio, and manual review does not scale.',
+  },
+  {
+    station: 'prebuilt-ai',
+    prompt:
+      'A team is about to switch its assistant from one Gemini model to a newer one. How should it decide whether the new model is better?',
+    options: [
+      'Run the same evaluation set on both models with the Gen AI evaluation service and compare the scores',
+      'Try a few prompts by hand and pick the one that feels better',
+      'Switch and wait for user complaints',
+      'Always pick the newest model',
+    ],
+    answers: [0],
+    why: 'A fixed evaluation set, scored the same way for both models, shows whether quality, safety and cost improve. Ad-hoc tries and complaints are not evidence.',
+  },
+  {
+    station: 'prebuilt-ai',
+    prompt:
+      'Employees ask questions about policies that live in Google Drive and SharePoint, and must only see answers from files they are allowed to open. What should the company deploy?',
+    options: [
+      'Gemini Enterprise with connectors to Drive and SharePoint, which respect each user’s permissions',
+      'A custom chatbot with one service account that reads every file',
+      'NotebookLM with every policy file pasted in by an admin',
+      'Fine-tune a model on all documents',
+    ],
+    answers: [0],
+    why: 'Gemini Enterprise searches through connectors with the user’s own permissions. One service account that reads everything would leak files to people who may not open them.',
+  },
 ];

@@ -27,8 +27,11 @@ import type { CaseStudy } from '@/types/gcp';
 /** A case-study drill is worth this much XP, once, when the learner passes it. */
 export const CASE_XP = 75;
 
-/** A case-study drill asks every question of its case study. */
+/** A case-study drill draws this many questions from its case study's pool. */
 export const CASE_QUESTIONS = 10;
+
+/** Every case-study question, across the four case studies. */
+export const CASE_POOL_SIZE = CASE_STUDIES.reduce((sum, study) => sum + study.questions.length, 0);
 
 /**
  * The share of the real exam that the case studies carry. The exam shows two
@@ -62,7 +65,7 @@ function caseItem(itemId: string): MetroExtraItem | undefined {
 
 /**
  * The ranks, scaled to this course's XP. The stations, bosses, case studies
- * and the mock exam give about 2,440 XP; flashcards, sprints and the labs
+ * and the mock exam give about 2,630 XP; flashcards, sprints and the labs
  * add more as a bonus. The top rank needs nearly all of the core.
  */
 const RANKS: ReadonlyArray<{ title: string; from: number }> = [

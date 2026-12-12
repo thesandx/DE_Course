@@ -203,6 +203,74 @@ export const DIAGRAMS: Readonly<Record<string, readonly GcpDiagram[]>> = {
       caption:
         'For AI apps, Model Armor screens prompts and responses for injection and data leaks. Give an agent only the tools and permissions its task needs.',
     },
+    {
+      concept: 5,
+      kind: 'flow',
+      title: 'People keep one identity: AD, synced and federated',
+      scenario:
+        'A hospital group keeps Active Directory as its only list of people. Staff and contract clinicians must reach Google Cloud apps with their AD sign-in, and a contractor must lose access the moment AD disables them.',
+      steps: [
+        {
+          n: 1,
+          icon: 'users',
+          zone: 'On premises',
+          label: 'Active Directory',
+          note: 'The one source of truth for people and groups.',
+          tone: 'plain',
+        },
+        {
+          n: 2,
+          icon: 'refresh',
+          label: 'GCDS',
+          note: 'Copies users and groups one way, on a schedule.',
+          tone: 'sky',
+        },
+        {
+          n: 3,
+          icon: 'user',
+          label: 'Cloud Identity',
+          note: 'Google accounts and groups for IAM to use.',
+          tone: 'brand',
+        },
+        {
+          n: 4,
+          icon: 'permissions',
+          label: 'IAM on groups',
+          note: 'Roles name groups, so AD group changes change access.',
+          tone: 'easy',
+        },
+      ],
+      edges: ['sync', 'groups', 'bindings'],
+      fork: {
+        label: 'Sign-in and elevation',
+        boxes: [
+          {
+            n: 5,
+            icon: 'lock',
+            label: 'SSO to AD',
+            note: 'AD checks the password; a disabled account fails at once.',
+            tone: 'iris',
+          },
+          {
+            n: 6,
+            icon: 'key',
+            label: 'Privileged Access Manager',
+            note: 'Admin roles for hours, with approval and a log.',
+            tone: 'gold',
+          },
+        ],
+      },
+      walk: [
+        'Active Directory stays the only place where people are created, changed and disabled.',
+        'Google Cloud Directory Sync reads AD and copies users and groups to Cloud Identity. It never writes to AD.',
+        'Cloud Identity holds the accounts and groups that IAM can name.',
+        'Roles go to groups, such as contractors on the patient app projects only, so joining or leaving a group in AD changes access.',
+        'Each sign-in goes to AD through SAML SSO. A disabled AD account cannot sign in, with no change window.',
+        'Engineers who need production write access request it in Privileged Access Manager for a few hours, with approval.',
+      ],
+      caption:
+        'Workforce Identity Federation is the other path: users of the external provider reach the console and APIs with no Cloud Identity account and no sync.',
+    },
   ],
 
   compliance: [

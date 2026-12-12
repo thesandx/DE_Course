@@ -276,5 +276,73 @@ export const study: CaseStudy = {
       answers: [0],
       why: 'BigQuery ML trains models with SQL where the data already is, and Looker gives reports; heavier ML on the Agent Platform can come later.',
     },
+    {
+      station: 'security-design',
+      prompt:
+        'EHR’s platform engineers sometimes need write access to production during incidents. Auditors want no standing write access and a record of who had it, when and why. What should EHR use?',
+      options: [
+        'Privileged Access Manager entitlements with approval, a justification and a time limit',
+        'A shared production admin account',
+        'Permanent Editor for all platform engineers',
+        'A service account key kept in the on-call laptop',
+      ],
+      answers: [0],
+      why: 'PAM grants the role only for a set time after approval and logs the request and the reason. Shared accounts, standing roles and keys fail the audit.',
+    },
+    {
+      station: 'compliance',
+      prompt:
+        'EHR wants its data scientists to study trends across patient encounters. Identifiers must be removed, the same patient must stay linkable across encounters, and only a privacy office may re-identify a record for a regulator. What should EHR use?',
+      options: [
+        'Sensitive Data Protection with deterministic encryption and a KMS-wrapped key that only the privacy office may use',
+        'A salted hash with the salt stored in the analytics dataset',
+        'Random IDs on each load, with the mapping table beside the data',
+        'Access to the raw tables with row-level security',
+      ],
+      answers: [0],
+      why: 'Deterministic encryption keeps one token per patient and reverses only with the key, held by the privacy office. A salt or mapping table next to the data lets analysts reverse it.',
+    },
+    {
+      station: 'technical-processes',
+      prompt:
+        'EHR is modernising disaster recovery and must prove to customers that the stated recovery targets are met, without disrupting production. What should it do? Choose three.',
+      options: [
+        'Fail over to the recovery region on a schedule with synthetic traffic, and record the measured recovery time and data loss',
+        'Restore databases into an isolated project and check the data at the application level',
+        'Monitor replication lag and backup age as SLIs with alerts',
+        'Quote Google’s SLAs as proof of recovery',
+        'Rely on the green status of backup jobs',
+      ],
+      answers: [0, 1, 2],
+      why: 'Measured failovers and restores give real numbers for RTO and RPO, and lag SLIs show drift early. SLAs and job status are not evidence of recovery.',
+    },
+    {
+      station: 'business-requirements',
+      prompt:
+        'EHR’s insurer integrations exchange files and call legacy APIs that stay on premises for years, while new insurance providers should be onboarded quickly. What should EHR design? Choose two.',
+      options: [
+        'Apigee in front of the APIs, with a product and quota per provider for fast onboarding',
+        'Land insurer files in Cloud Storage and process them on an event, over the private link to the colocation site',
+        'Rewrite every legacy interface before the move',
+        'Give each insurer direct access to the databases',
+        'Email files between teams',
+      ],
+      answers: [0, 1],
+      why: 'Apigee gives each new provider keys, quotas and a portal quickly, and an event-driven file landing keeps legacy file exchanges working. A full rewrite delays the move, and direct database access breaks security.',
+    },
+    {
+      station: 'release-management',
+      prompt:
+        'EHR wants to release customer-facing container apps faster while keeping the audit trail that health regulators expect. What should its pipeline include? Choose two.',
+      options: [
+        'Cloud Deploy promotions with approvals for production and canary steps',
+        'Binary Authorization so only attested images from the pipeline run',
+        'Manual deploys from engineers’ laptops',
+        'Turning off audit logs to speed up releases',
+        'Deploying straight to production without a staging target',
+      ],
+      answers: [0, 1],
+      why: 'Cloud Deploy adds safe, recorded promotions, and Binary Authorization proves that only pipeline-built images run. Laptop deploys and missing logs break the audit trail.',
+    },
   ],
 };

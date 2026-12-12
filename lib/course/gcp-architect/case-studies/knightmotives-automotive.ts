@@ -272,5 +272,73 @@ export const study: CaseStudy = {
       answers: [0],
       why: 'Location policies enforce where data lives, per region of the business, instead of relying on people to choose correctly.',
     },
+    {
+      station: 'network-storage-compute',
+      prompt:
+        'KnightMotives receives time-series telemetry from millions of connected cars and needs per-vehicle lookups in milliseconds plus fleet-wide analytics. Which design fits?',
+      options: [
+        'Pub/Sub for ingest, Dataflow to process, Bigtable for per-vehicle reads, and BigQuery for analytics',
+        'Cloud SQL for all telemetry',
+        'Write every reading to a Cloud Storage object and query by listing files',
+        'Firestore for all telemetry and analytics',
+      ],
+      answers: [0],
+      why: 'Pub/Sub absorbs bursts, Dataflow cleans and routes the stream, Bigtable serves fast reads by vehicle and time, and BigQuery handles fleet-wide analysis. One relational database cannot take this write rate.',
+    },
+    {
+      station: 'network-topologies',
+      prompt:
+        'KnightMotives needs better links between its plants, headquarters and several Google Cloud VPCs, with plants able to reach each other through Google, and plant-floor systems kept off the public internet. What should it use? Choose two.',
+      options: [
+        'Network Connectivity Center with hybrid spokes for the plants and VPC spokes for the cloud networks',
+        'Dedicated or Partner Interconnect (or HA VPN) from each plant, with no public IPs on plant-floor systems',
+        'Public IPs on plant systems protected by firewall rules',
+        'A full mesh of VPC peerings',
+        'Separate internet links with no routing between sites',
+      ],
+      answers: [0, 1],
+      why: 'NCC joins plants and VPCs in one hub with site-to-site transfer, and private links keep plant systems off the internet. Public IPs break the isolation, and peering meshes do not carry hybrid site-to-site traffic.',
+    },
+    {
+      station: 'security-design',
+      prompt:
+        'After past breaches, KnightMotives wants to find misconfigurations and threats across all projects and stop data leaving its analytics projects. What should it put in place? Choose two.',
+      options: [
+        'Security Command Center across the organisation, with findings routed to the incident response team',
+        'A VPC Service Controls perimeter around the data projects',
+        'Manual reviews of each project twice a year',
+        'A single shared admin account for faster response',
+        'Public buckets for easier data sharing with partners',
+      ],
+      answers: [0, 1],
+      why: 'SCC gives continuous findings and threat detection across the estate, and the perimeter stops copies out of the data projects. Manual reviews are too slow, and shared admins and public buckets add risk.',
+    },
+    {
+      station: 'business-processes',
+      prompt:
+        'KnightMotives’ staff lack cloud skills, and business and technical teams struggle to agree on priorities. What should the architect recommend? Choose two.',
+      options: [
+        'A skills plan with training, certifications and pairing with experienced engineers',
+        'A cloud centre of excellence with business and technical members that sets standards and priorities together',
+        'Hire only outside contractors and keep staff away from the cloud',
+        'Let each team choose its own tools and standards',
+        'Delay the move until everyone is certified',
+      ],
+      answers: [0, 1],
+      why: 'Training and pairing build lasting skills, and a cross-functional CCoE aligns business and technical goals. Relying only on contractors or waiting for everyone to certify stalls the change.',
+    },
+    {
+      station: 'release-management',
+      prompt:
+        'KnightMotives ships new in-car software over the air to all models. A bad release could affect millions of cars. How should releases roll out?',
+      options: [
+        'In stages: a small ring of test and employee cars first, then growing rings, with health checks that pause the rollout automatically',
+        'To every car at once, to keep versions the same',
+        'Only to cars at dealers, installed by hand',
+        'To a random 50% first, with no checks',
+      ],
+      answers: [0],
+      why: 'Staged rings limit the blast radius, and automatic health checks stop a bad release early. Releasing to all cars at once risks the whole fleet.',
+    },
   ],
 };

@@ -12,7 +12,7 @@ export const LABS: readonly GcpLab[] = [
     title: 'Least privilege, your own keys, IAP and a trusted image',
     scenario:
       'A payments firm hardens a new project. A reporting job may read one bucket and nothing else, the data is encrypted with a key the firm controls, engineers reach VMs with no public IP, and images are scanned before they run.',
-    minutes: 45,
+    minutes: 50,
     apis: [
       'iam.googleapis.com',
       'cloudkms.googleapis.com',
@@ -31,6 +31,7 @@ export const LABS: readonly GcpLab[] = [
     },
     creates: [
       'Service account «pca31-reader» and custom role «pca31_auditor»',
+      'A project role for «pca31-reader» with the condition «pca31-two-hours»',
       'Bucket «pca31-<project id>» encrypted with key «pca31-key» in key ring «pca31-ring»',
       'Secret «pca31-db-password»',
       'VM «pca31-vm» with no external IP, and firewall rule «pca31-allow-iap»',
@@ -113,6 +114,18 @@ gcloud artifacts docker images describe $IMAGE --show-package-vulnerability | he
           'The output lists vulnerabilities by severity, or none. In a pipeline, a critical finding fails the build, and Binary Authorization blocks any image without the right attestation. For AI apps, Model Armor screens prompts and responses in the same spirit.',
         see: '**Artifact Registry** > «pca31-repo» > «hello» > the image digest > **Vulnerabilities** lists the findings.',
       },
+      {
+        title: 'Give access that ends by itself',
+        body: 'In a real organisation the member would be an Active Directory group, synced by GCDS, and people would sign in through SSO. Here the service account stands in. Production write access should expire: an IAM Condition with an end time does that with no clean-up job, and Privileged Access Manager adds a request and an approval on top.',
+        concepts: [5],
+        console:
+          '1. **IAM & Admin** > **IAM** > **Grant access**: the «pca31-reader» service account, role **Storage Object Viewer**.\n2. Click **Add IAM condition**: title «pca31-two-hours». In the condition builder, choose an expiry date and time two hours from now. Save.\n3. Open **IAM & Admin** > **Privileged Access Manager** to see where approved, time-bound requests are set up for people.',
+        shell:
+          'EXPIRY=$(date -u -d "+2 hours" +%Y-%m-%dT%H:%M:%SZ)\ngcloud projects add-iam-policy-binding $PROJECT_ID \\\n  --member=serviceAccount:$SA --role=roles/storage.objectViewer \\\n  --condition="expression=request.time < timestamp(\'$EXPIRY\'),title=pca31-two-hours"\ngcloud projects get-iam-policy $PROJECT_ID --flatten=bindings \\\n  --filter="bindings.condition.title:pca31-two-hours" \\\n  --format="table(bindings.role,bindings.condition.expression)"',
+        check:
+          'The binding shows the role with its end time. After two hours the grant stops working, and nobody has to remember to remove it.',
+        see: '**IAM & Admin** > **IAM** shows the role for «pca31-reader» with a condition icon; the condition shows the expiry.',
+      },
     ],
     cleanup: [
       {
@@ -136,6 +149,8 @@ gcloud services disable containerscanning.googleapis.com`,
           '1. **Cloud Storage**: delete «pca31-…».\n2. **Key Management** > «pca31-ring» > «pca31-key»: on version 1, **Destroy**.\n3. **IAM & Admin** > **Service accounts**: delete «pca31-reader». **Roles**: delete «PCA31 auditor».',
         shell: `gcloud storage rm --recursive gs://$BUCKET
 gcloud kms keys versions destroy 1 --key=pca31-key --keyring=pca31-ring --location=us-central1
+gcloud projects remove-iam-policy-binding $PROJECT_ID \\
+  --member=serviceAccount:$SA --role=roles/storage.objectViewer --all
 gcloud iam service-accounts delete $SA --quiet
 gcloud iam roles delete pca31_auditor --project=$PROJECT_ID --quiet`,
         see: '**Key Management** > «pca31-key» shows version 1 as **Scheduled for destruction**.',

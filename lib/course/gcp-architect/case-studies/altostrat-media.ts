@@ -276,5 +276,73 @@ export const study: CaseStudy = {
       answers: [0],
       why: 'Managed and prebuilt services cut operations work and scale with demand, and tracking SLOs and spend makes reliability and cost visible.',
     },
+    {
+      station: 'network-storage-compute',
+      prompt:
+        'Altostrat transcodes long documentaries with Cloud Run functions when files land in Cloud Storage. Two-hour films now fail because the work runs past the function’s time limit, and the team wants less code to maintain. What should it use?',
+      options: [
+        'The Transcoder API, started by an Eventarc trigger when a file lands',
+        'A larger memory setting on the same function',
+        'A VM that polls the bucket every minute',
+        'A GKE Standard cluster with a custom FFmpeg operator',
+      ],
+      answers: [0],
+      why: 'The Transcoder API is a managed service for long media jobs, so the team stops maintaining transcoding code, and Eventarc starts it on each upload. More memory does not lift the time limit.',
+    },
+    {
+      station: 'security-design',
+      prompt:
+        'Altostrat staff sign in with Google Identity, but partner editors use their own third-party identity provider. Editors need the console and APIs for one project only, and Altostrat does not want to copy their accounts. What fits?',
+      options: [
+        'Workforce Identity Federation for the partner provider, with roles granted to the federated editors’ group on that project',
+        'Create Cloud Identity accounts for each editor and sync them by hand',
+        'Share one Google account among the editors',
+        'Give the editors a service account key',
+      ],
+      answers: [0],
+      why: 'Workforce Identity Federation lets users of an external provider use Google Cloud with no account copies, and the grant stays on one project. Shared accounts and keys remove accountability.',
+    },
+    {
+      station: 'prebuilt-ai',
+      prompt:
+        'Altostrat wants to replace the model behind its content assistant with a newer one, but executives require evidence that answers stay accurate and safe. What should the team do? Choose two.',
+      options: [
+        'Run a fixed evaluation set on both models with the Gen AI evaluation service and compare groundedness and safety',
+        'Roll out to a small share of users first and watch feedback and quality metrics before full rollout',
+        'Switch all users at once because newer models are always better',
+        'Fine-tune the old model instead',
+        'Remove the safety filters to make answers more complete',
+      ],
+      answers: [0, 1],
+      why: 'Offline evaluation compares the models on the same prompts, and a gradual rollout checks real use with a small blast radius. Switching blindly gives no evidence, and removing filters breaks the safety need.',
+    },
+    {
+      station: 'business-processes',
+      prompt:
+        'Altostrat runs many teams’ workloads on shared GKE clusters, and finance cannot tell which team spends what. What should it set up? Choose two.',
+      options: [
+        'GKE cost allocation, so namespace and label costs appear in the billing export',
+        'Detailed billing export to BigQuery with dashboards per team (showback)',
+        'One cluster per developer',
+        'A monthly email asking teams to guess their share',
+        'A budget that stops the clusters when reached',
+      ],
+      answers: [0, 1],
+      why: 'GKE cost allocation splits shared cluster costs by namespace and label, and the billing export makes them visible per team. Budgets alert rather than stop, and a cluster per developer wastes money.',
+    },
+    {
+      station: 'release-management',
+      prompt:
+        'Altostrat wants only images built by its pipeline and scanned for vulnerabilities to run on its clusters on premises and in the cloud, released the same way to every cluster. What should it use? Choose two.',
+      options: [
+        'Binary Authorization with attestations from the build and the scan',
+        'Cloud Deploy delivery pipelines that promote the same release to each target cluster',
+        'kubectl apply from each developer’s laptop',
+        'A wiki page listing approved image tags',
+        'A different pipeline tool for each cluster',
+      ],
+      answers: [0, 1],
+      why: 'Binary Authorization enforces which images may run, and Cloud Deploy promotes one release through all targets with approvals and rollback. Laptop deploys and wiki lists enforce nothing.',
+    },
   ],
 };

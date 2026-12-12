@@ -4,7 +4,7 @@ import { CourseJoin } from '@/components/course/CourseJoin';
 import { GcpDashboard } from '@/components/gcp/GcpDashboard';
 import { AppShell } from '@/components/layout/AppShell';
 import { getCourse } from '@/lib/course/courses';
-import { CASE_QUESTIONS, CASE_XP, caseProgress, PCA } from '@/lib/course/gcp-architect/catalog';
+import { CASE_POOL_SIZE, CASE_XP, caseProgress, PCA } from '@/lib/course/gcp-architect/catalog';
 import { requirePcaLearner } from '@/services/learner.service';
 
 /**
@@ -33,7 +33,7 @@ export default async function GcpArchitectCoursePage() {
       {joined ? (
         <GcpDashboard
           course={PCA}
-          questionCount={PCA.questions.length + cases.total * CASE_QUESTIONS}
+          questionCount={PCA.questions.length + CASE_POOL_SIZE}
           name={name}
           progress={progress}
           summary={summary}

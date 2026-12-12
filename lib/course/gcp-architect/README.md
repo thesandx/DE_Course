@@ -22,6 +22,16 @@ The syllabus follows Google's official exam guide for the Professional Cloud Arc
 
 Product names follow the names that Google uses in December 2026. For example, Vertex AI is now Gemini Enterprise Agent Platform. When a product has a new name, the text gives the new name and the old name once.
 
+## Coverage check
+
+In December 2026 the course was checked against a third-party bank of 100 practice questions. Each question was mapped to the station text that answers it. The gaps were filled with original text, not with the bank's questions. The main additions were:
+
+- Three new concepts: identity federation and privileged access (3.1), grounding, evaluation and responsible AI (2.5), and policy as code (6.5).
+- Deeper text in every station, such as PSC for SaaS producers, GKE Autopilot limits, licence mobility, Calendar mode, immutable backups, client-side encryption, de-identification, DR evidence and tenant quotas.
+- 126 more bank questions, about a third of them "choose two" or "choose three", and five more questions for each case study.
+
+When you add content for a gap, add a station concept first. Then add bank questions that test the decision, a flashcard and a sprint round.
+
 ## Files
 
 | File                     | What it holds                                                                    |
@@ -46,7 +56,7 @@ The pages are in `app/gcp-architect/`. The two case-study screens are in [`compo
 
 1. Follow the rules for content in [`lib/course/gcp/README.md`](../gcp/README.md#rules-for-content).
 2. A station slug must be unique across both metro courses. The lab download route finds a lab by its station slug alone.
-3. Each line has at least 10 bank questions. Each case study has exactly 10 drill questions.
+3. Each line has at least 10 bank questions. Each case study has a pool of 15 drill questions. A drill draws 10 of them at random.
 4. A question tests a decision, not a fact to recall. Give a short scenario, then ask for the best design, the first step or the most cost-effective option.
 5. Do not write backticks or `${` in content. Use the inline markers («code», **bold**).
 6. Run `pnpm test lib/course/gcp-architect`. The tests check the slugs, the answer indexes, the counts, the text, the diagrams and the labs.
@@ -59,11 +69,11 @@ The item ids and XP of stations, boss rounds, cards, sprints, the mock exam and 
 | ---------------- | ------------- | --- |
 | Case-study drill | `case:<slug>` | 75  |
 
-A case-study drill has 10 questions and passes at 70%. It is open from the start. It counts toward the total XP and the rank, but not toward exam readiness.
+A case-study drill draws 10 questions from its pool of 15 and passes at 70%. It is open from the start. It counts toward the total XP and the rank, but not toward exam readiness.
 
 ## Game rules
 
-- The ranks go from Cloud trainee (0 XP) to Exam-ready (2,400 XP). The stations, the boss rounds, the case-study drills and the mock exam give about 2,440 XP. The flashcards, the sprints and the 22 labs give more XP as a bonus.
+- The ranks go from Cloud trainee (0 XP) to Exam-ready (2,400 XP). The stations, the boss rounds, the case-study drills and the mock exam give about 2,630 XP. The flashcards, the sprints and the 22 labs give more XP as a bonus.
 - The mock exam draws 50 questions. 76% of them come from the six lines, split by the exam weight of each section. 24% come from two case studies, which the page picks at random on each attempt. The real exam also shows two of the four case studies.
 
 ## Hands-on labs
