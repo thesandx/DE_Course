@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 
 import { Icon } from '@/components/layout/Icon';
@@ -51,6 +52,7 @@ const LISTEN_FOR: readonly string[] = [
   'An "um" or "uh" between ideas.',
   'Sentences that end strong, not trailing off.',
   'Your pace in the first twenty seconds.',
+  'One clear change of voice at your key point.',
 ];
 
 /** Where the take's transcript came from, in the learner's words. */
@@ -61,12 +63,22 @@ const SOURCE_TEXT: Readonly<Record<TranscriptSource, string>> = {
 };
 
 const WATCH_FOR: readonly string[] = [
-  'Eyes on the lens, not on the screen.',
-  'Hands open and in the frame.',
-  'Shoulders and feet still.',
-  'A smile at the start and at the end.',
-  'A pause where an "um" wanted to be.',
+  'Base: weight on both feet, or forearms on the desk.',
+  'Eyes: on the lens for the key point, not on your own face.',
+  'Hands: open, in the frame, still between gestures.',
+  'Face: a real smile at the start and at the end.',
+  'Stillness: head still on the key point, no rocking.',
 ];
+
+/** The lesson that teaches each checklist. A test checks that both lessons exist. */
+const WATCH_LESSON: ChecklistLesson = {
+  href: '/spotlight/acts/keynote/body-language',
+  title: 'Body language the camera sees',
+};
+const LISTEN_LESSON: ChecklistLesson = {
+  href: '/spotlight/acts/voice/four-voices',
+  title: 'Four voices',
+};
 
 /** Plays a recording that is still in the page's memory. */
 function LocalVideo({ blob }: { blob: Blob }) {
@@ -143,7 +155,20 @@ function UploadLine({
 }
 
 /** A checklist beside the player: what to watch or listen for. */
-function Checklist({ title, items }: { title: string; items: readonly string[] }) {
+interface ChecklistLesson {
+  href: string;
+  title: string;
+}
+
+function Checklist({
+  title,
+  items,
+  lesson,
+}: {
+  title: string;
+  items: readonly string[];
+  lesson: ChecklistLesson;
+}) {
   return (
     <div className="bg-sunken rounded-input flex flex-col gap-2 p-4 md:col-span-2">
       <p className="eyebrow text-ink-soft">{title}</p>
@@ -155,6 +180,12 @@ function Checklist({ title, items }: { title: string; items: readonly string[] }
           </li>
         ))}
       </ul>
+      <Link
+        href={lesson.href}
+        className="text-small text-brand-deep mt-1 inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4"
+      >
+        Lesson: {lesson.title}
+      </Link>
     </div>
   );
 }
@@ -252,7 +283,7 @@ export function TakeView({
               )}
             </div>
           </div>
-          <Checklist title="Watch yourself for" items={WATCH_FOR} />
+          <Checklist title="Watch it with the sound off" items={WATCH_FOR} lesson={WATCH_LESSON} />
         </div>
       )}
 
@@ -295,7 +326,7 @@ export function TakeView({
               )}
             </div>
           </div>
-          <Checklist title="Listen for" items={LISTEN_FOR} />
+          <Checklist title="Listen for" items={LISTEN_FOR} lesson={LISTEN_LESSON} />
         </div>
       )}
       <UploadLine state={media.audio} what="recording" onRetry={onRetryAudio} />

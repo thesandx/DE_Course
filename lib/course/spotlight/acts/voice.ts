@@ -243,6 +243,132 @@ export const act: SpotlightAct = {
         },
       ],
     },
+    {
+      slug: 'four-voices',
+      title: 'Four voices: volume, pitch and tone on purpose',
+      pain: "Your update, your story and your ask all sound the same: same volume, same pitch, same speed. The room can't hear which part matters, so the ask at the end gets the same attention as the agenda slide.",
+      fix: 'So you choose a **voice for the moment**: **Explain** (even and clear), **Decide** (lower, slower, falling), **Rally** (louder, wider, more energy) and **Connect** (softer and warmer). They are four settings of the same four dials: volume, pitch, pace and tone.',
+      body: `
+        The first lessons of this act made you easy to understand. This one makes the **meaning of each moment** easy to hear. Your voice has four dials:
+
+        | Dial | Turn it up for | Turn it down for |
+        |---|---|---|
+        | Volume | The headline, a call to action | A key number, a personal story, a secret |
+        | Pitch | Energy, a question, a list that goes on | A decision, a final point: end low |
+        | Pace | Excitement, an easy list | A key point, a number, a hard truth |
+        | Tone | A smile you can hear: warm and open | Neutral: facts, risk, bad news |
+
+        ### Four voices for four moments
+
+        | Voice | When | How it sounds |
+        |---|---|---|
+        | **Explain** | A design review, a demo, a walk-through | Even volume, natural pitch, a pause after each new term |
+        | **Decide** | The ask, a decision, pushback, bad news | Lower, slower, every sentence falls at the end, then silence |
+        | **Rally** | A launch, a vision, the opening and the close | Louder, a wider pitch range, a little faster, then a sudden stop |
+        | **Connect** | A story, a 1:1, thanking the team, a guest | Softer, closer, a smile you can hear |
+
+        Most of a tech talk is **Explain**. Switch on purpose where it matters: **Rally** to open and close, **Connect** for the story, **Decide** for the ask.
+
+        ### Volume: three levels
+
+        - **Room level**: the back row hears you without effort. On a call, a little louder than feels natural.
+        - **Stage level**: one step up, for the headline and the call to action.
+        - **Lean-in level**: one step **down**, for the one line you want remembered. A quieter line makes people lean in. A shouted line makes them lean back.
+
+        > [!remember]
+        > Change one dial at a time. The ear notices a clear change, not a big one.
+      `,
+      note: '**Where the popular story is off.** "A leader has a deep voice." In a 2012 study, Klofstad, Anderson and Peters found that listeners preferred lower-pitched recordings of one sentence for leadership. That is a lab result about pitch, not a reason to push your whole voice down. Keep your natural pitch, and let it fall at the end of a decision.',
+      bridge: [
+        ['One voice for the whole talk', 'A voice chosen for each moment'],
+        [
+          'Louder to sound confident',
+          'Lower and slower to sound sure; softer to make them lean in',
+        ],
+        ['The ask goes up at the end, like a question', 'The ask falls at the end, then silence'],
+      ],
+      files: [
+        {
+          name: 'voice_map.txt',
+          text: 'Voice map for my signature talk\nOpening: ____ (Rally)\nContext and tech: ____ (Explain)\nStory: ____ (Connect)\nThe ask: ____ (Decide)\nClose: ____ (Rally)',
+        },
+      ],
+      lab: [
+        {
+          text: 'Say one line in all four voices. Record it and listen back.',
+          script:
+            'Explain:  We moved the reports / to six a.m. //\nDecide:   We moved the reports / to six a.m. //\nRally:    We moved the reports / to SIX a.m. //\nConnect:  We moved the reports / to six a.m. //',
+          result:
+            'Four different messages from the same seven words. If two sound the same, make a clearer change on one dial.',
+          record: true,
+        },
+        {
+          text: 'Volume ladder: say the three lines at three levels: room, stage, then lean-in.',
+          script:
+            'Room:     This quarter, / we cut the cloud bill. //\nStage:    This is the result. //\nLean-in:  Forty percent. // Every month. //',
+          result: 'The quiet line is the one people remember.',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'Decide.',
+          predict: {
+            prompt: 'You ask the VP for two more engineers. Which voice do you use for the ask?',
+            options: [
+              'Decide: lower, slower, falling at the end, then stop',
+              'Rally: louder and faster, to show energy',
+              'Connect: soft and warm, so it feels friendly',
+              'Explain: even, like the rest of the update',
+            ],
+            answers: [0],
+            why: "An ask is a decision you want them to make. A steady, falling voice sounds sure. A rising or rushed one invites 'let's discuss it later'.",
+          },
+        },
+        {
+          text: 'Break it: say the ask with your pitch going up at the end, like a question. Then say it falling, and stop.',
+          script:
+            'So we need / two more engineers / by March? ↗\nSo we need / two more engineers / by March. ↘ //',
+          result:
+            'The rising version asks for permission. The falling version asks for a decision.',
+          breakIt: true,
+        },
+        {
+          text: 'Fill in the voice map above for your signature talk. Record it in the [Mic Lab](/spotlight/studio/mic) and listen for each switch.',
+          result: 'At least three switches you can hear: Rally, Connect and Decide.',
+          record: true,
+        },
+        {
+          text: 'At work: in your next standup or review, use the Decide voice for one sentence, your ask or your decision.',
+          result: 'Notice whether people answer the ask at once.',
+          realWorld: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt: 'You want the room to remember one number. What do you do with your volume?',
+          options: [
+            'Drop it one level and slow down on the number',
+            'Shout the number',
+            'Keep it the same as everything else',
+            'Speed up so the number sounds exciting',
+          ],
+          answers: [0],
+          why: 'A quieter, slower line stands out against the rest, and people lean in to hear it.',
+        },
+        {
+          type: 'choice',
+          prompt: 'Which part of a talk usually needs the Connect voice?',
+          options: [
+            'The personal story',
+            'The architecture diagram',
+            'The budget ask',
+            'The agenda',
+          ],
+          answers: [0],
+          why: 'A story lands when it sounds like you are talking to one friend: softer, warmer and closer.',
+        },
+      ],
+    },
   ],
   mission: {
     title: 'Voice check',
@@ -253,11 +379,12 @@ export const act: SpotlightAct = {
       'Shadow ten lines in the Shadowing Studio with at least 85% match',
       'Record your signature talk at 120–145 words per minute',
       'Do the v/w drill every day for a week',
+      'Record your signature talk with a voice map: Rally, Explain, Connect, Decide',
     ],
     hint: 'If the Mic Lab shows more than 150 wpm, add a // after each key point and try again.',
     solution:
       "Sample marked script\nI'm ARJUN. / I build DATA pipelines. //\nThe BIGGEST one / moves FIFTY million rows / every NIGHT. //\nLast year, / it FAILED / twice a WEEK. //\nToday, / it hasn't missed a morning / in TWO years. //\nMic Lab: 168 → 134 wpm",
   },
   cooldown:
-    'Act 2 cool-down\nMy speed now: ___ wpm (baseline ___)\nThree words whose stress I fixed: ___\nv/w words that are still hard: ___',
+    'Act 2 cool-down\nMy speed now: ___ wpm (baseline ___)\nThree words whose stress I fixed: ___\nv/w words that are still hard: ___\nMy hardest voice to switch into: ___',
 };

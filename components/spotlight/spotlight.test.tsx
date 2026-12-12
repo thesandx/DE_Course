@@ -84,7 +84,7 @@ describe('ActCard and ActRoute', () => {
   it('opens the stage drill once every lesson is done', () => {
     const voice = act('voice');
     const { rerender } = render(<ActRoute act={voice} done={{}} nextSlug="pace-and-pause" />);
-    expect(screen.getByText(/3 lessons to unlock/)).toBeInTheDocument();
+    expect(screen.getByText(/4 lessons to unlock/)).toBeInTheDocument();
     const done = Object.fromEntries(
       voice.lessons.map((lesson) => [lessonId('voice', lesson.slug), TODAY]),
     );
@@ -258,6 +258,30 @@ describe('the studio rooms', () => {
     expect(screen.getByText(/Live transcript from the browser/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Make the transcript from the recording' }));
     expect(props.onTranscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks a video take for the five body signals, with the lesson that teaches them', () => {
+    const take = { ...viewProps().take, video: { type: 'video/webm' as const, bytes: 2_000_000 } };
+    render(<TakeView {...viewProps({ take })} />);
+    expect(screen.getByText('Watch it with the sound off')).toBeInTheDocument();
+    for (const signal of ['Base', 'Eyes', 'Hands', 'Face', 'Stillness']) {
+      expect(screen.getByText(new RegExp(`^${signal}: `))).toBeInTheDocument();
+    }
+    expect(screen.getByRole('link', { name: /Body language the camera sees/ })).toHaveAttribute(
+      'href',
+      '/spotlight/acts/keynote/body-language',
+    );
+    expect(screen.queryByText('Listen for')).toBeNull();
+  });
+
+  it('links the listening checklist to the four voices lesson, and both lessons exist', () => {
+    render(<TakeView {...viewProps()} />);
+    expect(screen.getByRole('link', { name: /Four voices/ })).toHaveAttribute(
+      'href',
+      '/spotlight/acts/voice/four-voices',
+    );
+    expect(getLesson('voice', 'four-voices')).toBeDefined();
+    expect(getLesson('keynote', 'body-language')).toBeDefined();
   });
 
   it('shows the transcript at work, then where a finished one came from', () => {

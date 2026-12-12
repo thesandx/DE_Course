@@ -77,6 +77,8 @@ Each take also keeps its sound, in `take-audio/`. A take without video plays it 
 
 With **Clean voice** on (the default), the sound goes through a high-pass filter and the GTCRN noise model on the device before the recorders. The model's two files come from jsDelivr at a pinned version, and the page checks their SHA-256 digests in `studio/clean-voice.ts` before it runs them. If the model cannot start, the take records the plain mic. See [ADR-0024](../../../docs/adr/0024-clean-mic-lab-sound-on-the-device.md).
 
+A take shows a checklist beside its player. A video take shows the five body signals of the keynote lesson `body-language`: base, eyes, hands, face and stillness. A take without video shows what to listen for, with a link to the voice lesson `four-voices`. `TakeView.tsx` holds both lists. If you rename one of these lessons, change its link there too. A test checks that both lessons exist.
+
 ## Rules for content
 
 1. Every lesson has at least one check and at least one practice step. A check is `choice`, `match` or `order`, as in the GCP course.
