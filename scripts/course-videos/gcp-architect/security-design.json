@@ -128,6 +128,61 @@
       ]
     },
     {
+      "title": "People and admin access",
+      "check": {
+        "prompt": "Someone leaves and is disabled in Active Directory. How does their cloud access end at once?",
+        "options": [
+          "Single sign-on through your directory",
+          "Remove their IAM bindings by hand",
+          "Rotate their keys"
+        ],
+        "answer": 0,
+        "why": "Every sign-in goes to your directory, so a disabled account cannot sign in."
+      },
+      "beats": [
+        {
+          "say": "Active Directory stays the source of truth. Directory Sync copies users and groups to Cloud Identity.",
+          "device": "card",
+          "label": "Directory",
+          "head": "Your directory leads",
+          "headmark": "directory",
+          "headmark_at": "Directory"
+        },
+        {
+          "say": "With single sign-on, passwords stay in your directory. Disable a person there, and the next sign-in fails.",
+          "device": "card",
+          "label": "Single sign-on",
+          "head": "Passwords stay at home",
+          "headmark": "Passwords",
+          "headmark_at": "passwords"
+        },
+        {
+          "say": "Workforce Identity Federation lets outside users in, with no Google account at all.",
+          "device": "card",
+          "label": "Federation",
+          "head": "No Google account needed",
+          "headmark": "No Google account",
+          "headmark_at": "Google"
+        },
+        {
+          "say": "Need an admin role for two hours? Privileged Access Manager grants it after approval, then it ends.",
+          "device": "card",
+          "label": "Privileged access",
+          "head": "Admin that ends by itself",
+          "headmark": "ends",
+          "headmark_at": "ends"
+        },
+        {
+          "say": "For emergencies, keep two break-glass accounts with security keys, and alert on every sign-in.",
+          "device": "card",
+          "label": "Emergency",
+          "head": "Break-glass accounts",
+          "headmark": "Break-glass",
+          "headmark_at": "emergencies"
+        }
+      ]
+    },
+    {
       "title": "Recap",
       "beats": [
         {
@@ -136,11 +191,11 @@
           "text": "Recap: what to remember"
         },
         {
-          "say": "Least privilege, no keys. Pick the key option by the rule. Perimeters and attested images.",
+          "say": "Least privilege, no keys. Pick the key by the rule. Perimeters. People sign in through your directory.",
           "device": "list",
           "label": "Station 3.1",
-          "items": ["Least privilege", "Key by the rule", "Perimeters"],
-          "items_at": ["privilege", "key", "Perimeters"]
+          "items": ["Least privilege", "Key by the rule", "Perimeters", "Sign in through AD"],
+          "items_at": ["privilege", "key", "Perimeters", "directory"]
         },
         {
           "say": "Try the checkpoints below.",

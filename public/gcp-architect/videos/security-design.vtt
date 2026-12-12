@@ -61,21 +61,61 @@ The trap: using IAM alone to stop data theft.
 IAM checks who, not where data goes.
 
 16
-00:00:59.640 --> 00:01:00.880
-Recap.
+00:00:59.640 --> 00:01:02.308
+Active Directory stays the source of truth.
 
 17
-00:01:00.900 --> 00:01:02.630
-Least privilege, no keys.
+00:01:02.328 --> 00:01:06.430
+Directory Sync copies users and groups to Cloud Identity.
 
 18
-00:01:02.650 --> 00:01:04.443
-Pick the key option by the rule.
+00:01:06.450 --> 00:01:09.642
+With single sign-on, passwords stay in your directory.
 
 19
-00:01:04.463 --> 00:01:06.915
-Perimeters and attested images.
+00:01:09.662 --> 00:01:13.015
+Disable a person there, and the next sign-in fails.
 
 20
-00:01:06.935 --> 00:01:09.785
+00:01:13.035 --> 00:01:18.550
+Workforce Identity Federation lets outside users in, with no Google account at all.
+
+21
+00:01:18.570 --> 00:01:20.813
+Need an admin role for two hours?
+
+22
+00:01:20.833 --> 00:01:25.160
+Privileged Access Manager grants it after approval, then it ends.
+
+23
+00:01:25.180 --> 00:01:28.985
+For emergencies, keep two break-glass accounts with security keys,
+
+24
+00:01:29.005 --> 00:01:31.660
+and alert on every sign-in.
+
+25
+00:01:31.680 --> 00:01:32.920
+Recap.
+
+26
+00:01:32.940 --> 00:01:34.620
+Least privilege, no keys.
+
+27
+00:01:34.640 --> 00:01:35.995
+Pick the key by the rule.
+
+28
+00:01:36.015 --> 00:01:36.920
+Perimeters.
+
+29
+00:01:36.940 --> 00:01:39.405
+People sign in through your directory.
+
+30
+00:01:39.425 --> 00:01:42.275
 Try the checkpoints below.

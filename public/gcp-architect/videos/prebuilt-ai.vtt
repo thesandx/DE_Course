@@ -61,21 +61,57 @@ Model Garden holds Google, partner and open models.
 To adapt a model: prompt first, then ground it, then tune it.
 
 16
-00:00:44.195 --> 00:00:45.435
-Recap.
+00:00:44.195 --> 00:00:46.262
+Ground every answer in sources:
 
 17
-00:00:45.455 --> 00:00:47.147
-API by data type.
+00:00:46.282 --> 00:00:49.910
+Google Search for public facts, or your own documents.
 
 18
-00:00:47.167 --> 00:00:48.748
-Gemini Enterprise for staff.
+00:00:49.930 --> 00:00:53.485
+With function calling, the model asks your code to run a query,
 
 19
-00:00:48.768 --> 00:00:51.045
-Prompt, ground, then tune.
+00:00:53.505 --> 00:00:55.595
+and answers from the result.
 
 20
-00:00:51.065 --> 00:00:53.915
+00:00:55.615 --> 00:01:00.980
+Keep a fixed evaluation set, and run it on every prompt, model or data change.
+
+21
+00:01:01.000 --> 00:01:02.380
+Store the model version,
+
+22
+00:01:02.400 --> 00:01:06.990
+the scores and the reason for each decision, so reviewers can see why.
+
+23
+00:01:07.010 --> 00:01:12.315
+The trap: launching because the demo looked good, with no evaluation set.
+
+24
+00:01:12.335 --> 00:01:13.575
+Recap.
+
+25
+00:01:13.595 --> 00:01:15.337
+API by data type.
+
+26
+00:01:15.357 --> 00:01:17.037
+Gemini Enterprise for staff.
+
+27
+00:01:17.057 --> 00:01:18.912
+Prompt, ground, then tune.
+
+28
+00:01:18.932 --> 00:01:21.035
+Evaluate every change.
+
+29
+00:01:21.055 --> 00:01:23.905
 Try the checkpoints below.

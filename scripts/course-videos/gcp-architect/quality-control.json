@@ -104,6 +104,60 @@
       ]
     },
     {
+      "title": "Policy as code",
+      "check": {
+        "prompt": "A firewall rule was opened by hand in the console. What finds it?",
+        "options": [
+          "Continuous drift detection",
+          "A check in the build pipeline",
+          "A bigger quarterly sample"
+        ],
+        "answer": 0,
+        "why": "Drift checks compare the live estate with the code. A pipeline check never sees a console change."
+      },
+      "beats": [
+        {
+          "say": "Policy as code has four layers. Prevent. Check. Detect. Correct.",
+          "device": "list",
+          "label": "Policy as code",
+          "items": ["Prevent at the API", "Check in the pipeline", "Detect drift", "Correct it"],
+          "items_at": ["Prevent", "Check", "Detect", "Correct"]
+        },
+        {
+          "say": "Organization Policy blocks a bad change at the API, even one made in the console.",
+          "device": "card",
+          "label": "Prevent",
+          "head": "Block it at the API",
+          "headmark": "API",
+          "headmark_at": "API"
+        },
+        {
+          "say": "No built-in rule fits? Write a custom constraint. Try it in dry run, then enforce it.",
+          "device": "card",
+          "label": "Custom",
+          "head": "Custom constraints",
+          "headmark": "Custom",
+          "headmark_at": "custom"
+        },
+        {
+          "say": "Drift is when the live estate no longer matches the code. A scheduled plan finds it.",
+          "device": "card",
+          "label": "Drift",
+          "head": "Live no longer matches code",
+          "headmark": "matches",
+          "headmark_at": "matches"
+        },
+        {
+          "say": "The trap: bigger audit samples. Prevent with policy, and check all the time.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "Bigger audit samples",
+          "mark": "Bigger",
+          "mark_at": "bigger"
+        }
+      ]
+    },
+    {
       "title": "Recap",
       "beats": [
         {
@@ -112,11 +166,11 @@
           "text": "Recap: what to remember"
         },
         {
-          "say": "Gates in order. Never skip one. Measure outcomes like change failure rate.",
+          "say": "Gates in order. Never skip one. Measure outcomes. Enforce policy as code.",
           "device": "list",
           "label": "Station 6.5",
-          "items": ["Gates in order", "Never skip", "Measure outcomes"],
-          "items_at": ["Gates", "skip", "outcomes"]
+          "items": ["Gates in order", "Never skip", "Measure outcomes", "Policy as code"],
+          "items_at": ["Gates", "skip", "outcomes", "policy"]
         },
         {
           "say": "Try the checkpoints below.",
