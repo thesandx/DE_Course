@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { PracticeScreen } from '@/components/gcp/screens/PracticeScreen';
-import { CASE_QUESTIONS, CASE_XP, caseProgress, PCA } from '@/lib/course/gcp-architect/catalog';
+import { CASE_POOL_SIZE, CASE_XP, caseProgress, PCA } from '@/lib/course/gcp-architect/catalog';
 import { requirePcaLearner } from '@/services/learner.service';
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default async function PcaPracticePage() {
       shell={shell}
       progress={progress}
       summary={summary}
-      questionCount={PCA.questions.length + cases.total * CASE_QUESTIONS}
+      questionCount={PCA.questions.length + CASE_POOL_SIZE}
       extraDrills={[
         {
           href: '/gcp-architect/case-studies',

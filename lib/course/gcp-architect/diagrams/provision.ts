@@ -681,5 +681,72 @@ export const DIAGRAMS: Readonly<Record<string, readonly GcpDiagram[]>> = {
       caption:
         'Improve results in this order: better prompts, then grounding with your data, then tuning. Tuning first is an exam trap.',
     },
+    {
+      concept: 4,
+      kind: 'hub',
+      title: 'What surrounds a model in production',
+      scenario:
+        'A retailer’s shopping assistant must answer from the real catalogue and live stock, refuse unsafe requests, prove each new model is better before switching, and let reviewers see why it said what it said.',
+      center: {
+        icon: 'vertex-ai',
+        label: 'Gemini agent',
+        note: 'A model with instructions, tools and memory, on Agent Runtime.',
+        tone: 'brand',
+      },
+      spokes: [
+        {
+          n: 1,
+          icon: 'search',
+          label: 'Grounding',
+          note: 'Vertex AI Search, RAG Engine or Google Search, with citations.',
+          tone: 'sky',
+        },
+        {
+          n: 2,
+          icon: 'bigquery',
+          label: 'Tools',
+          note: 'Function calls to a read-only BigQuery view or an API.',
+          tone: 'teal',
+        },
+        {
+          n: 3,
+          icon: 'shield',
+          label: 'Model Armor',
+          note: 'Screens prompts and answers for injection, harm and data leaks.',
+          tone: 'hard',
+        },
+        {
+          n: 4,
+          icon: 'chart',
+          label: 'Evaluation',
+          note: 'A fixed set, scored by the Gen AI evaluation service.',
+          tone: 'gold',
+        },
+        {
+          n: 5,
+          icon: 'logging',
+          label: 'Decision log',
+          note: 'Scores, reason and model version per answer.',
+          tone: 'iris',
+        },
+        {
+          n: 6,
+          icon: 'users',
+          label: 'Human review',
+          note: 'Low-confidence and sampled answers.',
+          tone: 'easy',
+        },
+      ],
+      walk: [
+        'Grounding gives the model your documents or search results, so answers cite real sources.',
+        'Tools fetch live numbers, such as stock levels, under a service account that can read only what the tool needs.',
+        'Model Armor checks what goes in and what comes out.',
+        'Before any switch, run the same evaluation set on the old and the new model and compare the scores.',
+        'Store each decision with its inputs, reason and versions in BigQuery and Cloud Logging, so it can be explained and reproduced.',
+        'People review the cases the system is unsure about, plus a random sample.',
+      ],
+      caption:
+        'Prompt design and grounding come before tuning. Evaluation and the decision log turn a demo into a system you can audit.',
+    },
   ],
 };

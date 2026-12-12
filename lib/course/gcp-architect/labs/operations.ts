@@ -469,19 +469,22 @@ done`,
   },
   {
     station: 'quality-control',
-    title: 'Gate an image on its tests, and measure delivery',
+    title: 'Gate an image on its tests, measure delivery, and catch drift',
     scenario:
-      'A health app must never ship an untested image, and leaders want proof that delivery is getting better. You build a pipeline where a failing test stops the image from being built, then compute the four DORA measures from a deployment log.',
-    minutes: 35,
+      'A health app must never ship an untested image, and leaders want proof that delivery is getting better. You build a pipeline where a failing test stops the image from being built, compute the four DORA measures from a deployment log, and catch a firewall rule that breaks policy.',
+    minutes: 45,
     apis: [
       'cloudbuild.googleapis.com',
       'artifactregistry.googleapis.com',
       'bigquery.googleapis.com',
+      'compute.googleapis.com',
+      'cloudasset.googleapis.com',
     ],
     creates: [
       'Artifact Registry repository «pca65-repo»',
       'Builds from the folder «pca65»',
       'BigQuery dataset «pca65» with table «deployments»',
+      'Firewall rule «pca65-debug-ssh», deleted in the same step',
     ],
     cost: 'Free in practice: two short builds inside the Cloud Build free tier and a small image.',
     freeTier: [
@@ -598,6 +601,18 @@ FROM pca65.deployments;`,
         check:
           'About 5 deploys a week, a median lead time of a few hours, a change failure rate of 20%, and about 35 minutes to restore. The second week has shorter lead times than the first: smaller changes.',
         see: 'The query results in **BigQuery** > **Studio** show the four measures in one row.',
+      },
+      {
+        title: 'Find a rule that breaks policy, then remove it',
+        body: 'A rule opened "for a quick debug" and never closed is drift. Organisation policies and firewall policies prevent it; continuous checks find what slips through. Here you make the drift on purpose, find it the way a scheduled check would, and fix it.',
+        concepts: [3],
+        console:
+          '1. **VPC network** > **Firewall** > **Create firewall rule**: «pca65-debug-ssh», network «default», ingress, source «0.0.0.0/0», TCP 22. Create.\n2. **IAM & Admin** > **Asset Inventory** > **Resource** tab: filter the type «compute.Firewall» to see every rule and when it last changed.\n3. Back in **Firewall**, delete «pca65-debug-ssh».',
+        shell:
+          'gcloud compute firewall-rules create pca65-debug-ssh --network=default \\\n  --allow=tcp:22 --source-ranges=0.0.0.0/0 --description="Opened by hand to debug"\ngcloud compute firewall-rules list \\\n  --filter="direction=INGRESS AND sourceRanges:0.0.0.0/0 AND disabled=false" \\\n  --format="table(name,sourceRanges.list(),allowed[].map().firewall_rule().list())"\ngcloud asset search-all-resources --scope=projects/$PROJECT_ID \\\n  --asset-types=compute.googleapis.com/Firewall --format="table(displayName,updateTime)"\ngcloud compute firewall-rules delete pca65-debug-ssh --quiet',
+        check:
+          'The list shows «pca65-debug-ssh», and in a new project also «default-allow-ssh»: the default network opens SSH to the internet too. In a real estate an organisation or firewall policy would refuse the rule, and a scheduled check would report any that slipped through.',
+        see: '**VPC network** > **Firewall** lists the rule until you delete it. **Asset Inventory** lists every firewall rule with its last change.',
       },
     ],
     cleanup: [

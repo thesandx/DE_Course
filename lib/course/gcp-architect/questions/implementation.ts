@@ -187,4 +187,159 @@ export const QUESTIONS: readonly BankQuestion[] = [
     answers: [0],
     why: 'Config Connector lets you manage Google Cloud resources as Kubernetes objects, so the GitOps flow covers them too.',
   },
+  // Deeper scenario questions, added after the 100-question review
+  {
+    station: 'programmatic-access',
+    prompt:
+      'A nightly job mirrors a 6 TB landing bucket with millions of objects into a curated bucket. Only changed objects should be copied, objects deleted at the source must disappear at the destination, and a failed run must resume without copying everything again. Which command fits?',
+    options: [
+      'gcloud storage rsync --recursive --delete-unmatched-destination-objects from the source to the destination',
+      'gcloud storage cp --recursive of the whole bucket every night',
+      'gcloud compute scp of each file through a VM',
+      'bq extract into BigQuery and back out',
+    ],
+    answers: [0],
+    why: 'rsync compares the two sides and copies only differences, in parallel, and the flag removes objects deleted at the source. A full copy each night wastes time and leaves stale files.',
+  },
+  {
+    station: 'programmatic-access',
+    prompt:
+      'A Java backend calls Cloud Storage, Pub/Sub and AI APIs at high volume. Under load it sees 429 and 503 errors, it retries at once and sometimes creates duplicate records, and a key file is baked into its image. What should you advise? Choose three.',
+    options: [
+      'Make writes idempotent with client-made keys or deduplication',
+      'Use the client libraries’ retries with exponential backoff and jitter for retryable codes',
+      'Use Application Default Credentials with an attached or federated identity, and remove the key file',
+      'Raise every quota to the maximum so throttling stops',
+      'Retry in another region to use a different quota',
+    ],
+    answers: [0, 1, 2],
+    why: 'Idempotency makes retries safe, backoff with jitter eases the pressure that causes 429s, and ADC removes the long-lived key. Bigger quotas only move the wall, and region hopping breaks data rules.',
+  },
+  {
+    station: 'programmatic-access',
+    prompt:
+      'A SaaS platform sends all calls to Vision, Translation and Gemini through one service account in one project. When two large tenants spike, every other tenant gets 429 errors, even with retries. What change isolates tenants?',
+    options: [
+      'Split tenants into projects by tier, each with its own service account and quota, and enforce per-tenant rate limits',
+      'Add longer retries with backoff',
+      'Ask for the largest quota on the shared project',
+      'Put Apigee quotas in front but keep one backend project',
+    ],
+    answers: [0],
+    why: 'Quotas are per project, so separate projects give the big tenants their own limits, and per-tenant limits stop one tenant using another’s share. Retries and a larger shared quota still let the spike starve others.',
+  },
+  {
+    station: 'programmatic-access',
+    prompt:
+      'Developers want to test Pub/Sub and Firestore code in CI with no cloud cost and no network access. What should they use?',
+    options: [
+      'The Pub/Sub and Firestore emulators, with the emulator host variables set in the test job',
+      'A shared test project used by every pipeline run',
+      'Mock objects for every API call written by hand',
+      'The production project with a test prefix',
+    ],
+    answers: [0],
+    why: 'The emulators run locally and the client libraries talk to them through the host variables. Shared or production projects cost money and risk side effects.',
+  },
+  {
+    station: 'programmatic-access',
+    prompt:
+      'A team keeps Terraform state on one engineer’s laptop, and two people applied conflicting changes last week. What should change?',
+    options: [
+      'Store the state in a versioned Cloud Storage backend with locking, and apply only from a pipeline',
+      'Email the state file after each change',
+      'Keep a copy of the state on every laptop',
+      'Stop using Terraform and use the console',
+    ],
+    answers: [0],
+    why: 'A shared, versioned remote backend with locking gives one source of truth and stops two applies at once. Applying from a pipeline adds review and a record.',
+  },
+  {
+    station: 'programmatic-access',
+    prompt:
+      'An app runs on Compute Engine, Cloud Run and a developer laptop, and must get credentials without code changes in each place. Which mechanism fits?',
+    options: [
+      'Application Default Credentials',
+      'A key file path set in each environment',
+      'A username and password in the code',
+      'An API key for every call',
+    ],
+    answers: [0],
+    why: 'ADC finds the attached service account on Google Cloud and the developer’s own login on a laptop, with no change to the code. Keys and passwords in code are the risk to remove.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'A company exposes APIs to 300 partners with free and paid tiers, needs a developer portal with self-service keys, and wants analytics per partner. Some back ends stay on-premises and the API traffic must be processed there. What should it use? Choose two.',
+    options: [
+      'Apigee with API products for each tier, developer apps and a portal',
+      'Apigee hybrid, so the runtime runs on-premises near those back ends',
+      'API Gateway with one key for all partners',
+      'Rate limits written into each microservice',
+      'A public load balancer with no API layer',
+    ],
+    answers: [0, 1],
+    why: 'Apigee provides products, keys, quotas, a portal and analytics, and Apigee hybrid runs the runtime where the back ends are. API Gateway lacks tiers, portals and monetisation.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'A team wants to test a new Cloud Run revision with smoke tests on its own URL before any user traffic reaches it, then shift traffic gradually. What should it do? Choose two.',
+    options: [
+      'Deploy the revision with no traffic and a tag, and run smoke tests on the tag URL',
+      'Move traffic in steps, such as 5%, 25% and 100%, watching errors and latency',
+      'Delete the previous revision as soon as the new one deploys',
+      'Deploy to a new service name and change DNS at once',
+      'Send all traffic to the new revision and roll back if users complain',
+    ],
+    answers: [0, 1],
+    why: 'Tags give a private URL for checks, and a gradual traffic split limits the blast radius. Keeping the old revision makes rollback a traffic change.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'A company expects ten times normal traffic at a product launch. Which load test plan is best?',
+    options: [
+      'A distributed test from several regions against a staging environment like production, ramping above the peak, after telling owners of shared dependencies and raising quotas',
+      'A single laptop running a script against production on launch day',
+      'Unit tests with more cases',
+      'Wait and watch the real launch',
+    ],
+    answers: [0],
+    why: 'A realistic, distributed test above the peak finds the first limit safely. One laptop cannot create the load, and testing in production on the day risks users.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'Developers want an AI helper in the Google Cloud console that explains errors on their resources, writes gcloud commands and suggests likely causes from logs and metrics. What should they use?',
+    options: [
+      'Gemini Cloud Assist',
+      'Cloud Shell alone',
+      'The Cloud Vision API',
+      'A partner model from Model Garden with no access to the project',
+    ],
+    answers: [0],
+    why: 'Gemini Cloud Assist works inside the console with context about your resources, and runs investigations from logs and metrics. Its output is reviewed before anyone applies it.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'A team needs an instant, complete rollback, with both versions ready at the same time. Which deployment strategy fits?',
+    options: ['Blue-green', 'Rolling update', 'Recreate', 'A/B test'],
+    answers: [0],
+    why: 'Blue-green keeps the old version running beside the new one, so rollback is a single traffic switch. A rolling update would need to roll every instance back.',
+  },
+  {
+    station: 'advising-teams',
+    prompt:
+      'A team is migrating a data warehouse from another vendor to BigQuery and has thousands of SQL scripts. What helps most with the scripts?',
+    options: [
+      'BigQuery Migration Service with batch SQL translation',
+      'Rewriting every script by hand',
+      'Running the old warehouse in a VM next to BigQuery',
+      'Database Migration Service',
+    ],
+    answers: [0],
+    why: 'The BigQuery Migration Service translates SQL dialects in batch and interactively. Database Migration Service moves operational databases, not warehouse SQL.',
+  },
 ];

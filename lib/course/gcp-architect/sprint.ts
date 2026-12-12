@@ -276,4 +276,135 @@ export const SPRINT: readonly SprintRound[] = [
     answer: 'Model Garden',
     distractors: ['Artifact Registry', 'Cloud Marketplace', 'BigQuery ML'],
   },
+  // Added after the 100-question review
+  {
+    scenario: 'Private SaaS from another organisation, no IP planning',
+    answer: 'PSC endpoint',
+    distractors: ['VPC Network Peering', 'HA VPN', 'Shared VPC'],
+  },
+  {
+    scenario: 'Privileged DaemonSet and Windows containers',
+    answer: 'GKE Standard',
+    distractors: ['GKE Autopilot', 'Cloud Run', 'App Engine flexible'],
+  },
+  {
+    scenario: 'Nightly batch split into 50 parallel pieces',
+    answer: 'Cloud Run jobs',
+    distractors: ['Cloud Run functions', 'App Engine standard', 'Memorystore'],
+  },
+  {
+    scenario: 'Transcode long videos when files land',
+    answer: 'Transcoder API',
+    distractors: ['Cloud Vision API', 'Video Intelligence API', 'Speech-to-Text'],
+  },
+  {
+    scenario: 'Many VPCs and branches, no peering mesh',
+    answer: 'Network Connectivity Center',
+    distractors: ['VPC Network Peering', 'Cloud NAT', 'Cloud CDN'],
+  },
+  {
+    scenario: 'Block a port everywhere, let folders decide the rest',
+    answer: 'Hierarchical firewall policy',
+    distractors: ['VPC firewall rule', 'Cloud Armor', 'Cloud IDS'],
+  },
+  {
+    scenario: 'Certificates for 30 domains, renewed for you',
+    answer: 'Certificate Manager',
+    distractors: ['Secret Manager', 'Cloud KMS', 'Cloud DNS'],
+  },
+  {
+    scenario: 'Backups nobody may delete for 30 days',
+    answer: 'Backup vault',
+    distractors: ['Object versioning', 'Snapshot schedule', 'Read replica'],
+  },
+  {
+    scenario: 'Replace every host monthly from a vetted image',
+    answer: 'Image pipeline and rolling MIG update',
+    distractors: ['VM Manager patch jobs', 'OS Login', 'Shielded VMs'],
+  },
+  {
+    scenario: 'Cloud resources as Kubernetes objects from Git',
+    answer: 'Config Connector',
+    distractors: ['Cloud Deployment Manager', 'Migrate to Containers', 'Cloud Shell'],
+  },
+  {
+    scenario: 'Accelerators reserved for fixed dates, no preemption',
+    answer: 'Calendar mode',
+    distractors: ['Spot VMs', 'Flex-start', 'On-demand VMs'],
+  },
+  {
+    scenario: 'Lineage of data, code and model for each run',
+    answer: 'ML Metadata',
+    distractors: ['Cloud Trace', 'Error Reporting', 'Cloud Profiler'],
+  },
+  {
+    scenario: 'Recolour a product photo, no training',
+    answer: 'Imagen editing',
+    distractors: ['Cloud Vision API', 'Document AI', 'AutoML'],
+  },
+  {
+    scenario: 'Live sales figures inside the assistant’s answer',
+    answer: 'Function calling to BigQuery',
+    distractors: ['Fine-tuning', 'Grounding with Google Search', 'A longer prompt'],
+  },
+  {
+    scenario: 'Is the new model better than the old one?',
+    answer: 'Gen AI evaluation service',
+    distractors: ['Model Garden', 'Model Armor', 'Cloud Monitoring'],
+  },
+  {
+    scenario: 'Google must be unable to decrypt the data',
+    answer: 'Client-side encryption',
+    distractors: ['CMEK', 'Cloud HSM', 'Default encryption'],
+  },
+  {
+    scenario: 'Admin role for two hours, with approval',
+    answer: 'Privileged Access Manager',
+    distractors: ['IAM deny policy', 'Service account key', 'Basic Editor role'],
+  },
+  {
+    scenario: 'AD stays the source of truth for people',
+    answer: 'GCDS plus SAML SSO',
+    distractors: ['Local Cloud Identity users', 'Shared accounts', 'Service account keys'],
+  },
+  {
+    scenario: 'Partner project may query one view in the perimeter',
+    answer: 'VPC-SC ingress rule',
+    distractors: ['Authorised network', 'Firewall rule', 'Cloud NAT'],
+  },
+  {
+    scenario: 'Follow a patient across visits, re-identify on request',
+    answer: 'Deterministic encryption',
+    distractors: ['Redaction', 'Plain SHA-256 hash', 'Random UUID per load'],
+  },
+  {
+    scenario: 'Cache and scan public base images in our region',
+    answer: 'Artifact Registry remote repository',
+    distractors: ['Container Registry', 'Docker Hub', 'Cloud Storage bucket'],
+  },
+  {
+    scenario: 'Mirror a bucket nightly, only the changes',
+    answer: 'gcloud storage rsync',
+    distractors: ['gcloud storage cp', 'gcloud compute scp', 'bq extract'],
+  },
+  {
+    scenario: 'One noisy tenant causes 429 errors for all',
+    answer: 'Separate projects per tenant tier',
+    distractors: ['A bigger shared quota', 'Longer retries', 'A larger VM'],
+  },
+  {
+    scenario: 'One pane for metrics of 40 projects',
+    answer: 'Metrics scope',
+    distractors: ['Log sink', 'Uptime check', 'Error Reporting'],
+  },
+  {
+    scenario: 'Keep Grafana while moving monitoring to Google Cloud',
+    answer: 'Managed Service for Prometheus',
+    distractors: ['Cloud Trace', 'Cloud Profiler', 'Ops Agent alone'],
+  },
+  {
+    scenario: 'A rule no built-in org policy covers',
+    answer: 'Custom constraint',
+    distractors: ['IAM Condition', 'Firewall policy', 'Budget alert'],
+  },
 ];

@@ -92,8 +92,8 @@ describe('PCA catalogue integrity', () => {
     }
   });
 
-  it('has 144 bank questions that name a real station and a real answer', () => {
-    expect(PCA.questions).toHaveLength(144);
+  it('has 270 bank questions that name a real station and a real answer', () => {
+    expect(PCA.questions).toHaveLength(270);
     for (const question of PCA.questions) {
       expect(PCA.lineOfStation(question.station), question.prompt).toBeDefined();
       expect(question.answers.length).toBeGreaterThan(0);
@@ -114,9 +114,9 @@ describe('PCA catalogue integrity', () => {
   });
 
   it('has flashcards and sprint rounds for real lines with distinct options', () => {
-    expect(PCA.cards).toHaveLength(89);
+    expect(PCA.cards).toHaveLength(142);
     for (const card of PCA.cards) expect(PCA.getLine(card.line), card.front).toBeDefined();
-    expect(PCA.sprint).toHaveLength(54);
+    expect(PCA.sprint).toHaveLength(80);
     for (const round of PCA.sprint) {
       const options = [round.answer, ...round.distractors];
       expect(new Set(options).size, round.scenario).toBe(4);
@@ -217,7 +217,7 @@ describe('PCA item ids and XP', () => {
 });
 
 describe('PCA case studies', () => {
-  it('has the four official case studies, each with a drill of ten questions', () => {
+  it('has the four official case studies, each with a pool of 15 drill questions', () => {
     expect(CASE_STUDIES.map((study) => study.slug)).toEqual([
       'altostrat-media',
       'cymbal-retail',
@@ -226,7 +226,9 @@ describe('PCA case studies', () => {
     ]);
     for (const study of CASE_STUDIES) {
       expect(study.slug).toMatch(SLUG);
-      expect(study.questions, study.slug).toHaveLength(CASE_QUESTIONS);
+      // A drill draws CASE_QUESTIONS of them at random.
+      expect(study.questions, study.slug).toHaveLength(15);
+      expect(study.questions.length).toBeGreaterThan(CASE_QUESTIONS);
       expect(study.source, study.slug).toMatch(/^https:\/\/services\.google\.com\/fh\/files\//);
       expect(study.business.length, study.slug).toBeGreaterThan(3);
       expect(study.technical.length, study.slug).toBeGreaterThan(3);

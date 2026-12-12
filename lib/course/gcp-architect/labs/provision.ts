@@ -528,7 +528,7 @@ gcloud ai models list --region=us-central1 --format="value(displayName)" | grep 
     ],
     vars: { BUCKET: 'pca25-$PROJECT_ID', MODEL: 'gemini-2.5-flash' },
     creates: ['Cloud Storage bucket «pca25-<project id>» holding one sample photo'],
-    cost: 'A cent or less: a few API calls and one small model request.',
+    cost: 'A few cents: a few API calls, two small model requests, and one prompt grounded with Google Search.',
     freeTier: [
       'The Vision API includes 1,000 free units a month per feature.',
       'The Natural Language API includes 5,000 free units a month per feature.',
@@ -581,6 +581,18 @@ gcloud ml vision detect-labels gs://$BUCKET/wakeupcat.jpg --format="value(respon
         check:
           'The model returns a one-sentence summary. Better results come from a clearer prompt first, then grounding in your own data, and tuning only last.',
         see: '**Model Garden** shows the model card; the studio page shows your prompt and the answer.',
+      },
+      {
+        title: 'Ground an answer and see its sources',
+        body: 'A model alone answers from its training data and cannot cite. Grounding with Google Search lets it look up recent facts and return the sources it used. In production you would also keep a fixed evaluation set and log each answer with its model version.',
+        concepts: [4],
+        console:
+          '1. In **Agent Platform** > **Studio**, start a new prompt with the same Gemini Flash model.\n2. Turn on **Grounding: Google** (Google Search) in the settings panel.\n3. Ask: "What changed in the latest Professional Cloud Architect exam guide? Answer in two sentences."',
+        shell:
+          'curl -s -X POST \\\n  -H "Authorization: Bearer $(gcloud auth print-access-token)" \\\n  -H "Content-Type: application/json" \\\n  "https://aiplatform.googleapis.com/v1/projects/$PROJECT_ID/locations/global/publishers/google/models/$MODEL:generateContent" \\\n  -d \'{"contents":[{"role":"user","parts":[{"text":"What changed in the latest Professional Cloud Architect exam guide? Answer in two sentences."}]}],"tools":[{"googleSearch":{}}]}\' \\\n  | grep -E \'"text"|"uri"|"title"\' | head -12',
+        check:
+          'The answer comes with grounding sources: page titles and links the model used. Without the tool there are no sources to show a reviewer.',
+        see: 'The studio answer lists the web sources under the response.',
       },
     ],
     cleanup: [

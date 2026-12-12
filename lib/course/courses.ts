@@ -120,7 +120,7 @@ export const COURSES: readonly CourseInfo[] = [
     href: '/gcp-architect',
     learn: { href: '/gcp-architect/lines', label: 'Lines' },
     practice: { href: '/gcp-architect/practice', label: 'Drills' },
-    facts: ['6 lines', '22 stations', '4 case studies', '184 exam questions'],
+    facts: ['6 lines', '22 stations', '4 case studies', '330 exam questions'],
   },
 ];
 
