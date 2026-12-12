@@ -92,8 +92,8 @@ describe('Spotlight catalogue integrity', () => {
     expect(actCode(ACTS[2] ?? ACTS[0]!)).toBe('Act 2');
   });
 
-  it('has 25 lessons with slugs that do not clash with the mission and drill routes', () => {
-    expect(allLessons()).toHaveLength(25);
+  it('has 27 lessons with slugs that do not clash with the mission and drill routes', () => {
+    expect(allLessons()).toHaveLength(27);
     for (const act of ACTS) {
       const slugs = act.lessons.map((lesson) => lesson.slug);
       expect(new Set(slugs).size, act.slug).toBe(slugs.length);
@@ -160,8 +160,8 @@ describe('Spotlight catalogue integrity', () => {
     expect(getRoom('sprint')).toBeUndefined();
   });
 
-  it('has 36 stage incidents on real acts, each with a real answer and a transcript', () => {
-    expect(INCIDENTS).toHaveLength(36);
+  it('has 40 stage incidents on real acts, each with a real answer and a transcript', () => {
+    expect(INCIDENTS).toHaveLength(40);
     for (const incident of INCIDENTS) {
       expect(getAct(incident.act), incident.title).toBeDefined();
       expect(incident.transcript.trim(), incident.title).not.toBe('');
@@ -188,7 +188,7 @@ describe('Spotlight catalogue integrity', () => {
   });
 
   it('has cards, sprint rounds and phrases that are complete', () => {
-    expect(CARDS).toHaveLength(46);
+    expect(CARDS).toHaveLength(52);
     for (const card of CARDS) expect(getAct(card.act), card.front).toBeDefined();
     expect(cardsFor('voice').map((card) => card.id)[0]).toBe(cardId('voice', 0));
     expect(SPRINT).toHaveLength(46);
@@ -325,7 +325,7 @@ describe('summarizeSpotlight', () => {
       xp: 0,
       streak: 0,
       lessonsDone: 0,
-      lessonsTotal: 25,
+      lessonsTotal: 27,
       actsCleared: 0,
       actsTotal: 8,
       studioWins: 0,
@@ -339,7 +339,7 @@ describe('summarizeSpotlight', () => {
   it('counts a finished season and names recent items', () => {
     const summary = summarizeSpotlight(allDone(), TODAY);
     expect(summary).toMatchObject({
-      lessonsDone: 25,
+      lessonsDone: 27,
       actsCleared: 8,
       studioWins: 8,
       examPassed: true,

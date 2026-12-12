@@ -106,7 +106,7 @@ export const COURSES: readonly CourseInfo[] = [
     href: '/spotlight',
     learn: { href: '/spotlight/acts', label: 'Acts' },
     practice: { href: '/spotlight/studio', label: 'Studio' },
-    facts: ['8 acts', '25 lessons', '8 studio rooms'],
+    facts: ['8 acts', '27 lessons', '8 studio rooms'],
   },
   {
     slug: 'gcp-architect',

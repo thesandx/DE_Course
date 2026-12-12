@@ -107,6 +107,21 @@ export const CARDS: readonly SpotlightCard[] = [
     back: 'It falls at the end ↘. A rise sounds unsure.',
   },
   {
+    act: 'voice',
+    front: 'Four voices for four moments',
+    back: 'Explain: even and clear · Decide: lower, slower, falling · Rally: louder, wider, more energy · Connect: softer and warmer',
+  },
+  {
+    act: 'voice',
+    front: 'The voice for the ask',
+    back: 'Decide: lower and slower, falling at the end ↘, then silence.',
+  },
+  {
+    act: 'voice',
+    front: 'The lean-in level',
+    back: 'One step quieter for the line you want remembered. People lean in to hear it.',
+  },
+  {
     act: 'structure',
     front: 'PREP',
     back: 'Point · Reason · Example · Point',
@@ -235,5 +250,20 @@ export const CARDS: readonly SpotlightCard[] = [
     act: 'keynote',
     front: 'Five rehearsal runs',
     back: 'Script read · Notes only · Video on mute · Audio only · Dress rehearsal',
+  },
+  {
+    act: 'keynote',
+    front: 'Five body signals to check on video',
+    back: 'Base · Eyes · Hands · Face · Stillness. Watch once with the sound off.',
+  },
+  {
+    act: 'keynote',
+    front: 'Where to look for a key point on a call',
+    back: 'At the lens. Then back at faces to read the room.',
+  },
+  {
+    act: 'keynote',
+    front: "'93% is body language'",
+    back: "A misreading. Mehrabian's 1967 studies used single words about liking. He says the numbers do not apply to normal talk.",
   },
 ];

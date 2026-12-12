@@ -218,6 +218,36 @@ export const INCIDENTS: readonly StageIncident[] = [
     why: 'Statements fall at the end. A rise sounds unsure.',
   },
   {
+    act: 'voice',
+    title: 'The flat launch',
+    transcript:
+      "All-hands, your launch slot. You (quiet, even, looking at the slide): So, um, the new platform went live today. It has three features.\nChat: (silence)\nNext speaker (loud, smiling): Wow, what a quarter! Let's hear it!\nChat: 20 replies in 10 seconds",
+    prompt: 'Which voice did the launch need?',
+    options: [
+      'Rally: louder, a wider pitch range, more energy, then a sudden stop',
+      'Explain: even and clear, like a design review',
+      'Decide: lower and slower',
+      'Connect: soft and close',
+    ],
+    answers: [0],
+    why: 'A launch is a Rally moment. Explain is right for the tech details that follow, not for the news itself.',
+  },
+  {
+    act: 'voice',
+    title: 'Shouting every point',
+    transcript:
+      'You (loud, the whole talk): THIS IS CRITICAL. THE COST IS HUGE. THIS MATTERS. WE MUST ACT.\nFeedback form: "Energetic, but I can\'t remember the main number."',
+    prompt: "What's the fix for the key number?",
+    options: [
+      'Drop one volume level and slow down on it, then pause',
+      'Shout it even louder',
+      'Put it in bold on the slide',
+      'Say it twice, fast',
+    ],
+    answers: [0],
+    why: 'When everything is loud, nothing stands out. The lean-in level makes one line different from the rest.',
+  },
+  {
     act: 'structure',
     title: 'The history lesson',
     transcript:
@@ -545,5 +575,35 @@ export const INCIDENTS: readonly StageIncident[] = [
     ],
     answers: [0],
     why: "Breathing slows the body. Reframing nerves as excitement helped performers in Brooks' 2014 studies (a 2025 replication found it mostly helps how you feel). Use both; rehearsal does the rest.",
+  },
+  {
+    act: 'keynote',
+    title: 'Hands under the table',
+    transcript:
+      'Video call, 12 minutes. Camera shows: your face and shoulders. Hands: below the desk the whole time. Shoulders: up and tight.\nFeedback: "Good content. You seemed nervous."\nYou: I felt fine!',
+    prompt: "What's the first fix?",
+    options: [
+      'Frame from mid-chest up and bring your hands into the picture for gestures',
+      'Turn the camera off',
+      'Speak faster to finish sooner',
+      'Smile for the whole call',
+    ],
+    answers: [0],
+    why: 'Hidden hands and tight shoulders read as unsure. Visible hands that move with the words, then rest, read as open.',
+  },
+  {
+    act: 'keynote',
+    title: 'The nodding speaker',
+    transcript:
+      "Mic Lab video: you nod on almost every sentence.\nYou (nodding): We can't ship by March.\nManager: Wait, so we can ship by March?",
+    prompt: 'What sent the mixed signal?',
+    options: [
+      'The nod said yes while the words said no; keep your head still on key points',
+      'The word "can\'t" was too short',
+      'The take was too long',
+      'The camera angle',
+    ],
+    answers: [0],
+    why: 'A nod means yes. Nod while you listen; keep your head still when you say the point.',
   },
 ];
