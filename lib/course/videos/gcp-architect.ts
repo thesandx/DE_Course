@@ -1783,7 +1783,7 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
   },
   'prebuilt-ai': {
     slug: 'prebuilt-ai',
-    duration: 54.13,
+    duration: 84.12,
     chapters: [
       {
         title: 'The mission',
@@ -1798,8 +1798,12 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         start: 27.78,
       },
       {
-        title: 'Recap',
+        title: 'Ground, evaluate, explain',
         start: 44.03,
+      },
+      {
+        title: 'Recap',
+        start: 72.17,
       },
     ],
     cues: [
@@ -1880,27 +1884,72 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
       },
       {
         start: 44.2,
-        end: 45.44,
+        end: 46.26,
+        text: 'Ground every answer in sources:',
+      },
+      {
+        start: 46.28,
+        end: 49.91,
+        text: 'Google Search for public facts, or your own documents.',
+      },
+      {
+        start: 49.93,
+        end: 53.48,
+        text: 'With function calling, the model asks your code to run a query,',
+      },
+      {
+        start: 53.51,
+        end: 55.59,
+        text: 'and answers from the result.',
+      },
+      {
+        start: 55.62,
+        end: 60.98,
+        text: 'Keep a fixed evaluation set, and run it on every prompt, model or data change.',
+      },
+      {
+        start: 61.0,
+        end: 62.38,
+        text: 'Store the model version,',
+      },
+      {
+        start: 62.4,
+        end: 66.99,
+        text: 'the scores and the reason for each decision, so reviewers can see why.',
+      },
+      {
+        start: 67.01,
+        end: 72.31,
+        text: 'The trap: launching because the demo looked good, with no evaluation set.',
+      },
+      {
+        start: 72.33,
+        end: 73.58,
         text: 'Recap.',
       },
       {
-        start: 45.45,
-        end: 47.15,
+        start: 73.59,
+        end: 75.34,
         text: 'API by data type.',
       },
       {
-        start: 47.17,
-        end: 48.75,
+        start: 75.36,
+        end: 77.04,
         text: 'Gemini Enterprise for staff.',
       },
       {
-        start: 48.77,
-        end: 51.05,
+        start: 77.06,
+        end: 78.91,
         text: 'Prompt, ground, then tune.',
       },
       {
-        start: 51.06,
-        end: 53.91,
+        start: 78.93,
+        end: 81.03,
+        text: 'Evaluate every change.',
+      },
+      {
+        start: 81.06,
+        end: 83.91,
         text: 'Try the checkpoints below.',
       },
     ],
@@ -1918,6 +1967,17 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         options: ['Gemini Enterprise', 'Train a new model', 'Speech-to-Text'],
         answers: [0],
         why: 'Gemini Enterprise grounds answers on company data and cites the sources.',
+      },
+      {
+        at: 71.87,
+        prompt: 'Is a new model better than the current one? How do you find out?',
+        options: [
+          'Score both on a fixed evaluation set',
+          'Try a few prompts in a demo',
+          'Pick the newer model',
+        ],
+        answers: [0],
+        why: 'The same evaluation set scores both models, so the comparison is fair and you can repeat it.',
       },
     ],
   },
@@ -2218,7 +2278,7 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
   },
   'quality-control': {
     slug: 'quality-control',
-    duration: 47.6,
+    duration: 74.46,
     chapters: [
       {
         title: 'The mission',
@@ -2233,8 +2293,12 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         start: 26.95,
       },
       {
-        title: 'Recap',
+        title: 'Policy as code',
         start: 38.12,
+      },
+      {
+        title: 'Recap',
+        start: 64.66,
       },
     ],
     cues: [
@@ -2330,27 +2394,97 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
       },
       {
         start: 38.28,
-        end: 39.52,
+        end: 40.16,
+        text: 'Policy as code has four layers.',
+      },
+      {
+        start: 40.19,
+        end: 40.93,
+        text: 'Prevent.',
+      },
+      {
+        start: 40.95,
+        end: 41.27,
+        text: 'Check.',
+      },
+      {
+        start: 41.28,
+        end: 41.79,
+        text: 'Detect.',
+      },
+      {
+        start: 41.81,
+        end: 42.98,
+        text: 'Correct.',
+      },
+      {
+        start: 42.99,
+        end: 48.61,
+        text: 'Organization Policy blocks a bad change at the API, even one made in the console.',
+      },
+      {
+        start: 48.63,
+        end: 50.13,
+        text: 'No built-in rule fits?',
+      },
+      {
+        start: 50.16,
+        end: 51.57,
+        text: 'Write a custom constraint.',
+      },
+      {
+        start: 51.59,
+        end: 54.2,
+        text: 'Try it in dry run, then enforce it.',
+      },
+      {
+        start: 54.22,
+        end: 57.43,
+        text: 'Drift is when the live estate no longer matches the code.',
+      },
+      {
+        start: 57.45,
+        end: 59.55,
+        text: 'A scheduled plan finds it.',
+      },
+      {
+        start: 59.58,
+        end: 61.51,
+        text: 'The trap: bigger audit samples.',
+      },
+      {
+        start: 61.52,
+        end: 64.81,
+        text: 'Prevent with policy, and check all the time.',
+      },
+      {
+        start: 64.83,
+        end: 66.06,
         text: 'Recap.',
       },
       {
-        start: 39.55,
-        end: 40.44,
+        start: 66.08,
+        end: 66.95,
         text: 'Gates in order.',
       },
       {
-        start: 40.46,
-        end: 41.64,
+        start: 66.97,
+        end: 68.1,
         text: 'Never skip one.',
       },
       {
-        start: 41.66,
-        end: 44.51,
-        text: 'Measure outcomes like change failure rate.',
+        start: 68.12,
+        end: 69.22,
+        text: 'Measure outcomes.',
       },
       {
-        start: 44.53,
-        end: 47.38,
+        start: 69.23,
+        end: 71.38,
+        text: 'Enforce policy as code.',
+      },
+      {
+        start: 71.39,
+        end: 74.25,
         text: 'Try the checkpoints below.',
       },
     ],
@@ -2368,6 +2502,17 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         options: ['Change failure rate', 'Lines of code', 'Number of tests'],
         answers: [0],
         why: 'It is the share of releases that cause a failure.',
+      },
+      {
+        at: 64.36,
+        prompt: 'A firewall rule was opened by hand in the console. What finds it?',
+        options: [
+          'Continuous drift detection',
+          'A check in the build pipeline',
+          'A bigger quarterly sample',
+        ],
+        answers: [0],
+        why: 'Drift checks compare the live estate with the code. A pipeline check never sees a console change.',
       },
     ],
   },
@@ -2513,7 +2658,7 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
   },
   'security-design': {
     slug: 'security-design',
-    duration: 70.0,
+    duration: 102.49,
     chapters: [
       {
         title: 'The mission',
@@ -2528,8 +2673,12 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         start: 32.84,
       },
       {
-        title: 'Recap',
+        title: 'People and admin access',
         start: 59.48,
+      },
+      {
+        title: 'Recap',
+        start: 91.52,
       },
     ],
     cues: [
@@ -2610,27 +2759,77 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
       },
       {
         start: 59.64,
-        end: 60.88,
+        end: 62.31,
+        text: 'Active Directory stays the source of truth.',
+      },
+      {
+        start: 62.33,
+        end: 66.43,
+        text: 'Directory Sync copies users and groups to Cloud Identity.',
+      },
+      {
+        start: 66.45,
+        end: 69.64,
+        text: 'With single sign-on, passwords stay in your directory.',
+      },
+      {
+        start: 69.66,
+        end: 73.02,
+        text: 'Disable a person there, and the next sign-in fails.',
+      },
+      {
+        start: 73.03,
+        end: 78.55,
+        text: 'Workforce Identity Federation lets outside users in, with no Google account at all.',
+      },
+      {
+        start: 78.57,
+        end: 80.81,
+        text: 'Need an admin role for two hours?',
+      },
+      {
+        start: 80.83,
+        end: 85.16,
+        text: 'Privileged Access Manager grants it after approval, then it ends.',
+      },
+      {
+        start: 85.18,
+        end: 88.98,
+        text: 'For emergencies, keep two break-glass accounts with security keys,',
+      },
+      {
+        start: 89.0,
+        end: 91.66,
+        text: 'and alert on every sign-in.',
+      },
+      {
+        start: 91.68,
+        end: 92.92,
         text: 'Recap.',
       },
       {
-        start: 60.9,
-        end: 62.63,
+        start: 92.94,
+        end: 94.62,
         text: 'Least privilege, no keys.',
       },
       {
-        start: 62.65,
-        end: 64.44,
-        text: 'Pick the key option by the rule.',
+        start: 94.64,
+        end: 96.0,
+        text: 'Pick the key by the rule.',
       },
       {
-        start: 64.46,
-        end: 66.92,
-        text: 'Perimeters and attested images.',
+        start: 96.02,
+        end: 96.92,
+        text: 'Perimeters.',
       },
       {
-        start: 66.94,
-        end: 69.78,
+        start: 96.94,
+        end: 99.41,
+        text: 'People sign in through your directory.',
+      },
+      {
+        start: 99.42,
+        end: 102.28,
         text: 'Try the checkpoints below.',
       },
     ],
@@ -2648,6 +2847,18 @@ export const VIDEO_TIMINGS: Readonly<Record<string, CourseVideo>> = {
         options: ['VPC Service Controls', 'A firewall rule', 'Cloud Armor'],
         answers: [0],
         why: 'A perimeter stops data moving out of the protected projects.',
+      },
+      {
+        at: 91.22,
+        prompt:
+          'Someone leaves and is disabled in Active Directory. How does their cloud access end at once?',
+        options: [
+          'Single sign-on through your directory',
+          'Remove their IAM bindings by hand',
+          'Rotate their keys',
+        ],
+        answers: [0],
+        why: 'Every sign-in goes to your directory, so a disabled account cannot sign in.',
       },
     ],
   },

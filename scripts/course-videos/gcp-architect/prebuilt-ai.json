@@ -112,6 +112,61 @@
       ]
     },
     {
+      "title": "Ground, evaluate, explain",
+      "check": {
+        "prompt": "Is a new model better than the current one? How do you find out?",
+        "options": [
+          "Score both on a fixed evaluation set",
+          "Try a few prompts in a demo",
+          "Pick the newer model"
+        ],
+        "answer": 0,
+        "why": "The same evaluation set scores both models, so the comparison is fair and you can repeat it."
+      },
+      "beats": [
+        {
+          "say": "Ground every answer in sources: Google Search for public facts, or your own documents.",
+          "device": "card",
+          "label": "Grounding",
+          "head": "Answers with sources",
+          "headmark": "sources",
+          "headmark_at": "sources"
+        },
+        {
+          "say": "With function calling, the model asks your code to run a query, and answers from the result.",
+          "device": "card",
+          "label": "Tools",
+          "head": "The model calls your code",
+          "headmark": "your code",
+          "headmark_at": "code"
+        },
+        {
+          "say": "Keep a fixed evaluation set, and run it on every prompt, model or data change.",
+          "device": "card",
+          "label": "Evaluate",
+          "head": "A fixed evaluation set",
+          "headmark": "evaluation set",
+          "headmark_at": "evaluation"
+        },
+        {
+          "say": "Store the model version, the scores and the reason for each decision, so reviewers can see why.",
+          "device": "card",
+          "label": "Explain",
+          "head": "Keep the reason",
+          "headmark": "reason",
+          "headmark_at": "reason"
+        },
+        {
+          "say": "The trap: launching because the demo looked good, with no evaluation set.",
+          "device": "card",
+          "label": "Exam trap",
+          "text": "The demo looked good",
+          "mark": "demo",
+          "mark_at": "demo"
+        }
+      ]
+    },
+    {
       "title": "Recap",
       "beats": [
         {
@@ -120,11 +175,16 @@
           "text": "Recap: what to remember"
         },
         {
-          "say": "API by data type. Gemini Enterprise for staff. Prompt, ground, then tune.",
+          "say": "API by data type. Gemini Enterprise for staff. Prompt, ground, then tune. Evaluate every change.",
           "device": "list",
           "label": "Station 2.5",
-          "items": ["API by data type", "Gemini Enterprise", "Prompt, ground, tune"],
-          "items_at": ["API", "Enterprise", "Prompt"]
+          "items": [
+            "API by data type",
+            "Gemini Enterprise",
+            "Prompt, ground, tune",
+            "Evaluate every change"
+          ],
+          "items_at": ["API", "Enterprise", "Prompt", "Evaluate"]
         },
         {
           "say": "Try the checkpoints below.",
