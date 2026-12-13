@@ -118,8 +118,8 @@ const RANKS: ReadonlyArray<{ title: string; from: number }> = [
   { title: 'Boardroom Voice', from: 1000 },
   { title: 'Show Host', from: 1400 },
   { title: 'Conference Speaker', from: 1900 },
-  { title: 'Keynote Speaker', from: 2400 },
-  { title: 'Global Stage Legend', from: 2900 },
+  { title: 'Keynote Speaker', from: 2700 },
+  { title: 'Global Stage Legend', from: 3400 },
 ];
 
 export function rankFor(xp: number): Rank {

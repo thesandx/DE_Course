@@ -8,7 +8,7 @@ export const act: SpotlightAct = {
   tag: 'Talk like a CTO',
   hue: 15,
   story:
-    "You've been invited to the quarterly review: ten senior leaders, ninety seconds each, and hard questions. Today you learn the executive update, how to answer tough questions calmly, and how to disagree without sounding rude or weak.",
+    "You've been invited to the quarterly review: ten senior leaders, ninety seconds each, and hard questions. Today you learn the executive update, how to answer tough questions calmly, how to disagree without sounding rude or weak, how to take the floor and move a decision, how to talk about your own wins, and how to negotiate.",
   lessons: [
     {
       slug: 'executive-update',
@@ -256,6 +256,348 @@ export const act: SpotlightAct = {
         },
       ],
     },
+    {
+      slug: 'win-the-room',
+      title: 'Get the floor and move the decision',
+      pain: 'Eight people talk over each other on the call. You wait for a gap that never comes. When you finally speak, you start with "Sorry, just one small thing…", two people keep talking, and the meeting decides the other way.',
+      fix: 'So you **take the floor** with a name and a headline, then **persuade** with their goal, your option, the cost of no, and a clear ask. You argue for an outcome, not to win.',
+      body: `
+        ### Part 1: take the floor
+
+        A gap in a busy meeting does not come. You make one.
+
+        | Move | Say |
+        |---|---|
+        | **Name + headline** | "Priya, one point on cost before we decide." |
+        | **Hold the floor** | "Let me finish this one point." (calm, not loud) |
+        | **Come back later** | "Going back to Ravi's question about latency…" |
+
+        Drop the softeners at the start: "Sorry", "just", "small" and "only" tell the room the point is not important. The headline tells them it is.
+
+        **On a video call:** unmute early, so the room sees you are about to speak. Use the hand button or say the host's name. Look at the lens for your headline. Keep the point short: on a call, people lose focus after about 30 seconds.
+
+        ### Part 2: persuade with their goal, not yours
+
+        People agree to an option when it moves *their* goal. Build your point in four parts:
+
+        | Part | Example |
+        |---|---|
+        | **Their goal** | "We all want the launch on March 15." |
+        | **The option** | "If we add one more engineer for two weeks…" |
+        | **The cost of no** | "…we avoid the one-week slip we'll get from the vendor API." |
+        | **The ask** | "Can we agree on that today?" |
+
+        > [!remember]
+        > **Goal** → **Option** → **Cost of no** → **Ask**
+
+        ### Part 3: win the outcome, not the argument
+
+        In a disagreement, three moves keep the debate about the idea, not the people:
+
+        - **Steelman:** say the other view in its best form first. "Ravi's point is strong: a rewrite gives us cleaner code."
+        - **Common ground:** "We both want fewer incidents."
+        - **A test, not a fight:** "Can we try my option for two weeks and compare the numbers?"
+
+        If you win and the other person feels beaten, you lose their support for the next decision. Aim for a decision that everyone can carry out.
+      `,
+      note: "Loud is not strong. Speaking over people gets you the floor once and costs you trust. A name, a headline and a calm 'Let me finish' work every time.",
+      bridge: [
+        ["'Sorry, just one small thing…'", "'Priya, one point on cost before we decide.'"],
+        ['Argue for your idea', "Show how your option moves the room's goal"],
+      ],
+      files: [
+        {
+          name: 'persuade_template.txt',
+          text: 'Take the floor: "____ (name), one point on ____ before we decide."\nTheir goal: "We all want ____."\nThe option: "If we ____,"\nThe cost of no: "we avoid ____."\nThe ask: "Can we agree on ____ today?"',
+        },
+      ],
+      lab: [
+        {
+          text: 'Practise taking the floor. Say each line with a falling melody at the end, at normal volume.',
+          script:
+            "Priya, / one point on cost / before we decide. //\nLet me finish / this one point. //\nGoing back / to Ravi's question / about latency. //",
+          result: 'Calm and clear. No "sorry", "just" or "small" at the start.',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'Their goal first.',
+          predict: {
+            prompt:
+              'You want your manager to approve two more weeks for testing. Which opening persuades best?',
+            options: [
+              "'You want zero incidents at launch. Two more weeks of testing gets us there.'",
+              "'I really feel we need more time, if possible.'",
+              "'Every good team tests more. It's best practice.'",
+              "'The team is tired and wants more time.'",
+            ],
+            answers: [0],
+            why: "It starts from the manager's goal and connects the option to it. The others are about your feelings, a general rule or the team's wishes.",
+          },
+        },
+        {
+          text: 'Fill in the persuade template for a real decision at work. Say it in under 40 seconds and record it.',
+          script: 'Goal: ____\nOption: ____\nCost of no: ____\nAsk: ____',
+          result: 'About 80 words, ending with a question that needs a yes or no.',
+          record: true,
+        },
+        {
+          text: 'Ask a friend to argue the other side. Steelman their view first, then find common ground, then offer a test.',
+          result: "Your friend says 'That's fair' at least once.",
+          partner: true,
+        },
+        {
+          text: 'In your next meeting, take the floor once with a name and a headline.',
+          realWorld: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt: 'Which line takes the floor best in a busy meeting?',
+          options: [
+            "'Ana, one point on the deadline before we decide.'",
+            "'Sorry, sorry, just one small thing, if I may…'",
+            'Wait silently until everyone has finished',
+            'Speak louder than the person who is talking',
+          ],
+          answers: [0],
+          why: 'A name gets attention and a headline earns it. Softeners make the point sound small; volume costs trust.',
+        },
+        {
+          type: 'order',
+          prompt: 'Put the parts of a persuasive point in order.',
+          steps: ['Their goal', 'Your option', 'The cost of no', 'The ask'],
+          why: 'Start where they already agree, then connect your option to it, make the risk of saying no clear, and ask for a decision.',
+        },
+      ],
+    },
+    {
+      slug: 'own-your-wins',
+      title: 'Own your wins: reviews and promotions',
+      pain: 'Review season. Your manager asks: "What did you achieve this year?" You say: "Nothing much, I just did my work, the team did everything." A colleague who did less talks for five minutes, with numbers. He gets the promotion.',
+      fix: 'So you keep a **wins log** all year and speak each win as **result, number, how, next**. Facts are not bragging. Hiding them is not modesty; it is missing data for the people who decide.',
+      body: `
+        ### Why good work stays invisible
+
+        Your manager sees perhaps a tenth of your work. The promotion committee sees even less. They decide with the stories they hear. If you do not tell yours, someone else's story fills the space.
+
+        ### The wins log
+
+        Every Friday, write one or two lines in a note. It takes three minutes.
+
+        | Date | What I did | Number | Who it helped |
+        |---|---|---|---|
+        | Mar 8 | Moved the billing job to incremental loads | 4 hours → 20 minutes | Finance gets numbers before 9 a.m. |
+        | Apr 2 | Led the outage call and wrote the fix | Down 40 minutes, not 4 hours | 3 enterprise clients |
+
+        In review season, you do not need to remember the year. You read the log.
+
+        ### Speak a win: result, number, how, next
+
+        > [!remember]
+        > **Result** → **Number** → **How** → **Next**
+
+        "I cut the billing job from four hours to twenty minutes. Finance now gets its numbers before 9 a.m. I did it by moving to incremental loads. Next, I want to do the same for the three other daily jobs."
+
+        Use **I** for what you did and **we** for what the team did. Both are honest. "We" for everything hides you; "I" for everything hides the team.
+
+        ### Ask for the next level out loud
+
+        Many people wait to be noticed. Say it plainly, once a quarter: "I want to reach senior engineer within a year. What would you need to see from me?" Then write down the answer and report against it.
+
+        ### Visibility between reviews
+
+        - Share one short win in the team channel each month: the result and the number, in two lines.
+        - Give a 5-minute demo when you finish something.
+        - Thank people by name for specific help. Credit given freely makes your own claims more believable.
+      `,
+      bridge: [
+        ["'Nothing much, the team did everything'", "'I cut the job from 4 hours to 20 minutes.'"],
+        ['Wait for your manager to notice', 'Ask: "What would you need to see from me?"'],
+      ],
+      files: [
+        {
+          name: 'wins_log.txt',
+          text: 'Every Friday, 3 minutes:\nDate · What I did · Number · Who it helped\n____ · ____ · ____ · ____\n\nSpeak it: Result → Number → How → Next\n"I ____. That means ____. I did it by ____. Next, I want to ____."',
+        },
+      ],
+      lab: [
+        {
+          text: 'Write three wins from the last six months in the wins log format. Use a number for each one, even a rough one.',
+          script: 'Win 1: ____ · ____ · ____\nWin 2: ____ · ____ · ____\nWin 3: ____ · ____ · ____',
+        },
+        {
+          text: 'Say your best win in the result, number, how, next shape. Use a steady, falling voice: you are giving facts, not asking for approval.',
+          script:
+            'I cut the billing job / from four hours / to twenty minutes. //\nFinance now gets its numbers / before 9 a.m. //\nI did it / by moving to incremental loads. //\nNext, / I want to do the same / for the three other daily jobs. //',
+          result: 'Under 25 seconds. No "just", "only" or "small" anywhere.',
+          record: true,
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'The specific claim wins.',
+          predict: {
+            prompt: 'Which sentence helps a promotion committee most?',
+            options: [
+              "'I reduced pipeline failures from 12 a month to 2 by adding data contracts.'",
+              "'I worked very hard and always gave my best.'",
+              "'I did many things for the team this year.'",
+              "'The team did everything, I just helped a little.'",
+            ],
+            answers: [0],
+            why: 'Committees compare evidence. A result with a number and a how is evidence; effort and modesty are not.',
+          },
+        },
+        {
+          text: 'Break it: say the same win with every softener you can: "I just tried to maybe help a little with the billing thing." Listen to both takes.',
+          result:
+            'The soft version sounds like a junior asking permission. The clear version sounds like an owner.',
+          breakIt: true,
+        },
+        {
+          text: 'In your next one-to-one, ask your manager the next-level question.',
+          script: 'I want to reach ____ within ____. What would you need to see from me?',
+          realWorld: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt: 'Your manager asks what you achieved this quarter. Best answer?',
+          options: [
+            "'Two things. I cut the billing job from 4 hours to 20 minutes, and I led the outage fix for three clients.'",
+            "'Nothing special, just my regular work.'",
+            "'The team did a lot. I was there too.'",
+            "'I worked on many tickets, around 50 or 60.'",
+          ],
+          answers: [0],
+          why: 'A map ("two things"), then results with numbers. A ticket count measures activity, not impact.',
+        },
+        {
+          type: 'order',
+          prompt: 'Put the parts of a spoken win in order.',
+          steps: ['The result', 'The number', 'How you did it', 'What you want to do next'],
+          why: 'Lead with the outcome the listener cares about, prove it, explain it briefly, then point to the future.',
+        },
+      ],
+    },
+    {
+      slug: 'negotiate',
+      title: 'Negotiate scope, deadlines and pay',
+      pain: 'A client asks for three new features "by Friday, same budget". You say "Sure, we will try." The team works all weekend, two features ship broken, and the client is unhappy anyway.',
+      fix: 'So you negotiate with **trade, not yes**: know your walk-away point, ask questions before you answer, and answer every new ask with "Yes, if…" or with options.',
+      body: `
+        ### Before the conversation: three numbers
+
+        | Know | Example (a deadline) | Example (a salary) |
+        |---|---|---|
+        | **Your goal** | Three features in three weeks | ₹42 lakh |
+        | **Your walk-away point** | Not less than two weeks for one feature | ₹36 lakh |
+        | **Your other options** | Move one feature to the next release | A second offer, or staying in your current job |
+
+        If you do not know your walk-away point before you start, the other side sets it for you.
+
+        ### In the conversation
+
+        1. **Ask before you answer.** "What's driving Friday?" Often the real need is smaller: maybe they need only one feature for a demo.
+        2. **Trade, never just give.** "Yes, if…": "Yes, we can do the demo feature by Friday, if the other two move to the next sprint."
+        3. **Give options, not a no.** "Option A: one feature Friday. Option B: all three in three weeks. Which works better for you?"
+        4. **Use silence.** After you say your number or your condition, stop. The next person to speak often gives something.
+        5. **Summarise in writing.** "To confirm: the demo feature Friday, the other two by the 28th."
+
+        > [!remember]
+        > **Ask why** → **Yes, if…** → **Options** → **Silence** → **Summarise**
+
+        ### Salary: say a number first, and say it calmly
+
+        When asked for your expectation, give a researched number or a narrow range, with a reason: "Based on the role and the market for senior data engineers in Bangalore, I'm looking at 42 to 45 lakh." Then stop. Do not apologise, and do not explain your personal costs. In a global company, use the currency and the unit they use ("about 50,000 US dollars a year"), not lakh.
+
+        ### The tone
+
+        Negotiation is two people solving a problem together. Stay warm: "I want this to work for you, too." Firm on the numbers, soft on the person.
+      `,
+      note: 'Check the market before you say a salary number: published salary surveys, recruiters and people one level above you. Numbers in this lesson are examples only.',
+      bridge: [
+        ["'Sure, we will try'", "'Yes, if the other two features move to next sprint.'"],
+        [
+          'Wait for their offer and accept it',
+          'Know your walk-away point, then say a number first',
+        ],
+      ],
+      files: [
+        {
+          name: 'negotiation_prep.txt',
+          text: 'Goal: ____\nWalk-away point: ____\nOther options: ____\nQuestion to ask first: "What\'s driving ____?"\nMy trade: "Yes, if ____."\nOption A: ____ · Option B: ____\nSummary line: "To confirm: ____."',
+        },
+      ],
+      lab: [
+        {
+          text: 'Practise the trade lines. Keep your voice warm and your last word falling.',
+          script:
+            "What's driving Friday? //\nYes, / we can do the demo feature by Friday, / if the other two / move to the next sprint. //\nOption A: / one feature Friday. / Option B: / all three in three weeks. / Which works better for you? //",
+          result: 'Friendly but firm. No "we will try" and no "sorry".',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'Trade, do not just accept.',
+          predict: {
+            prompt:
+              "A client asks: 'Can you add this feature by Friday?' It needs two weeks. Best reply?",
+            options: [
+              "'Yes, if we move the reporting feature to next sprint. Or the full version in two weeks. Which do you prefer?'",
+              "'Sure, we will try our best.'",
+              "'No, that's impossible.'",
+              "'Let me ask the team and get back to you sometime.'",
+            ],
+            answers: [0],
+            why: 'It says yes to the need, puts a price on it and gives a choice. A plain yes breaks the team; a plain no breaks the relationship.',
+          },
+        },
+        {
+          text: 'Fill in the negotiation prep for a real situation: a deadline, a scope change or a salary talk. Then ask a friend, or the AI guest in the [Host Desk](/spotlight/studio/host), to push back three times.',
+          result:
+            'You never go below your walk-away point, and every concession gets something back.',
+          partner: true,
+        },
+        {
+          text: 'Say your salary line, then stay silent for five full seconds. Record it.',
+          script:
+            "Based on the role and the market, / I'm looking at ____ to ____. //\n(silence: 5 seconds)",
+          result: 'The silence feels long to you and sounds confident on the recording.',
+          record: true,
+        },
+        {
+          text: 'Break it: say the salary line, then fill the silence with "but I am flexible, anything is fine, whatever you think". Listen to how much you gave away.',
+          result: 'You lowered your own number before they said a word.',
+          breakIt: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt: 'What should you know before any negotiation starts?',
+          options: [
+            'Your goal, your walk-away point and your other options',
+            "Only the other side's budget",
+            'A list of reasons why you need the money',
+            'Nothing: listen first and accept the first fair offer',
+          ],
+          answers: [0],
+          why: 'Without a walk-away point and other options, you cannot tell a good deal from a bad one in the moment.',
+        },
+        {
+          type: 'match',
+          prompt: 'Match each move to its line.',
+          pairs: [
+            ['Ask why', "'What's driving Friday?'"],
+            ['Trade', "'Yes, if the other two move to next sprint.'"],
+            ['Options', "'Option A or option B: which works better?'"],
+            ['Summarise', "'To confirm: demo Friday, the rest by the 28th.'"],
+          ],
+          why: 'Each move has one job: find the real need, put a price on a yes, give a choice, and fix the deal in words.',
+        },
+      ],
+    },
   ],
   mission: {
     title: 'Quarterly review',
@@ -266,6 +608,8 @@ export const act: SpotlightAct = {
       "Use 'I don't know yet, I'll send it by…' at least once, and keep the promise",
       'Push back once in a real meeting using the six moves',
       "Replace five 'junior sound' phrases in your recordings with senior ones",
+      'Start a wins log, and say your best win as result, number, how, next',
+      'Prepare one negotiation with a goal, a walk-away point and a "Yes, if…" trade',
     ],
     hint: 'Ask the AI guest in the Host Desk to play a tough CFO and question you.',
     solution:

@@ -201,4 +201,41 @@ export const DOJO: readonly RewriteTask[] = [
     need: ['^(?!.*station)', '\\b(travell?ing|out of town|away|on leave|off|not in the office)\\b'],
     output: 'Understood everywhere.',
   },
+  {
+    task: "Take the floor: 'Sorry, sorry, just one small doubt, if I may.'",
+    answer: 'Priya, one question on cost before we decide.',
+    need: ['^(?!.*\\bsorry\\b)', '^(?!.*\\b(just|small)\\b)', '\\b(question|point|risk|idea)\\b'],
+    output: 'A name and a headline, with no softeners.',
+  },
+  {
+    task: "Own a win: 'I just did my work, the team did everything.'",
+    answer: 'I cut the billing job from 4 hours to 20 minutes.',
+    need: ['^(?!.*\\bjust\\b)', '\\bI\\b', '\\d'],
+    output: 'A result, said with I, and a number.',
+  },
+  {
+    task: "Trade, don't give: 'Sure, we will try to add it by Friday.'",
+    answer: 'Yes, we can add it by Friday if the reporting feature moves to next sprint.',
+    need: ['^(?!.*\\btry\\b)', '\\bif\\b'],
+    output: 'Yes, with a condition.',
+  },
+  {
+    task: "Calm a customer: 'Actually the source system sent bad data only, it is not our fault.'",
+    answer: "That's on us. Our check should have caught it, and the data will be back by 11 a.m.",
+    need: ['^(?!.*\\bfault\\b)', '^(?!.*\\bonly\\b)', '\\b(on us|our|we)\\b', '\\bby\\b'],
+    output: 'Own your part and give a time.',
+  },
+  {
+    task: "Tell me about yourself: 'I was born in Indore and did my schooling there.'",
+    answer:
+      "I'm a senior data engineer at a fintech, and I run a platform for 2 billion events a day.",
+    need: ['^(?!.*\\b(born|school)\\w*)', "\\b(i['’]m|i am|i work|i run|i lead)\\b"],
+    output: 'Start with the present, and its scale.',
+  },
+  {
+    task: "Stop the perfection loop: 'Sorry for my English, but maybe one small idea.'",
+    answer: 'One idea here: we could cache the lookups.',
+    need: ['^(?!.*\\bsorry\\b)', '^(?!.*\\bmaybe\\b)', '\\b(idea|point|option)\\b'],
+    output: 'A five-word start, then the idea.',
+  },
 ];

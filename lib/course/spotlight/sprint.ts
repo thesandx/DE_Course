@@ -276,4 +276,70 @@ export const SPRINT: readonly SprintRound[] = [
     answer: 'Thank you, Lena. Thank you, Ravi.',
     distractors: ["Thanks to all, that's it.", 'Okay, done, bye.', 'So yeah, thank you only.'],
   },
+  {
+    scenario: 'You have an idea in a meeting, but the sentence is not perfect yet',
+    answer: 'Quick point.',
+    distractors: [
+      '(Wait until it is perfect.)',
+      'Sorry for my English, but…',
+      '(Send it in chat later.)',
+    ],
+  },
+  {
+    scenario: 'Your mind goes blank in the middle of an update',
+    answer: "That's the status. Now, the risk.",
+    distractors: ['Um, so, basically, um…', 'Sorry, I am very nervous.', 'Okay, that is all.'],
+  },
+  {
+    scenario: 'An angry client finishes talking. Your first sentence',
+    answer: 'So your team had no numbers for the review.',
+    distractors: [
+      'The root cause was a schema change.',
+      'I understand your frustration, sir.',
+      'This was not our fault.',
+    ],
+  },
+  {
+    scenario: 'Get the floor in a busy meeting',
+    answer: 'Priya, one point on cost before we decide.',
+    distractors: ['Sorry, just one small thing…', '(Wait for a gap.)', 'Excuse me, excuse me!'],
+  },
+  {
+    scenario: 'Persuade: start with',
+    answer: 'We all want the launch on March 15.',
+    distractors: ['I really feel strongly that…', 'Best practice says…', 'The team wants…'],
+  },
+  {
+    scenario: 'Your manager asks what you achieved this quarter',
+    answer: 'I cut the billing job from 4 hours to 20 minutes.',
+    distractors: [
+      'Nothing much, just my tickets.',
+      'The team did everything.',
+      'I worked very hard.',
+    ],
+  },
+  {
+    scenario: "A client asks for an extra feature 'by Friday, same budget'",
+    answer: 'Yes, if the other two move to next sprint.',
+    distractors: ['Sure, we will try.', 'No, impossible.', "We'll see."],
+  },
+  {
+    scenario: 'Open a talk with a stranger at a conference',
+    answer: 'That keynote was good. What did you think?',
+    distractors: ['What is your package?', 'Are you hiring?', '(Look at your phone.)'],
+  },
+  {
+    scenario: "First sentence of 'Tell me about yourself'",
+    answer: "I'm a senior data engineer running a platform for 2 billion events a day.",
+    distractors: [
+      'I was born in Indore.',
+      'I scored 91 percent in 10th standard.',
+      'Everything is in my CV.',
+    ],
+  },
+  {
+    scenario: 'End a networking chat on a high point',
+    answer: 'Great to meet you, Elena. Can I message you on LinkedIn?',
+    distractors: ['Okay, bye.', '(Walk away.)', 'Please refer me.'],
+  },
 ];

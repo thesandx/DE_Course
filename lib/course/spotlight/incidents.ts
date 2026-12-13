@@ -606,4 +606,124 @@ export const INCIDENTS: readonly StageIncident[] = [
     answers: [0],
     why: 'A nod means yes. Nod while you listen; keep your head still when you say the point.',
   },
+  {
+    act: 'greenroom',
+    title: 'The perfect sentence',
+    transcript:
+      'Sprint planning, minute 3: you notice the estimate is wrong. You start to build the sentence.\nMinute 6: still checking the grammar.\nMinute 9: the team commits to the sprint.\nMinute 10: you send a long chat message. Nobody reads it.',
+    prompt: 'What went wrong?',
+    options: [
+      'The perfection loop: the idea waited for a perfect sentence and missed its moment',
+      'Your grammar was too weak to speak',
+      'The meeting was too short',
+      'Chat is always better than speaking',
+    ],
+    answers: [0],
+    why: 'Say it at 70% inside the first two minutes of the topic, then repair it out loud if needed.',
+  },
+  {
+    act: 'greenroom',
+    title: 'The filler flood',
+    transcript:
+      'Update, minute 2. Your mind goes blank.\nYou: Um, so, basically, um, what I was saying, actually, um, so…\n(12 seconds later) …yes, the risk. Sorry, sorry.',
+    prompt: 'What would have worked better?',
+    options: [
+      "Stop, breathe out, then a bridge: 'That's the status. Now, the risk.'",
+      'Speak faster until the point comes back',
+      'Apologise for being nervous',
+      'End the update early',
+    ],
+    answers: [0],
+    why: 'Silence looks like thinking. A signpost bridge and a three-word map lead you back to the next point.',
+  },
+  {
+    act: 'structure',
+    title: 'The root-cause lecture',
+    transcript:
+      "Client: Our dashboard is broken AGAIN. Third time this month!\nYou: So actually the upstream schema changed, and our Spark job uses schema inference, which means…\n(2 minutes later)\nClient: I don't care why. When will it work?",
+    prompt: 'What should the first sentence have been?',
+    options: [
+      "Name the impact in their words: 'So your team has no dashboard for the third time this month.'",
+      'A more detailed root cause',
+      "'This is not our fault.'",
+      "'I understand your frustration, sir.'",
+    ],
+    answers: [0],
+    why: 'Listen, name, own, next, confirm. The root cause comes after the person feels heard and has a time for the fix.',
+  },
+  {
+    act: 'boardroom',
+    title: 'The soft entry',
+    transcript:
+      'Architecture review, 9 people on the call.\nYou: Sorry, sorry, just one small thing, if I may, only a small doubt…\n(Two people keep talking. The host moves to the next topic.)',
+    prompt: 'What is the best fix?',
+    options: [
+      "A name and a headline: 'Marco, one point on cost before we decide.'",
+      'Wait for a longer gap',
+      'Speak louder than everyone else',
+      'Send the point by email later',
+    ],
+    answers: [0],
+    why: 'Softeners tell the room the point is small. A name gets attention, and a headline tells them why to listen.',
+  },
+  {
+    act: 'boardroom',
+    title: 'The invisible year',
+    transcript:
+      'Manager: What were your main achievements this year?\nYou: Nothing much, I just did my tickets. The team did everything.\nManager: Okay… anything you want to highlight?\nYou: No, all good.',
+    prompt: 'What was missing?',
+    options: [
+      'Wins with numbers: result, number, how, next, read from a wins log',
+      'More humility',
+      'A longer list of tickets',
+      'A complaint about the workload',
+    ],
+    answers: [0],
+    why: 'The people who decide promotions need evidence. A wins log gives you the year in numbers when you need it.',
+  },
+  {
+    act: 'boardroom',
+    title: 'The free yes',
+    transcript:
+      'Client: Can you add these three features by Friday? Same budget.\nYou: Sure, we will try.\n(Saturday and Sunday: the team works. Monday: two features ship broken.)',
+    prompt: 'What should the reply have been?',
+    options: [
+      "A trade: 'Yes, the demo feature by Friday, if the other two move to next sprint.'",
+      "'No, impossible.'",
+      "'Sure, we will try.' was right; the team just needed to work harder",
+      "'Let me check and get back to you sometime.'",
+    ],
+    answers: [0],
+    why: 'Ask what is driving Friday, then trade: say yes to the real need and put a price on the rest.',
+  },
+  {
+    act: 'host',
+    title: 'The coffee-break monologue',
+    transcript:
+      "You meet a staff engineer at a meetup.\nYou (3 minutes): my project, my stack, my team, my last company, my plans…\nShe: Nice. Well, I'll get a coffee. Bye.",
+    prompt: 'What went wrong?',
+    options: [
+      'You shared before you asked: open, ask, share, link, close',
+      'The meetup was too noisy',
+      'Staff engineers do not like small talk',
+      'You did not hand her a business card',
+    ],
+    answers: [0],
+    why: 'Rapport starts with interest in the other person. Ask an easy question first, then share one short thing.',
+  },
+  {
+    act: 'host',
+    title: 'The life story',
+    transcript:
+      'Interviewer: Tell me about yourself.\nYou: I was born in Indore. In 10th standard I got 91 percent. Then I did my B.Tech from…\n(4 minutes later) …and now I am here.',
+    prompt: 'What is the better shape?',
+    options: [
+      'Present, past, future in 60–90 seconds, ending with why this role',
+      'The same story, but faster',
+      'Read your CV out loud',
+      "'Everything is in my CV.'",
+    ],
+    answers: [0],
+    why: 'Start with what you do now and its scale, add the past that matters, and connect your next step to the job.',
+  },
 ];

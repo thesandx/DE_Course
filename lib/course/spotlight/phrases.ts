@@ -272,6 +272,69 @@ export const PHRASE_GROUPS: readonly PhraseGroup[] = [
       },
     ],
   },
+  {
+    group: 'Take the floor and persuade',
+    items: [
+      {
+        phrase: '[Name], one point on … before we decide.',
+        use: 'Get the floor in a busy meeting',
+      },
+      { phrase: 'Let me finish this one point.', use: 'Hold the floor, calmly' },
+      { phrase: 'We all want …', use: 'Start from their goal' },
+      { phrase: 'If we don’t, we risk …', use: 'The cost of no' },
+      { phrase: 'Can we agree on … today?', use: 'The ask' },
+      { phrase: 'Can we try it for two weeks and compare?', use: 'A test instead of a fight' },
+    ],
+  },
+  {
+    group: 'Talk about your wins',
+    items: [
+      { phrase: 'I cut … from … to …', use: 'A result with a number' },
+      { phrase: 'I did it by …', use: 'The how, in one line' },
+      { phrase: 'Next, I want to …', use: 'Point to the future' },
+      {
+        phrase: 'What would you need to see from me for the next level?',
+        use: 'Ask for a promotion path',
+      },
+    ],
+  },
+  {
+    group: 'Negotiate',
+    items: [
+      { phrase: 'What’s driving the date?', use: 'Find the real need' },
+      { phrase: 'Yes, if …', use: 'Trade, never just give' },
+      {
+        phrase: 'Option A: … Option B: … Which works better for you?',
+        use: 'Options instead of a no',
+      },
+      { phrase: 'Based on the role and the market, I’m looking at …', use: 'Say a salary number' },
+      { phrase: 'To confirm: …', use: 'Fix the deal in words' },
+    ],
+  },
+  {
+    group: 'Network and small talk',
+    items: [
+      {
+        phrase: 'That talk on … was really useful. What did you think?',
+        use: 'Open with the shared moment',
+      },
+      { phrase: 'What brought you here?', use: 'An easy open question' },
+      { phrase: 'How does your team handle …?', use: 'Link to a shared interest' },
+      { phrase: 'Great to meet you, [name]. Can I message you on LinkedIn?', use: 'A clean exit' },
+    ],
+  },
+  {
+    group: 'Calm and recover',
+    items: [
+      { phrase: 'So your team had no … for …', use: 'Name an upset customer’s impact' },
+      { phrase: 'That’s on us. Here’s the fix.', use: 'Own your part' },
+      { phrase: 'So, the key point again: …', use: 'Bridge when your mind goes blank' },
+      {
+        phrase: 'I’ve lost my next point. Let me check my notes.',
+        use: 'An honest, calm recovery',
+      },
+    ],
+  },
 ];
 
 export const PHRASE_SWAPS: readonly PhraseSwap[] = [

@@ -266,4 +266,84 @@ export const CARDS: readonly SpotlightCard[] = [
     front: "'93% is body language'",
     back: "A misreading. Mehrabian's 1967 studies used single words about liking. He says the numbers do not apply to normal talk.",
   },
+  {
+    act: 'greenroom',
+    front: 'The good-enough rule',
+    back: 'Say the idea at 70% polish, inside the first two minutes of the topic. Repair it out loud if needed.',
+  },
+  {
+    act: 'greenroom',
+    front: 'Three five-word starts',
+    back: "'One idea here.' 'Quick point.' 'I see a risk.'",
+  },
+  {
+    act: 'greenroom',
+    front: 'The blank-mind kit',
+    back: 'Stop → Breathe → Bridge (repeat, signpost or question) → look at your three-word map.',
+  },
+  {
+    act: 'greenroom',
+    front: 'How to prevent a blank',
+    back: 'A three-word map you can see, such as status · risk · ask. Not a memorised script.',
+  },
+  {
+    act: 'structure',
+    front: 'An upset customer: the five steps',
+    back: 'Listen → Name the impact → Own your part → Next step with a time → Confirm in writing.',
+  },
+  {
+    act: 'structure',
+    front: 'The follow-up after an incident with a customer',
+    back: 'Three lines within a day: what happened, what we fixed, what we changed.',
+  },
+  {
+    act: 'boardroom',
+    front: 'Take the floor in a busy meeting',
+    back: "Name + headline: 'Priya, one point on cost before we decide.' No 'sorry', 'just' or 'small'.",
+  },
+  {
+    act: 'boardroom',
+    front: 'The persuasive point',
+    back: 'Their goal → your option → the cost of no → the ask.',
+  },
+  {
+    act: 'boardroom',
+    front: 'Win the outcome, not the argument',
+    back: 'Steelman their view, find common ground, offer a test instead of a fight.',
+  },
+  {
+    act: 'boardroom',
+    front: 'Speak a win',
+    back: 'Result → Number → How → Next. Use I for what you did, we for the team.',
+  },
+  {
+    act: 'boardroom',
+    front: 'The next-level question',
+    back: "'I want to reach ____ within a year. What would you need to see from me?'",
+  },
+  {
+    act: 'boardroom',
+    front: 'Three numbers before a negotiation',
+    back: 'Your goal, your walk-away point, your other options.',
+  },
+  {
+    act: 'boardroom',
+    front: 'Trade, never just give',
+    back: "'Yes, if…' — say yes to the need and put a price on it. Or give option A and option B.",
+  },
+  {
+    act: 'host',
+    front: 'The five networking moves',
+    back: 'Open with the shared moment → Ask → Share → Link → Close with a next step.',
+  },
+  {
+    act: 'host',
+    front: "'Tell me about yourself'",
+    back: 'Present → Past → Future, 60–90 seconds, ending with why this role.',
+  },
+  {
+    act: 'host',
+    front: 'STAR timing out loud',
+    back: 'Situation + Task 15 s · Action 45 s (I, not we) · Result 15 s (a number and a lesson).',
+  },
 ];
