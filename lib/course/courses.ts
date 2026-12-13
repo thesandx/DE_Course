@@ -100,13 +100,13 @@ export const COURSES: readonly CourseInfo[] = [
     short: 'Talk',
     tagline: 'Simple English, world-class stage',
     summary:
-      'Eight acts from your first recorded take to a keynote: plain global English, pace and word stress, answer-first structure, stories, boardroom answers, hosting and the main stage. A studio listens to you, counts your fillers, plays model lines to copy and lets you interview an AI guest.',
+      'Eight acts from your first recorded take to a keynote: plain global English, pace and word stress, answer-first structure, stories, boardroom answers and negotiation, networking and interviews, hosting and the main stage. A studio listens to you, counts your fillers, plays model lines to copy and lets you interview an AI guest.',
     status: 'open',
     hue: 10,
     href: '/spotlight',
     learn: { href: '/spotlight/acts', label: 'Acts' },
     practice: { href: '/spotlight/studio', label: 'Studio' },
-    facts: ['8 acts', '27 lessons', '8 studio rooms'],
+    facts: ['8 acts', '35 lessons', '8 studio rooms'],
   },
   {
     slug: 'gcp-architect',

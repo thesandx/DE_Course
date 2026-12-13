@@ -92,8 +92,8 @@ describe('Spotlight catalogue integrity', () => {
     expect(actCode(ACTS[2] ?? ACTS[0]!)).toBe('Act 2');
   });
 
-  it('has 27 lessons with slugs that do not clash with the mission and drill routes', () => {
-    expect(allLessons()).toHaveLength(27);
+  it('has 35 lessons with slugs that do not clash with the mission and drill routes', () => {
+    expect(allLessons()).toHaveLength(35);
     for (const act of ACTS) {
       const slugs = act.lessons.map((lesson) => lesson.slug);
       expect(new Set(slugs).size, act.slug).toBe(slugs.length);
@@ -160,8 +160,8 @@ describe('Spotlight catalogue integrity', () => {
     expect(getRoom('sprint')).toBeUndefined();
   });
 
-  it('has 40 stage incidents on real acts, each with a real answer and a transcript', () => {
-    expect(INCIDENTS).toHaveLength(40);
+  it('has 48 stage incidents on real acts, each with a real answer and a transcript', () => {
+    expect(INCIDENTS).toHaveLength(48);
     for (const incident of INCIDENTS) {
       expect(getAct(incident.act), incident.title).toBeDefined();
       expect(incident.transcript.trim(), incident.title).not.toBe('');
@@ -188,16 +188,16 @@ describe('Spotlight catalogue integrity', () => {
   });
 
   it('has cards, sprint rounds and phrases that are complete', () => {
-    expect(CARDS).toHaveLength(52);
+    expect(CARDS).toHaveLength(68);
     for (const card of CARDS) expect(getAct(card.act), card.front).toBeDefined();
     expect(cardsFor('voice').map((card) => card.id)[0]).toBe(cardId('voice', 0));
-    expect(SPRINT).toHaveLength(46);
+    expect(SPRINT).toHaveLength(56);
     for (const round of SPRINT) {
       const options = [round.answer, ...round.distractors];
       expect(new Set(options).size, round.scenario).toBe(options.length);
       expect(options.length, round.scenario).toBeGreaterThanOrEqual(3);
     }
-    expect(PHRASE_GROUPS).toHaveLength(10);
+    expect(PHRASE_GROUPS).toHaveLength(15);
     expect(PHRASE_SWAPS).toHaveLength(32);
     for (const group of PHRASE_GROUPS) expect(group.items.length, group.group).toBeGreaterThan(2);
     for (const swap of PHRASE_SWAPS) expect(swap.prefer.trim(), swap.avoid).not.toBe('');
@@ -251,7 +251,7 @@ describe('Spotlight catalogue integrity', () => {
 
 describe('the rewrite dojo', () => {
   it('accepts its own answer for every task, in any case', () => {
-    expect(DOJO).toHaveLength(28);
+    expect(DOJO).toHaveLength(34);
     for (const task of DOJO) {
       for (const pattern of task.need) expect(() => new RegExp(pattern, 'i')).not.toThrow();
       expect(isRewriteRight(task, task.answer), task.task).toBe(true);
@@ -325,7 +325,7 @@ describe('summarizeSpotlight', () => {
       xp: 0,
       streak: 0,
       lessonsDone: 0,
-      lessonsTotal: 27,
+      lessonsTotal: 35,
       actsCleared: 0,
       actsTotal: 8,
       studioWins: 0,
@@ -339,7 +339,7 @@ describe('summarizeSpotlight', () => {
   it('counts a finished season and names recent items', () => {
     const summary = summarizeSpotlight(allDone(), TODAY);
     expect(summary).toMatchObject({
-      lessonsDone: 27,
+      lessonsDone: 35,
       actsCleared: 8,
       studioWins: 8,
       examPassed: true,

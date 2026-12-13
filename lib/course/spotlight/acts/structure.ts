@@ -8,7 +8,7 @@ export const act: SpotlightAct = {
   tag: 'Answer first, then explain',
   hue: 13,
   story:
-    'Thursday. A VP asks you a simple question in the corridor, and you answer with the whole history of the project. She says: "So… is that a yes?" Today you learn the structures senior speakers use without thinking.',
+    'Thursday. A VP asks you a simple question in the corridor, and you answer with the whole history of the project. She says: "So… is that a yes?" Today you learn the structures senior speakers use without thinking, including the one that calms an angry customer.',
   lessons: [
     {
       slug: 'answer-first',
@@ -258,6 +258,100 @@ export const act: SpotlightAct = {
         },
       ],
     },
+    {
+      slug: 'calm-the-customer',
+      title: 'Calm an upset customer or stakeholder',
+      pain: 'A client joins the call angry: "Your pipeline broke our dashboard again. This is the third time." You start to explain the root cause in detail. He gets angrier, because he hears excuses, not help.',
+      fix: 'So you use **listen, name, own, next, confirm**: let them finish, name the impact in their words, own your part, give the next step with a time, then confirm it in writing.',
+      body: `
+        ### First the person, then the problem
+
+        An upset person cannot hear a technical explanation yet. First they need to know that you understand the impact on them. Only then can they listen to the fix.
+
+        | Step | Say | Do not say |
+        |---|---|---|
+        | **Listen** | (Silence. Let them finish. Take notes.) | "Yes, but…" |
+        | **Name** | "So your sales team had no numbers for this morning's review." | "I understand your frustration." (sounds like a script) |
+        | **Own** | "That's on us. Our job failed and our alert didn't reach the right person." | "Actually, the source system sent bad data only." |
+        | **Next** | "The data will be back by 11 a.m. your time. I'll call you at 11:15 to confirm." | "We will look into it." |
+        | **Confirm** | "I'll send this plan in an email within 15 minutes." | (Nothing in writing.) |
+
+        > [!remember]
+        > **Listen** → **Name** → **Own** → **Next** → **Confirm**
+
+        ### Own your part, not every part
+
+        Owning is not the same as taking all the blame. If the source system sent bad data, say it after you own your part: "Our check should have caught it. We are adding that check this week." Leaders trust the person who fixes, not the person who explains whose fault it was.
+
+        ### Lower your voice, slow down
+
+        When the other person gets louder and faster, go a little lower and slower. Use the Connect voice from the [four voices lesson](/spotlight/acts/voice/four-voices). Your calm slows the room down.
+
+        ### After the fix: the follow-up
+
+        Within a day, send three lines: what happened, what you fixed, what you changed so it does not happen again. The follow-up is often what the customer remembers.
+      `,
+      bridge: [
+        ['Explain the root cause first', 'Name their impact first, then the fix'],
+        ["'We will look into it'", "'Data back by 11 a.m. I'll call you at 11:15.'"],
+      ],
+      files: [
+        {
+          name: 'upset_customer_script.txt',
+          text: 'Name: "So ____ (their impact, in their words)."\nOwn: "That\'s on us. ____ (our part)."\nNext: "____ (fix) by ____ (time, their time zone). I\'ll ____ (check-in) at ____."\nConfirm: "I\'ll send this in an email within 15 minutes."\nFollow-up (next day): What happened · What we fixed · What we changed',
+        },
+      ],
+      lab: [
+        {
+          text: 'Say the full response out loud, slowly and a little lower than your normal voice.',
+          script:
+            "So your sales team / had no numbers / for this morning's review. //\nThat's on us. / Our job failed, / and our alert / didn't reach the right person. //\nThe data will be back / by 11 a.m. your time. //\nI'll call you at 11:15 / to confirm. //",
+          result: 'About 110 words a minute, falling at the end of each sentence.',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'Name the impact first.',
+          predict: {
+            prompt: 'The customer has just finished shouting. What is your first sentence?',
+            options: [
+              "'So your team had no numbers for this morning's review.'",
+              "'The root cause was a schema change in the source system.'",
+              "'I understand your frustration, sir.'",
+              "'This was not our fault.'",
+            ],
+            answers: [0],
+            why: 'Naming the impact in their words shows you listened. A root cause comes later; a script line and a defence both make it worse.',
+          },
+        },
+        {
+          text: 'Ask a friend, or the AI guest in the [Host Desk](/spotlight/studio/host), to play an angry customer. Use the five steps. Record it.',
+          result:
+            'You speak less than the customer in the first minute, and your first full sentence names their impact.',
+          partner: true,
+          record: true,
+        },
+        {
+          text: 'Break it: answer the same complaint by explaining the root cause first. Notice how long you talk before the customer hears a fix.',
+          result:
+            'Usually more than a minute. To the customer, every second of it sounds like an excuse.',
+          breakIt: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'order',
+          prompt: 'Put the steps for an upset customer in order.',
+          steps: [
+            'Listen until they finish',
+            'Name the impact in their words',
+            'Own your part',
+            'Give the next step with a time',
+            'Confirm it in writing',
+          ],
+          why: 'The person needs to feel heard before they can hear a plan, and a plan in writing is a plan they can trust.',
+        },
+      ],
+    },
   ],
   mission: {
     title: 'Structure your signature talk',
@@ -268,6 +362,7 @@ export const act: SpotlightAct = {
       "Add one analogy and one 'number people can feel'",
       'Answer five typical leader questions with PREP, each under 30 seconds, recorded',
       'Explain your work to a non-technical person and get it back in one sentence',
+      'Role-play an upset customer with listen, name, own, next, confirm',
     ],
     hint: "Use the Talk Builder's 'Problem, solution, benefit' or 'Apple-style launch' template for the talk, and 'PREP answer' for the questions.",
     solution:

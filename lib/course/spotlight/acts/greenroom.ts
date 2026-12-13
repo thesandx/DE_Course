@@ -8,7 +8,7 @@ export const act: SpotlightAct = {
   tag: 'Baseline, honest verdict, daily workout',
   hue: 1,
   story:
-    "Before every big show, speakers wait in the green room. This is yours. You will record your first take, hear an honest review of the Speak Well course from a coach's point of view, and set up a 20-minute daily workout that fits around a full-time job.",
+    "Before every big show, speakers wait in the green room. This is yours. You will record your first take, hear an honest review of the Speak Well course from a coach's point of view, and set up a 20-minute daily workout that fits around a full-time job. Then you learn two habits that keep you talking: breaking the perfection loop, and recovering when your mind goes blank.",
   lessons: [
     {
       slug: 'baseline-take',
@@ -241,6 +241,226 @@ export const act: SpotlightAct = {
         },
       ],
     },
+    {
+      slug: 'perfection-loop',
+      title: 'Break the perfection loop',
+      pain: 'You know the answer in the meeting. But you wait for the perfect sentence, the perfect grammar and the perfect moment. The moment passes. Someone else says your idea, worse, and gets the credit.',
+      fix: 'So you use the **good-enough rule**: say the idea at 70% polish, inside the first two minutes of the topic. Clear beats perfect, and early beats clear-but-late.',
+      body: `
+        ### How the loop works
+
+        1. You have an idea.
+        2. You build the sentence in your head and check the grammar.
+        3. You find a small problem, so you start again.
+        4. The topic moves on. You stay silent, and you feel worse.
+        5. Next time, the fear is bigger, so the checking takes longer.
+
+        Each turn of the loop makes the next one stronger. Silence feels safe, but in a meeting silence reads as "no opinion".
+
+        ### What listeners really notice
+
+        | You worry about | They notice |
+        |---|---|
+        | A wrong article ("a" or "the") | Almost never |
+        | Your accent | Only when you speak too fast |
+        | A small grammar slip | Rarely, and they forget it in seconds |
+        | Whether you had an idea | Always |
+        | Whether you said it in time | Always |
+
+        > [!remember]
+        > **Idea** → **first sentence in 5 words** → **say it** → **fix it in the next sentence if needed**
+
+        ### Three tools that stop the loop
+
+        - **The 5-word start.** Begin with a short chunk you already own: "One idea here." "Quick point." "I see a risk." Once you are speaking, the rest comes.
+        - **The two-minute rule.** Speak inside the first two minutes of a topic. After that, the cost of entering grows every minute.
+        - **Repair, don't restart.** If a sentence goes wrong, add "Let me say that better" and say it again. Native speakers do this all the time.
+
+        ### Perfect is a practice tool, not a meeting tool
+
+        Aim for perfect in the studio: in the Mic Lab, in the dojo, in your rehearsals. In the meeting, aim for clear and on time. The studio work raises your 70% every month.
+      `,
+      note: 'Preparation is not the loop. Preparing three key points before a meeting is smart. The loop is polishing a sentence while the meeting moves on without you.',
+      bridge: [
+        ['Wait until the sentence is perfect', 'Say it at 70%, then repair it out loud'],
+        ['Stay silent so you make no mistake', 'Speak in the first two minutes of the topic'],
+      ],
+      files: [
+        {
+          name: 'five_word_starts.txt',
+          text: 'One idea here.\nQuick point.\nI see a risk.\nCan I add something?\nI have a question.\nHere is another option.\nLet me build on that.\nI see it differently.',
+        },
+      ],
+      lab: [
+        {
+          text: 'Say each five-word start out loud three times, until it comes out without thinking.',
+          script:
+            'One idea here. //\nQuick point. //\nI see a risk. //\nCan I add something? //\nLet me build on that. //',
+          result: 'Each start comes out in under two seconds, with no "um" before it.',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'The idea on time wins.',
+          predict: {
+            prompt:
+              'In a design review, which leaves the stronger impression on a senior engineer?',
+            options: [
+              'A useful idea said early, with one small grammar slip',
+              'A perfect sentence said ten minutes after the topic closed',
+              'Silence, because you were not sure of the grammar',
+              'A long, careful message in the chat after the meeting',
+            ],
+            answers: [0],
+            why: 'People remember who moved the discussion forward. A small slip fades in seconds; a missed moment does not come back.',
+          },
+        },
+        {
+          text: 'Spin [Topic Roulette](/spotlight/studio/roulette). Give yourself only 3 seconds to think, not 15. Start with a five-word start and keep going for 45 seconds.',
+          result:
+            'You will make small mistakes. Count them, then notice that the message still came through.',
+          record: true,
+        },
+        {
+          text: 'Break it: take the same topic, and stop and restart every time you hear a mistake. Compare the two takes.',
+          result:
+            'The restart take is slower, has more fillers and sounds less sure, even though it has fewer slips.',
+          breakIt: true,
+        },
+        {
+          text: 'In your next meeting, speak inside the first two minutes of one topic. Use a five-word start.',
+          script:
+            'Meeting: ____\nMy five-word start: ____\nDid I speak in the first two minutes? yes / no',
+          realWorld: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'choice',
+          prompt:
+            'Halfway through your sentence in a meeting, you hear a grammar mistake. What do you do?',
+          options: [
+            "Keep going, or say 'Let me say that better' and repair it",
+            'Stop and apologise for your English',
+            'Stop talking and let someone else continue',
+            'Start the whole sentence again from the first word',
+          ],
+          answers: [0],
+          why: 'A repair is normal speech. An apology and a silence both make the slip bigger than it was.',
+        },
+      ],
+    },
+    {
+      slug: 'mind-goes-blank',
+      title: 'When your mind goes blank',
+      pain: 'You are in the middle of your update. A director looks up from her laptop. Suddenly, there is nothing in your head. Three seconds feel like a minute. You say "um, so, basically, um" and your face goes hot.',
+      fix: 'So you use the **blank-mind kit**: stop, breathe, then use one of three bridges: **repeat your last point**, **say where you are going**, or **ask a question**. Then prevent the next blank with a three-word map.',
+      body: `
+        ### Why it happens
+
+        Stress hormones make it hard to pull words out of memory. Your knowledge is still there. The way to it is blocked for a few seconds. When you fight it with fillers, you stay stressed and the block lasts longer. When you breathe, it clears faster.
+
+        ### The kit: stop, breathe, bridge
+
+        1. **Stop.** Close your mouth. No filler. A silent pause looks like thinking.
+        2. **Breathe.** One slow breath out through your mouth. It takes about three seconds.
+        3. **Bridge.** Use one of these:
+
+        | Bridge | Say | Why it works |
+        |---|---|---|
+        | Repeat | "So, the key point again: the launch is on track." | Saying it out loud often brings back the next point. |
+        | Signpost | "That's the status. Now, the risk." | Your map tells you what comes next. |
+        | Question | "Before I go on, any questions on the status?" | It gives you ten seconds and looks generous. |
+
+        If nothing comes back, say it honestly and calmly: "I've lost my next point. Let me check my notes." Then look at them. Nobody minds. People mind panic, not notes.
+
+        ### Prevention: the three-word map
+
+        Before every talk or update, write three words on a sticky note or the top of your slide notes: for example **status · risk · ask**. If your mind goes blank, your eyes go to the map, and the next word gives you the next sentence.
+
+        > [!remember]
+        > **Stop** → **Breathe** → **Bridge** (repeat · signpost · question) → **Map**
+
+        ### Practise the blank
+
+        A pilot trains for engine failure on purpose. Do the same: in the studio, stop yourself in the middle of a take and use a bridge. After a few rounds, a real blank feels familiar, not frightening. The [breath coach](/spotlight/studio/breath) trains the breathing part.
+      `,
+      bridge: [
+        ["Fill the blank with 'um, so, basically'", 'Stop, breathe out, then bridge'],
+        ['Hope you will remember everything', 'Keep a three-word map in sight'],
+      ],
+      files: [
+        {
+          name: 'blank_mind_kit.txt',
+          text: 'STOP. Close mouth. No filler.\nBREATHE. One slow breath out.\nBRIDGE:\n  Repeat: "So, the key point again: ____."\n  Signpost: "That\'s ____. Now, ____."\n  Question: "Before I go on, any questions on ____?"\n  Honest: "I\'ve lost my next point. Let me check my notes."\nMAP for today: ____ · ____ · ____',
+        },
+      ],
+      lab: [
+        {
+          text: 'Learn the three bridges until you can say each one without thinking.',
+          script:
+            "So, / the key point again: / the launch is on track. //\nThat's the status. / Now, / the risk. //\nBefore I go on, / any questions on the status? //",
+          result: 'Calm and slow. Each bridge sounds planned, not rescued.',
+        },
+        {
+          text: 'Before you try it, make a prediction.',
+          result: 'The silent pause wins.',
+          predict: {
+            prompt:
+              'Your mind goes blank for three seconds. Which looks more confident to the room?',
+            options: [
+              'Three seconds of calm silence, then a bridge',
+              "Three seconds of 'um, so, basically'",
+              'An apology for being nervous',
+              'Talking faster to cover the gap',
+            ],
+            answers: [0],
+            why: 'Silence reads as thinking. Fillers and apologies show the panic that the room otherwise would not see.',
+          },
+        },
+        {
+          text: 'Write a three-word map for a 2-minute update on your current project. Record the update in the [Mic Lab](/spotlight/studio/mic). Halfway through, stop on purpose, breathe, and use a bridge.',
+          script: 'Map: ____ · ____ · ____',
+          result: 'In the playback, the planned blank sounds like a pause, not a problem.',
+          record: true,
+        },
+        {
+          text: 'Ask a friend to clap at a random moment while you speak. When they clap, stop and use the kit.',
+          result: 'After three or four claps, you can restart in under five seconds.',
+          partner: true,
+        },
+        {
+          text: 'Break it: when the friend claps, fill the gap with fillers until you remember. Listen to both versions.',
+          result:
+            'The filler version sounds lost. The kit version sounds like a speaker who chose to pause.',
+          breakIt: true,
+        },
+      ],
+      checks: [
+        {
+          type: 'order',
+          prompt: 'Put the blank-mind kit in order.',
+          steps: [
+            'Stop and close your mouth',
+            'Breathe out slowly',
+            'Use a bridge: repeat, signpost or question',
+            'Look at your three-word map for the next point',
+          ],
+          why: 'Stop the fillers first, calm the body second, then use words that buy time and lead you back to the map.',
+        },
+        {
+          type: 'choice',
+          prompt: 'What is the best way to prevent a blank in a 5-minute update?',
+          options: [
+            'A three-word map you can see while you speak',
+            'Memorise the full script word for word',
+            'Speak faster so there is no time to forget',
+            'Read every word from the slides',
+          ],
+          answers: [0],
+          why: 'A full script breaks when one word is lost. A three-word map always shows you the next point.',
+        },
+      ],
+    },
   ],
   mission: {
     title: 'Opening night prep',
@@ -251,6 +471,7 @@ export const act: SpotlightAct = {
       'Put a 20-minute daily slot in your calendar, and aim for 100 XP a day',
       'Finish one full Topic Roulette round and note your fillers per minute',
       "Choose three 'Keep' habits from the coach's verdict to start this week",
+      'Write your five-word starts and a three-word map for your next update',
     ],
     hint: "The Mic Lab is in the Studio. If the mic button doesn't show, record on your phone, copy the phone's transcript, and paste it in.",
     solution:
