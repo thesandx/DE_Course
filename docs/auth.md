@@ -113,7 +113,22 @@ It is created at sign-in, inside a transaction, because two requests from the sa
 - `dateOfBirth` is a `YYYY-MM-DD` string, not a `Date`. A birthday is a calendar day, not an instant, and a `Date` moves it by a day in some time zones.
 - `dateOfBirth` and `gender` are optional in the schema permanently. Profiles from before these fields have no value, and only the user can supply one. There is nothing to backfill.
 - `null` clears a field.
-- Phone and email come from sign-in. The user cannot edit them here.
+- Phone and email come from sign-in. The user cannot type them into the form. They add a way to sign in instead — see [Sign-in methods](#sign-in-methods).
+
+### Sign-in methods
+
+One account can have both Google and a phone. Then either way opens the same uid, and so the same progress in `learners/{uid}`. The decision is [ADR-0026](./adr/0026-link-google-and-phone-to-one-account.md).
+
+`/profile` shows "Ways to sign in". `components/profile/SignInMethods.tsx` lists the phone number and the Google email, and offers to add the missing one:
+
+- **Add number.** The person types the number and verifies an OTP. `useFirebaseAuth().sendLinkCode` calls `linkWithPhoneNumber`, and `confirmVerificationCode` links.
+- **Add Google.** `useFirebaseAuth().linkGoogle` calls `linkWithPopup`.
+
+After a link, the hook posts a fresh ID token to `POST /api/auth/session`. The new cookie carries the phone or email, and `ensureUserProfile` stores it.
+
+The link needs the account as a Firebase user in the browser. When the SDK does not hold it, `POST /api/auth/link-token` mints a custom token for the session's uid. The route takes no uid from the body.
+
+A number or a Google account that belongs to another account fails with `auth/credential-already-in-use`. The page tells the person in words. Nothing is merged, and no second account is made.
 
 ### Erasure
 

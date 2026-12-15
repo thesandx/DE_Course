@@ -32,9 +32,23 @@ export type IconName =
   | 'terminal'
   | 'mic'
   | 'stop'
-  | 'video';
+  | 'video'
+  | 'phone'
+  | 'mail';
 
 const PATHS: Record<IconName, React.ReactNode> = {
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2.5" />
+      <path d="M11 17.5h2" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+      <path d="M4.5 7l7.5 6 7.5-6" />
+    </>
+  ),
   home: <path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z" />,
   book: (
     <>

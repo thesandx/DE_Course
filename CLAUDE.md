@@ -217,7 +217,7 @@ browser bundle.
 | `repository.ts`            | Typed, zod-validated, cursor-paginated collections                           |
 | `storage.service.ts`       | Signed upload/read URLs, upload verification, server writes and reads        |
 | `sharded-counter.ts`       | Counters above one write per second                                          |
-| `auth.service.ts`          | Session cookies: mint, verify, revoke. `requireUser()` gates a write         |
+| `auth.service.ts`          | Session cookies: mint, verify, revoke; link tokens. `requireUser()` gates    |
 | `user.service.ts`          | `users/{uid}` profiles, keyed by the Firebase uid                            |
 | `firebase-admin.client.ts` | The lazy Admin app. **Auth only** — never Firestore or Storage               |
 | `openrouter.service.ts`    | Model calls. Holds the OpenRouter key; streams text, transcribes speech      |
@@ -484,6 +484,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0023](./docs/adr/0023-transcribe-mic-lab-takes-from-their-recording.md)                 | Each Mic Lab take keeps its sound, and a speech-to-text model on the server writes its transcript — over the browser's live speech-to-text alone       |
 | [0024](./docs/adr/0024-clean-mic-lab-sound-on-the-device.md)                             | Mic Lab sound is cleaned on the device by the GTCRN noise model from a pinned CDN file — over browser suppression alone                                |
 | [0025](./docs/adr/0025-share-one-metro-engine-between-the-gcp-exam-courses.md)           | The GCP Data Engineer and Cloud Architect courses share one metro engine and its screens — over a copy of the GCP course                               |
+| [0026](./docs/adr/0026-link-google-and-phone-to-one-account.md)                          | Google and phone sign-in link to one account from the profile, so both open the same progress — over a uid map, over an automatic merge                |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

@@ -200,3 +200,24 @@ export async function revokeSessions(uid: string): Promise<void> {
   await getFirebaseAuth().revokeRefreshTokens(uid);
   logger.info('Sessions revoked', { uid });
 }
+
+/**
+ * A one-time Firebase custom token for the signed-in user, so the browser can
+ * add a second way to sign in to THIS account.
+ *
+ * The uid comes from the verified session, never from the caller, so the
+ * token can only ever sign the browser in as the account it already is. A
+ * custom token lasts one hour and the client spends it at once.
+ *
+ * Signing it needs no key file: on Cloud Run the Admin SDK asks IAM to sign
+ * with the runtime account, which holds `roles/iam.serviceAccountTokenCreator`
+ * on itself for signed URLs already (trap 15).
+ */
+export async function createLinkToken(user: SessionUser): Promise<string> {
+  if (!env.authEnabled) {
+    throw new UnauthenticatedError('Sign-in is not configured for this deployment.');
+  }
+  const token = await getFirebaseAuth().createCustomToken(user.uid);
+  logger.info('Link token created', { uid: user.uid });
+  return token;
+}

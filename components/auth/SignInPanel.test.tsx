@@ -14,6 +14,8 @@ const auth: UseFirebaseAuth = {
   available: true,
   signInWithGoogle: vi.fn(async () => true),
   sendVerificationCode: vi.fn(async () => true),
+  sendLinkCode: vi.fn(async () => true),
+  linkGoogle: vi.fn(async () => true),
   confirmVerificationCode: vi.fn(async () => true),
   signOut: vi.fn(async () => {}),
   reset: vi.fn(),
