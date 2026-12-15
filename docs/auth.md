@@ -78,7 +78,7 @@ import { SignOutButton } from '@/components/auth/SignOutButton';
 `/sign-in` behaves like a native app screen. It has an on-screen back arrow, so the user does not need the browser's back button. The phone flow has two steps on one route:
 
 1. **Phone number.** The country code is a separate, prefilled choice. The user types only the national number. `lib/phone.ts` joins the two into E.164 and checks the digit count before any SMS is sent.
-2. **OTP.** The screen shows the number the OTP went to. Six digits verify at once. "Resend OTP" unlocks after 30 seconds, because each SMS costs money.
+2. **OTP.** The screen shows the number the OTP went to. `components/ui/OtpInput.tsx` shows one box per digit and takes digits only. A paste or the SMS autofill fills every box. Six digits verify at once. "Resend OTP" unlocks after 30 seconds, because each SMS costs money.
 
 The back arrow on the OTP step returns to the phone step and keeps the number, so the user can correct it.
 
@@ -128,7 +128,17 @@ After a link, the hook posts a fresh ID token to `POST /api/auth/session`. The n
 
 The link needs the account as a Firebase user in the browser. When the SDK does not hold it, `POST /api/auth/link-token` mints a custom token for the session's uid. The route takes no uid from the body.
 
-A number or a Google account that belongs to another account fails with `auth/credential-already-in-use`. The page tells the person in words. Nothing is merged, and no second account is made.
+A Google account that belongs to another account fails with `auth/credential-already-in-use`. The page tells the person in words.
+
+A phone number that belongs to another account fails with `auth/account-exists-with-different-credential`, after a correct OTP. The page then offers "Move number here" ([ADR-0027](./adr/0027-move-a-phone-number-with-its-progress.md)):
+
+1. The browser signs in to the other account with the OTP proof from the error.
+2. It posts that account's ID token to `POST /api/auth/move-phone`.
+3. `verifyPhoneOwner` checks the token: a phone sign-in, under ten minutes old, not revoked, and another uid.
+4. `mergeLearnerFrom` copies the other account's progress into the session's `learners/{uid}`.
+5. `movePhoneNumber` takes the number off the other account and puts it on this one. It disables the other account when it has no other way in. It never deletes it.
+
+To restore a disabled account, run `updateUser(uid, { disabled: false })` with the Admin SDK.
 
 ### Erasure
 

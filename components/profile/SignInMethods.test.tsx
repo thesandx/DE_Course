@@ -11,6 +11,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => router }));
 const auth: UseFirebaseAuth = {
   step: 'idle',
   error: null,
+  phoneTaken: false,
+  movePhoneHere: vi.fn(),
   available: true,
   signInWithGoogle: vi.fn(),
   sendVerificationCode: vi.fn(),
@@ -82,6 +84,30 @@ describe('SignInMethods', () => {
     };
     render(<SignInMethods uid={UID} email={null} phoneNumber="+919876543210" />);
     expect(screen.getByRole('alert')).toHaveTextContent('already used by another account');
+  });
+
+  it('offers to move a number that has its own account', async () => {
+    vi.mocked(auth.sendLinkCode).mockResolvedValue(true);
+    vi.mocked(auth.confirmVerificationCode).mockResolvedValue(false);
+    vi.mocked(auth.movePhoneHere).mockResolvedValue(true);
+    const { rerender } = render(
+      <SignInMethods uid={UID} email="momo@example.com" phoneNumber={null} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Add number' }));
+    fireEvent.change(screen.getByLabelText('Phone number'), { target: { value: '98765 43210' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send OTP' }));
+    await screen.findByLabelText('OTP');
+
+    current = { ...auth, phoneTaken: true };
+    rerender(<SignInMethods uid={UID} email="momo@example.com" phoneNumber={null} />);
+    expect(
+      screen.getByRole('heading', { name: 'This number has its own account' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Google email/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Move number here' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Number moved here');
+    expect(auth.movePhoneHere).toHaveBeenCalledWith(UID);
   });
 
   it('renders nothing when sign-in is not configured', () => {

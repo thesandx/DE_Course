@@ -59,3 +59,4 @@ Do **not** write one for a routine choice with an obvious answer. An ADR per pul
 | [0024](./0024-clean-mic-lab-sound-on-the-device.md)                             | Clean the Mic Lab's sound on the device with a small noise model                | Accepted |
 | [0025](./0025-share-one-metro-engine-between-the-gcp-exam-courses.md)           | Share one metro engine between the GCP exam courses                             | Accepted |
 | [0026](./0026-link-google-and-phone-to-one-account.md)                          | Link Google and phone sign-in to one account                                    | Accepted |
+| [0027](./0027-move-a-phone-number-with-its-progress.md)                         | Move a phone number to this account, with its progress                          | Accepted |
