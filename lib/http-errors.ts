@@ -38,6 +38,7 @@ const BY_NAME: Record<string, { status: number; code: string; exposeDetail: bool
   // owner of the resource — that would confirm it exists to a stranger.
   UnauthenticatedError: { status: 401, code: 'unauthenticated', exposeDetail: true },
   ForbiddenError: { status: 403, code: 'forbidden', exposeDetail: true },
+  PhoneMoveError: { status: 409, code: 'phone_move_refused', exposeDetail: true },
   InvalidStoragePathError: { status: 400, code: 'invalid_path', exposeDetail: true },
   UploadRejectedError: { status: 400, code: 'upload_rejected', exposeDetail: true },
   UnknownCourseItemError: { status: 400, code: 'unknown_item', exposeDetail: true },

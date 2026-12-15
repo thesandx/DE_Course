@@ -3,6 +3,7 @@ import 'server-only';
 import { z } from 'zod';
 
 import { COURSE_SLUGS, type CourseSlug } from '@/lib/course/courses';
+import { mergeLearnerRecords } from '@/lib/course/merge-learner';
 import {
   applyCourseCompletion,
   applyEnrollment,
@@ -168,6 +169,18 @@ async function writeLearner(
     if (!(error instanceof DocumentAlreadyExistsError)) throw error;
     return write();
   }
+}
+
+/**
+ * Copies another account's progress into the caller's, when a phone number
+ * moves from that account to this one (ADR-0027). Writes only the caller's
+ * document; the other account's document stays as it was, so nothing is lost
+ * if the move stops half way. Running it twice changes nothing more.
+ */
+export async function mergeLearnerFrom(user: SessionUser, fromUid: string): Promise<void> {
+  const from = await getLearnerRecord(fromUid);
+  await writeLearner(user, (before) => mergeLearnerRecords(before, from));
+  logger.info('Learner progress merged', { uid: user.uid, fromUid });
 }
 
 /** Joins a course. Joining twice keeps the first day. */

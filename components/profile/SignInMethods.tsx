@@ -8,7 +8,7 @@ import { Icon, type IconName } from '@/components/layout/Icon';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { OTP_LENGTH, OtpInput } from '@/components/ui/OtpInput';
 import { useFirebaseAuth } from '@/hooks/useFirebaseAuth';
 import { DEFAULT_DIAL_COUNTRY, formatPhoneForDisplay, toE164 } from '@/lib/phone';
 
@@ -30,8 +30,6 @@ const RECAPTCHA_CONTAINER_ID = 'link-phone-recaptcha';
 
 /** Each SMS costs money; the same wait as the sign-in screen. */
 const RESEND_AFTER_SECONDS = 30;
-
-const OTP_LENGTH = 6;
 
 export interface SignInMethodsProps {
   /** The session's uid. Linking checks the browser holds this account. */
@@ -194,6 +192,44 @@ export function SignInMethods({ uid, email, phoneNumber }: SignInMethodsProps) {
                 </div>
               </form>
             </>
+          ) : auth.phoneTaken ? (
+            <>
+              <header className="flex flex-col gap-1">
+                <h3 className="text-heading">This number has its own account</h3>
+                <p className="text-small text-ink-soft">
+                  You signed in with{' '}
+                  <span className="text-ink font-medium whitespace-nowrap">
+                    {formatPhoneForDisplay(e164)}
+                  </span>{' '}
+                  before, so it opened a separate account. Move the number here and that
+                  account&apos;s course progress comes with it. The old account then closes.
+                </p>
+              </header>
+              <ul className="text-small text-ink-soft flex list-disc flex-col gap-1 pl-5">
+                <li>Lessons, problems, streak days and study time are copied here.</li>
+                <li>Notes, highlights and Mic Lab takes stay with the old account.</li>
+              </ul>
+              <div className="flex items-center gap-3 sm:justify-end">
+                <Button variant="quiet" disabled={busy} onClick={cancel}>
+                  Cancel
+                </Button>
+                <Button
+                  disabled={busy}
+                  className="flex-1 sm:flex-none"
+                  onClick={() => {
+                    void auth.movePhoneHere(uid).then((moved) => {
+                      if (moved) {
+                        done(
+                          'Number moved here, with its progress. An OTP sign-in now opens this account.',
+                        );
+                      }
+                    });
+                  }}
+                >
+                  {busy ? 'Moving…' : 'Move number here'}
+                </Button>
+              </div>
+            </>
           ) : (
             <>
               <header className="flex flex-col gap-1">
@@ -213,23 +249,15 @@ export function SignInMethods({ uid, email, phoneNumber }: SignInMethodsProps) {
                   verify(otp);
                 }}
               >
-                <Input
+                <OtpInput
                   label="OTP"
                   {...(auth.error !== null && { error: auth.error })}
-                  name="otp"
                   value={otp}
-                  onChange={(event) => {
-                    const digits = event.target.value.replace(/\D/g, '').slice(0, OTP_LENGTH);
-                    setOtp(digits);
-                    if (digits.length === OTP_LENGTH) verify(digits);
-                  }}
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={OTP_LENGTH}
-                  pattern="\d{6}"
+                  onChange={setOtp}
+                  // Verify as soon as the last digit lands, as an SMS autofill expects.
+                  onComplete={verify}
+                  disabled={busy}
                   autoFocus
-                  required
-                  code
                 />
                 <Button type="submit" disabled={busy || otp.length !== OTP_LENGTH}>
                   {busy ? 'Verifying…' : 'Verify and add'}
@@ -267,7 +295,9 @@ export function SignInMethods({ uid, email, phoneNumber }: SignInMethodsProps) {
       )}
 
       {/* On the OTP step the error belongs to the field. */}
-      {auth.error !== null && view !== 'otp' && <Alert tone="danger" title={auth.error} />}
+      {auth.error !== null && (view !== 'otp' || auth.phoneTaken) && (
+        <Alert tone="danger" title={auth.error} />
+      )}
 
       {/* Firebase mounts the invisible reCAPTCHA here; it must exist before a send. */}
       <div id={RECAPTCHA_CONTAINER_ID} />

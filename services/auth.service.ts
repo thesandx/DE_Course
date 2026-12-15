@@ -221,3 +221,87 @@ export async function createLinkToken(user: SessionUser): Promise<string> {
   logger.info('Link token created', { uid: user.uid });
   return token;
 }
+
+/** Raised when a phone number cannot move to the caller's account. */
+export class PhoneMoveError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'PhoneMoveError';
+  }
+}
+
+/** How old the OTP sign-in that proves the number may be. */
+const PHONE_PROOF_MAX_AGE_SECONDS = 10 * 60;
+
+/** The account that owns a phone number, proven by a fresh OTP sign-in. */
+export interface PhoneOwner {
+  uid: string;
+  phoneNumber: string;
+}
+
+/**
+ * Checks the ID token of the OTHER account that holds a phone number.
+ *
+ * The browser gets it by signing in with the OTP the person just typed, so it
+ * proves they hold the phone now. It must be a phone sign-in, less than ten
+ * minutes old, not revoked, and for a different account than the session.
+ *
+ * @throws {PhoneMoveError} when any check fails.
+ */
+export async function verifyPhoneOwner(
+  session: SessionUser,
+  idToken: string,
+  now: Date = new Date(),
+): Promise<PhoneOwner> {
+  if (!env.authEnabled) {
+    throw new UnauthenticatedError('Sign-in is not configured for this deployment.');
+  }
+
+  let decoded: Awaited<ReturnType<ReturnType<typeof getFirebaseAuth>['verifyIdToken']>>;
+  try {
+    decoded = await getFirebaseAuth().verifyIdToken(idToken, true);
+  } catch (error) {
+    logger.warn('Rejected a phone proof token', {
+      uid: session.uid,
+      reason: error instanceof Error ? error.name : 'unknown',
+    });
+    throw new PhoneMoveError('That OTP could not be checked. Ask for a new one and try again.');
+  }
+
+  const phoneNumber = typeof decoded.phone_number === 'string' ? decoded.phone_number : null;
+  const fresh = now.getTime() / 1000 - decoded.auth_time <= PHONE_PROOF_MAX_AGE_SECONDS;
+  if (decoded.firebase.sign_in_provider !== 'phone' || phoneNumber === null || !fresh) {
+    throw new PhoneMoveError('That OTP is too old. Ask for a new one and try again.');
+  }
+  if (decoded.uid === session.uid) {
+    throw new PhoneMoveError('This number is already on your account.');
+  }
+  return { uid: decoded.uid, phoneNumber };
+}
+
+/**
+ * Moves a phone number from `owner` to the session's account.
+ *
+ * The order is deliberate. The number leaves the old account first, because
+ * Firebase allows one account per number. If the second step fails, the
+ * number is free, and the person adds it again with the normal OTP flow.
+ *
+ * An old account with no other way to sign in is DISABLED, not deleted. It
+ * keeps its data, and `updateUser(uid, { disabled: false })` restores it.
+ *
+ * @returns whether the old account was disabled.
+ */
+export async function movePhoneNumber(session: SessionUser, owner: PhoneOwner): Promise<boolean> {
+  const auth = getFirebaseAuth();
+
+  await auth.updateUser(owner.uid, { phoneNumber: null });
+  await auth.updateUser(session.uid, { phoneNumber: owner.phoneNumber });
+
+  const old = await auth.getUser(owner.uid);
+  const orphaned = old.providerData.length === 0;
+  if (orphaned) await auth.updateUser(owner.uid, { disabled: true });
+  await auth.revokeRefreshTokens(owner.uid);
+
+  logger.info('Phone number moved', { uid: session.uid, fromUid: owner.uid, orphaned });
+  return orphaned;
+}

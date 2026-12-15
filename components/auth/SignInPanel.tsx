@@ -7,7 +7,7 @@ import { AppBar } from '@/components/layout/AppBar';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Input } from '@/components/ui/Input';
+import { OTP_LENGTH, OtpInput } from '@/components/ui/OtpInput';
 import { useFirebaseAuth } from '@/hooks/useFirebaseAuth';
 import { DEFAULT_DIAL_COUNTRY, formatPhoneForDisplay, toE164 } from '@/lib/phone';
 import { cn } from '@/lib/utils';
@@ -31,8 +31,6 @@ const RECAPTCHA_CONTAINER_ID = 'firebase-recaptcha';
 
 /** How long before "Resend OTP" unlocks. Each SMS costs money; see docs/auth.md. */
 export const RESEND_AFTER_SECONDS = 30;
-
-const OTP_LENGTH = 6;
 
 const STEP_MOTION = {
   none: '',
@@ -219,24 +217,15 @@ export function SignInPanel({ redirectTo = '/' }: SignInPanelProps): React.JSX.E
                   verify(otp);
                 }}
               >
-                <Input
+                <OtpInput
                   label="OTP"
                   {...(auth.error !== null && { error: auth.error })}
-                  name="otp"
                   value={otp}
-                  onChange={(event) => {
-                    const digits = event.target.value.replace(/\D/g, '').slice(0, OTP_LENGTH);
-                    setOtp(digits);
-                    // Verify as soon as the last digit lands, as an SMS autofill expects.
-                    if (digits.length === OTP_LENGTH) verify(digits);
-                  }}
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={OTP_LENGTH}
-                  pattern="\d{6}"
+                  onChange={setOtp}
+                  // Verify as soon as the last digit lands, as an SMS autofill expects.
+                  onComplete={verify}
+                  disabled={busy}
                   autoFocus
-                  required
-                  code
                 />
                 <Button type="submit" size="lg" block disabled={busy || otp.length !== OTP_LENGTH}>
                   {busy ? 'Verifying…' : 'Verify OTP'}
