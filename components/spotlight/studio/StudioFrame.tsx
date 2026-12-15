@@ -1,5 +1,5 @@
 import { Icon } from '@/components/layout/Icon';
-import { STUDIO_WIN_XP } from '@/lib/course/spotlight/catalog';
+import { STUDIO_WIN_XP } from '@/lib/course/spotlight/rooms';
 import { cn } from '@/lib/utils';
 
 export interface StudioFrameProps {

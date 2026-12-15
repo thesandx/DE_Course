@@ -1,4 +1,4 @@
-import { DIFFICULTY_LABELS } from '@/lib/course/catalog';
+import { DIFFICULTY_LABELS } from '@/lib/course/difficulty';
 import { cn } from '@/lib/utils';
 import type { Difficulty } from '@/types/course';
 
