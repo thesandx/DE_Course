@@ -11,6 +11,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => router }));
 const auth: UseFirebaseAuth = {
   step: 'idle',
   error: null,
+  phoneTaken: false,
+  movePhoneHere: vi.fn(),
   available: true,
   signInWithGoogle: vi.fn(async () => true),
   sendVerificationCode: vi.fn(async () => true),

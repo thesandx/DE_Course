@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-15
 - **Deciders:** repository owner
+- **Superseded in part by:** [ADR-0027](./0027-move-a-phone-number-with-its-progress.md), for a number that belongs to another account.
 - **Extends:** [ADR-0005](./0005-use-firebase-auth-for-sign-in.md). Sign-in stays Firebase Auth with a server session cookie.
 
 ## Context

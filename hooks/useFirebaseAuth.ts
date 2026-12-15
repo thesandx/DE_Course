@@ -81,6 +81,16 @@ export interface UseFirebaseAuth {
   ) => Promise<boolean>;
   /** Adds a Google account to the signed-in account `uid`. */
   linkGoogle: (uid: string) => Promise<boolean>;
+  /**
+   * True when the OTP for "Add number" was right, but the number has its own
+   * account. `movePhoneHere` then moves it to this account.
+   */
+  phoneTaken: boolean;
+  /**
+   * Moves a number that `phoneTaken` found on another account to the
+   * signed-in account `uid`, and copies that account's progress. ADR-0027.
+   */
+  movePhoneHere: (uid: string) => Promise<boolean>;
   /** Confirms the OTP sent by `sendVerificationCode` or `sendLinkCode`. */
   confirmVerificationCode: (code: string) => Promise<boolean>;
   /** Clears the session cookie and the client's own auth state. */
@@ -111,15 +121,34 @@ const MESSAGES: Record<string, string> = {
  */
 const LINK_MESSAGES: Record<string, string> = {
   ...MESSAGES,
+  'auth/provider-already-linked': 'Your account already has this way to sign in.',
+  'auth/requires-recent-login': 'For your safety, sign out, sign in again, and then try once more.',
+  'auth/user-mismatch': 'That is a different account. Sign out and sign in again.',
+};
+
+/**
+ * Adding a phone: a number on another account comes back as
+ * `account-exists-with-different-credential` with a proof of the OTP. The
+ * hook keeps that proof and sets `phoneTaken`, so the screen can offer to move
+ * the number. This message is only the fallback when no proof came back.
+ */
+const PHONE_LINK_MESSAGES: Record<string, string> = {
+  ...LINK_MESSAGES,
+  'auth/account-exists-with-different-credential':
+    'This number already has its own account. Sign in with it to open that account.',
   'auth/credential-already-in-use':
-    'This is already used by another account. Sign in with it to open that account, or use a different one.',
+    'This number already has its own account. Sign in with it to open that account.',
+};
+
+/** Adding Google: the Google account, or its email, belongs to another account. */
+const GOOGLE_LINK_MESSAGES: Record<string, string> = {
+  ...LINK_MESSAGES,
+  'auth/credential-already-in-use':
+    'This Google account already has its own account here. Use a different Google account.',
   'auth/email-already-in-use':
     'That Google email is already used by another account. Use a different Google account.',
   'auth/account-exists-with-different-credential':
     'That Google email is already used by another account. Use a different Google account.',
-  'auth/provider-already-linked': 'Your account already has this way to sign in.',
-  'auth/requires-recent-login': 'For your safety, sign out, sign in again, and then try once more.',
-  'auth/user-mismatch': 'That is a different account. Sign out and sign in again.',
 };
 
 function codeOf(error: unknown): string {
@@ -131,8 +160,9 @@ function toMessage(error: unknown): string {
   return MESSAGES[codeOf(error)] ?? 'Sign-in failed. Try again.';
 }
 
-function toLinkMessage(error: unknown): string {
-  return LINK_MESSAGES[codeOf(error)] ?? 'That could not be added. Try again.';
+function toLinkMessage(error: unknown, kind: 'phone' | 'google'): string {
+  const messages = kind === 'phone' ? PHONE_LINK_MESSAGES : GOOGLE_LINK_MESSAGES;
+  return messages[codeOf(error)] ?? 'That could not be added. Try again.';
 }
 
 /**
@@ -230,6 +260,7 @@ async function currentUserFor(uid: string): Promise<User> {
 export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): UseFirebaseAuth {
   const [step, setStep] = useState<AuthStep>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [phoneTaken, setPhoneTaken] = useState(false);
 
   useEffect(() => {
     // A failure here is not shown: the action the user takes loads again and
@@ -241,6 +272,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
   const confirmationRef = useRef<ConfirmationResult | null>(null);
   /** Whether the pending OTP adds a phone (link) or signs in. Picks the messages. */
   const linkingRef = useRef(false);
+  /** The OTP proof for a number that belongs to another account. See `movePhoneHere`. */
+  const takenProofRef = useRef<FirebaseAuthSdk.AuthCredential | null>(null);
 
   const available = getFirebaseWebConfig() !== null;
 
@@ -359,7 +392,7 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
       } catch (caught) {
         verifierRef.current?.clear();
         verifierRef.current = null;
-        setError(toLinkMessage(caught));
+        setError(toLinkMessage(caught, 'phone'));
         setStep('idle');
         return false;
       }
@@ -382,7 +415,7 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
         const credential = await sdk.linkWithPopup(user, new sdk.GoogleAuthProvider());
         return await establishSession(credential.user);
       } catch (caught) {
-        setError(toLinkMessage(caught));
+        setError(toLinkMessage(caught, 'google'));
         return false;
       } finally {
         setStep('idle');
@@ -405,11 +438,73 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
         const credential = await confirmation.confirm(code);
         return await establishSession(credential.user);
       } catch (caught) {
-        setError(linkingRef.current ? toLinkMessage(caught) : toMessage(caught));
+        if (
+          linkingRef.current &&
+          codeOf(caught) === 'auth/account-exists-with-different-credential'
+        ) {
+          // The OTP was right, and the number has its own account. Keep the
+          // proof so the person can choose to move the number here.
+          const { sdk } = await loadClientAuth();
+          const proof = sdk.PhoneAuthProvider.credentialFromError(
+            caught as FirebaseAuthSdk.AuthError,
+          );
+          if (proof !== null) {
+            takenProofRef.current = proof;
+            setPhoneTaken(true);
+            setStep('awaiting-code');
+            return false;
+          }
+        }
+        setError(linkingRef.current ? toLinkMessage(caught, 'phone') : toMessage(caught));
         // Stay on the code step: a wrong digit should not mean re-sending an
         // SMS, which costs money and counts against the rate limit.
         setStep('awaiting-code');
         return false;
+      }
+    },
+    [establishSession],
+  );
+
+  const movePhoneHere = useCallback(
+    async (uid: string): Promise<boolean> => {
+      const proof = takenProofRef.current;
+      if (proof === null) {
+        setError('Ask for an OTP first.');
+        return false;
+      }
+
+      setStep('working');
+      setError(null);
+      try {
+        const { auth, sdk } = await loadClientAuth();
+        // Sign in to the account that holds the number. Its ID token is the
+        // server's proof that this person holds the phone now.
+        const owner = await sdk.signInWithCredential(auth, proof);
+        const idToken = await owner.user.getIdToken();
+
+        const response = await fetch('/api/auth/move-phone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+          signal: AbortSignal.timeout(30_000),
+        });
+        if (!response.ok) {
+          setError(
+            (await readServerMessage(response)) ?? 'The number could not be moved. Try again.',
+          );
+          return false;
+        }
+
+        // Back to this account in the browser, with a token that now carries
+        // the number, and a fresh session cookie.
+        takenProofRef.current = null;
+        setPhoneTaken(false);
+        return await establishSession(await currentUserFor(uid));
+      } catch (caught) {
+        setError(toLinkMessage(caught, 'phone'));
+        return false;
+      } finally {
+        setStep('idle');
       }
     },
     [establishSession],
@@ -434,6 +529,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
     verifierRef.current = null;
     confirmationRef.current = null;
     linkingRef.current = false;
+    takenProofRef.current = null;
+    setPhoneTaken(false);
     setStep('idle');
     setError(null);
   }, []);
@@ -441,6 +538,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
   return {
     step,
     error,
+    phoneTaken,
+    movePhoneHere,
     available,
     signInWithGoogle,
     sendVerificationCode,

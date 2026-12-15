@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { CodeEditorDemo } from '@/components/design/CodeEditorDemo';
 import { DialogDemo } from '@/components/design/DialogDemo';
+import { OtpInputDemo } from '@/components/design/OtpInputDemo';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { PageShell } from '@/components/layout/PageShell';
@@ -197,6 +198,10 @@ export default function DesignPage() {
               defaultValue="PLZ4K"
               error="Keys are 6 letters or numbers."
             />
+            <p className="text-small text-ink-soft">
+              An SMS code: one box per digit. Digits only; a paste or autofill fills every box.
+            </p>
+            <OtpInputDemo />
           </section>
 
           <section id="players" className="flex flex-col gap-5">

@@ -485,6 +485,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0024](./docs/adr/0024-clean-mic-lab-sound-on-the-device.md)                             | Mic Lab sound is cleaned on the device by the GTCRN noise model from a pinned CDN file — over browser suppression alone                                |
 | [0025](./docs/adr/0025-share-one-metro-engine-between-the-gcp-exam-courses.md)           | The GCP Data Engineer and Cloud Architect courses share one metro engine and its screens — over a copy of the GCP course                               |
 | [0026](./docs/adr/0026-link-google-and-phone-to-one-account.md)                          | Google and phone sign-in link to one account from the profile, so both open the same progress — over a uid map, over an automatic merge                |
+| [0027](./docs/adr/0027-move-a-phone-number-with-its-progress.md)                         | A number on another account moves here after its OTP, with that account's progress; the old account is disabled — over a refusal                       |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 
