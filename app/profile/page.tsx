@@ -7,6 +7,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Icon } from '@/components/layout/Icon';
 import { PageHeading } from '@/components/layout/PageHeading';
 import { ProfileForm } from '@/components/profile/ProfileForm';
+import { SignInMethods } from '@/components/profile/SignInMethods';
 import { ThemePicker } from '@/components/profile/ThemePicker';
 import { Avatar } from '@/components/ui/Avatar';
 import { Card } from '@/components/ui/Card';
@@ -37,7 +38,7 @@ import { requireUserProfile } from '@/services/user.service';
 
 export const metadata: Metadata = {
   title: 'Profile',
-  description: 'Your name, date of birth and gender, and the way you sign in.',
+  description: 'Your name, date of birth and gender, and the ways you sign in.',
   robots: { index: false, follow: false },
 };
 
@@ -166,9 +167,20 @@ async function ProfileDetails({ user }: { user: SessionUser }): Promise<React.JS
         <h2 id="account-heading" className="text-title">
           Account
         </h2>
+        <h3 className="text-heading">Ways to sign in</h3>
         <p className="text-small text-ink-soft">
-          Your phone number and email come from how you sign in, so they are not edited here.
+          Add both, and Google or an OTP to your phone opens this same account, with the same
+          progress.
         </p>
+        {/*
+          From the session, not the profile: the session's claims are what
+          Firebase holds now, and a link re-mints the cookie with the new one.
+        */}
+        <SignInMethods
+          uid={user.uid}
+          email={user.email ?? profile.email}
+          phoneNumber={user.phoneNumber ?? profile.phoneNumber}
+        />
         <ThemePicker className="mt-2" />
         <SignOutButton redirectTo="/" variant="secondary" block />
       </section>

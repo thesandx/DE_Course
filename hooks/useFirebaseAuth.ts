@@ -39,6 +39,16 @@ import { getFirebaseWebConfig } from '@/lib/firebase-config';
  * invitation to SMS pumping fraud — see docs/auth.md. The verifier is created
  * once, on first use, and reused: constructing a second one for the same
  * container throws.
+ *
+ * ## Adding a second way to sign in
+ *
+ * `sendLinkCode` and `linkGoogle` add a phone number or a Google account to
+ * the account that is ALREADY signed in, so both ways lead to the same uid and
+ * the same progress. They use Firebase's own linking (`linkWithPhoneNumber`,
+ * `linkWithPopup`), never a second sign-in. A number or a Google account that
+ * already belongs to another account is refused with
+ * `auth/credential-already-in-use`, and this hook says so in words. Nothing is
+ * merged and no second account is made. See docs/auth.md > Sign-in methods.
  */
 
 export type AuthStep = 'idle' | 'working' | 'awaiting-code';
@@ -60,7 +70,18 @@ export interface UseFirebaseAuth {
   signInWithGoogle: () => Promise<boolean>;
   /** Sends an OTP. `phoneNumber` must be E.164, e.g. `+919876543210`. */
   sendVerificationCode: (phoneNumber: string, recaptchaContainerId: string) => Promise<boolean>;
-  /** Confirms the OTP sent by `sendVerificationCode`. */
+  /**
+   * Sends an OTP to add `phoneNumber` to the signed-in account `uid`.
+   * Confirm it with `confirmVerificationCode`, which then links, not signs in.
+   */
+  sendLinkCode: (
+    phoneNumber: string,
+    recaptchaContainerId: string,
+    uid: string,
+  ) => Promise<boolean>;
+  /** Adds a Google account to the signed-in account `uid`. */
+  linkGoogle: (uid: string) => Promise<boolean>;
+  /** Confirms the OTP sent by `sendVerificationCode` or `sendLinkCode`. */
   confirmVerificationCode: (code: string) => Promise<boolean>;
   /** Clears the session cookie and the client's own auth state. */
   signOut: () => Promise<void>;
@@ -82,9 +103,36 @@ const MESSAGES: Record<string, string> = {
   'auth/operation-not-allowed': 'That sign-in method is not enabled for this app.',
 };
 
-function toMessage(error: unknown): string {
+/**
+ * Messages for adding a sign-in method. The same Firebase code means a
+ * different thing here: `credential-already-in-use` is the number or the
+ * Google account belonging to ANOTHER account, which the user must hear in
+ * plain words rather than as a failed sign-in.
+ */
+const LINK_MESSAGES: Record<string, string> = {
+  ...MESSAGES,
+  'auth/credential-already-in-use':
+    'This is already used by another account. Sign in with it to open that account, or use a different one.',
+  'auth/email-already-in-use':
+    'That Google email is already used by another account. Use a different Google account.',
+  'auth/account-exists-with-different-credential':
+    'That Google email is already used by another account. Use a different Google account.',
+  'auth/provider-already-linked': 'Your account already has this way to sign in.',
+  'auth/requires-recent-login': 'For your safety, sign out, sign in again, and then try once more.',
+  'auth/user-mismatch': 'That is a different account. Sign out and sign in again.',
+};
+
+function codeOf(error: unknown): string {
   const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : '';
-  return (typeof code === 'string' ? MESSAGES[code] : undefined) ?? 'Sign-in failed. Try again.';
+  return typeof code === 'string' ? code : '';
+}
+
+function toMessage(error: unknown): string {
+  return MESSAGES[codeOf(error)] ?? 'Sign-in failed. Try again.';
+}
+
+function toLinkMessage(error: unknown): string {
+  return LINK_MESSAGES[codeOf(error)] ?? 'That could not be added. Try again.';
 }
 
 /**
@@ -144,6 +192,41 @@ async function loadClientAuth(): Promise<ClientAuth> {
   }
 }
 
+/**
+ * The browser's Firebase user for the signed-in account `uid`.
+ *
+ * Linking needs a Firebase user in the browser, and the server session is a
+ * cookie that script cannot read. Usually the SDK still holds the user from
+ * sign-in. When it does not, or holds a different one (site data was cleared,
+ * another account signed in on the client), the server mints a one-time
+ * custom token for the SESSION's uid and the SDK signs in with it. The token
+ * comes from the cookie, never from anything the page chooses, so it can only
+ * ever be the account that is already signed in.
+ */
+async function currentUserFor(uid: string): Promise<User> {
+  const { auth, sdk } = await loadClientAuth();
+  await auth.authStateReady();
+  if (auth.currentUser?.uid === uid) return auth.currentUser;
+
+  const response = await fetch('/api/auth/link-token', {
+    method: 'POST',
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!response.ok) {
+    throw new Error((await readServerMessage(response)) ?? 'The session could not be read.');
+  }
+  const body: unknown = await response.json();
+  const token =
+    typeof body === 'object' && body !== null && 'token' in body
+      ? (body as { token: unknown }).token
+      : null;
+  if (typeof token !== 'string') throw new Error('The session could not be read.');
+
+  const credential = await sdk.signInWithCustomToken(auth, token);
+  if (credential.user.uid !== uid) throw Object.assign(new Error(), { code: 'auth/user-mismatch' });
+  return credential.user;
+}
+
 export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): UseFirebaseAuth {
   const [step, setStep] = useState<AuthStep>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -156,6 +239,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
 
   const verifierRef = useRef<RecaptchaVerifier | null>(null);
   const confirmationRef = useRef<ConfirmationResult | null>(null);
+  /** Whether the pending OTP adds a phone (link) or signs in. Picks the messages. */
+  const linkingRef = useRef(false);
 
   const available = getFirebaseWebConfig() !== null;
 
@@ -167,7 +252,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
    * session an XSS can steal.
    */
   const establishSession = useCallback(async (user: User): Promise<boolean> => {
-    const idToken = await user.getIdToken();
+    // Forced, so a token minted before a link carries the new phone or email.
+    const idToken = await user.getIdToken(true);
 
     const response = await fetch('/api/auth/session', {
       method: 'POST',
@@ -229,6 +315,7 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
           phoneNumber,
           verifierRef.current,
         );
+        linkingRef.current = false;
         setStep('awaiting-code');
         return true;
       } catch (caught) {
@@ -242,6 +329,66 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
       }
     },
     [available],
+  );
+
+  const sendLinkCode = useCallback(
+    async (phoneNumber: string, recaptchaContainerId: string, uid: string): Promise<boolean> => {
+      if (!available) {
+        setError('Sign-in is not configured for this deployment.');
+        return false;
+      }
+
+      setStep('working');
+      setError(null);
+      try {
+        const user = await currentUserFor(uid);
+        const { auth, sdk } = await loadClientAuth();
+
+        verifierRef.current ??= new sdk.RecaptchaVerifier(auth, recaptchaContainerId, {
+          size: 'invisible',
+        });
+
+        confirmationRef.current = await sdk.linkWithPhoneNumber(
+          user,
+          phoneNumber,
+          verifierRef.current,
+        );
+        linkingRef.current = true;
+        setStep('awaiting-code');
+        return true;
+      } catch (caught) {
+        verifierRef.current?.clear();
+        verifierRef.current = null;
+        setError(toLinkMessage(caught));
+        setStep('idle');
+        return false;
+      }
+    },
+    [available],
+  );
+
+  const linkGoogle = useCallback(
+    async (uid: string): Promise<boolean> => {
+      if (!available) {
+        setError('Sign-in is not configured for this deployment.');
+        return false;
+      }
+
+      setStep('working');
+      setError(null);
+      try {
+        const user = await currentUserFor(uid);
+        const { sdk } = await loadClientAuth();
+        const credential = await sdk.linkWithPopup(user, new sdk.GoogleAuthProvider());
+        return await establishSession(credential.user);
+      } catch (caught) {
+        setError(toLinkMessage(caught));
+        return false;
+      } finally {
+        setStep('idle');
+      }
+    },
+    [available, establishSession],
   );
 
   const confirmVerificationCode = useCallback(
@@ -258,7 +405,7 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
         const credential = await confirmation.confirm(code);
         return await establishSession(credential.user);
       } catch (caught) {
-        setError(toMessage(caught));
+        setError(linkingRef.current ? toLinkMessage(caught) : toMessage(caught));
         // Stay on the code step: a wrong digit should not mean re-sending an
         // SMS, which costs money and counts against the rate limit.
         setStep('awaiting-code');
@@ -286,6 +433,7 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
     verifierRef.current?.clear();
     verifierRef.current = null;
     confirmationRef.current = null;
+    linkingRef.current = false;
     setStep('idle');
     setError(null);
   }, []);
@@ -296,6 +444,8 @@ export function useFirebaseAuth({ warm = false }: UseFirebaseAuthOptions = {}): 
     available,
     signInWithGoogle,
     sendVerificationCode,
+    sendLinkCode,
+    linkGoogle,
     confirmVerificationCode,
     signOut,
     reset,
