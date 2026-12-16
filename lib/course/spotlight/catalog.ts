@@ -20,7 +20,7 @@ import { CARDS } from '@/lib/course/spotlight/cards';
 import { DOJO } from '@/lib/course/spotlight/dojo';
 import { INCIDENTS } from '@/lib/course/spotlight/incidents';
 import { PHRASE_GROUPS, PHRASE_SWAPS } from '@/lib/course/spotlight/phrases';
-import { ROOMS } from '@/lib/course/spotlight/rooms';
+import { ROOMS, STUDIO_WIN_XP } from '@/lib/course/spotlight/rooms';
 import { SPRINT } from '@/lib/course/spotlight/sprint';
 import type { BankQuestion } from '@/types/gcp';
 import type {
@@ -85,7 +85,7 @@ export const MISSION_XP = 60;
 export const DRILL_XP = 100;
 export const CARD_XP = 2;
 export const DOJO_XP = 5;
-export const STUDIO_WIN_XP = 25;
+export { STUDIO_WIN_XP };
 export const SPRINT_XP: Readonly<Record<number, number>> = { 10: 25, 20: 50 };
 export const EXAM_XP = 250;
 

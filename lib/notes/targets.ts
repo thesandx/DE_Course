@@ -25,6 +25,7 @@ import {
   getLesson as getSpotlightLesson,
   lessonHref as spotlightLessonHref,
 } from '@/lib/course/spotlight/catalog';
+import { NOTE_KEY_PATTERN } from '@/lib/notes/key-pattern';
 
 export type NoteKind = 'lesson' | 'problem' | 'track' | 'station' | 'lab' | 'case';
 
@@ -48,10 +49,6 @@ export const KIND_LABEL: Readonly<Record<NoteKind, string>> = {
   lab: 'Lab',
   case: 'Case study',
 };
-
-/** A key is short, lower-case and colon-separated. Anything else is refused before a lookup. */
-export const NOTE_KEY_PATTERN =
-  /^(de|gcp|gcp-architect|k8s|spotlight):(lesson|problem|track|station|lab|case)(:[a-z0-9-]{1,80}){1,2}$/;
 
 /** The chapter a key names, or undefined when it names none. */
 export function noteTarget(key: string): NoteTarget | undefined {

@@ -106,3 +106,9 @@ export function studioWinId(win: string): string {
 export function roomHref(id: RoomId): string {
   return `/spotlight/studio/${id}`;
 }
+
+/**
+ * XP for a room's one-time win. It lives here, not in `catalog.ts`, because
+ * the studio rooms are Client Components and the catalogue holds every act.
+ */
+export const STUDIO_WIN_XP = 25;

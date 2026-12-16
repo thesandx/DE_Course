@@ -194,10 +194,8 @@ export const KIND_LABELS: Readonly<Record<Problem['kind'], string>> = {
   behavioral: 'Behavioral',
 };
 
-export const DIFFICULTY_LABELS: Readonly<Record<Difficulty, string>> = {
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-};
+// Kept in its own small module so a Client Component can show a label
+// without pulling this whole catalogue into the browser bundle.
+export { DIFFICULTY_LABELS } from '@/lib/course/difficulty';
 
 export { COMPANIES };

@@ -11,6 +11,7 @@ import {
   MAX_HIGHLIGHT_CHARS,
   MAX_HIGHLIGHTS,
 } from '@/lib/notes/highlights';
+import { NOTE_KEY_PATTERN } from '@/lib/notes/key-pattern';
 import {
   FORMAT_MODES,
   MAX_FORMAT_INSTRUCTION,
@@ -18,7 +19,6 @@ import {
   needsNote,
 } from '@/lib/notes/limits';
 import { HIGHLIGHT_COLORS } from '@/lib/notes/markdown';
-import { NOTE_KEY_PATTERN } from '@/lib/notes/targets';
 
 export const noteKeySchema = z.string().regex(NOTE_KEY_PATTERN, 'Name a chapter that takes notes.');
 
