@@ -17,11 +17,11 @@ export interface ProseProps {
 
 /** Section hues, in order. They repeat after the fifth section. */
 const SECTION_HUES: readonly { badge: string; rail: string }[] = [
-  { badge: 'bg-brand', rail: 'border-l-brand' },
-  { badge: 'bg-iris', rail: 'border-l-iris' },
-  { badge: 'bg-track-2', rail: 'border-l-track-2' },
-  { badge: 'bg-track-5', rail: 'border-l-track-5' },
-  { badge: 'bg-gold-deep', rail: 'border-l-gold-deep' },
+  { badge: 'bg-brand text-on-brand', rail: 'border-l-brand' },
+  { badge: 'bg-ink text-on-ink', rail: 'border-l-iris' },
+  { badge: 'bg-track-2 text-on-night', rail: 'border-l-track-2' },
+  { badge: 'bg-track-5 text-on-night', rail: 'border-l-track-5' },
+  { badge: 'bg-gold-deep text-on-night', rail: 'border-l-gold-deep' },
 ];
 
 interface Section {
@@ -88,7 +88,7 @@ export function Prose({ source, sectioned = false, className }: ProseProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'text-on-night text-small rounded-box inline-grid size-8 shrink-0 place-items-center font-mono font-semibold',
+                    'text-small rounded-box inline-grid size-8 shrink-0 place-items-center font-mono font-semibold',
                     hue?.badge,
                   )}
                 >

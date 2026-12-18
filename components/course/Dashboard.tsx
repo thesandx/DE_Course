@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { DifficultyTag } from '@/components/course/DifficultyTag';
+import { PipelineMap } from '@/components/course/PipelineMap';
 import { ProgressRing } from '@/components/course/ProgressRing';
 import { StudyCalendar } from '@/components/course/StudyCalendar';
 import { Icon, type IconName } from '@/components/layout/Icon';
@@ -143,7 +144,7 @@ export function Dashboard({ name, progress, summary, today }: DashboardProps) {
               <span aria-hidden="true" className="bg-easy-bar size-1.5 rounded-full" />
               Level {level.number} · {level.title}
             </span>
-            <h1 id="greeting" className="text-display">
+            <h1 id="greeting" className="font-poster text-display">
               Hi, {firstName}
             </h1>
             <p className="text-body text-on-night-soft max-w-md">
@@ -287,6 +288,15 @@ export function Dashboard({ name, progress, summary, today }: DashboardProps) {
           {next !== undefined ? `Continue: ${next.lesson.title}` : 'Open the problems'}
         </Link>
       </section>
+
+      <PipelineMap
+        stages={TRACKS.map((track) => ({
+          slug: track.slug,
+          title: track.title,
+          ratio: trackProgress(track, progress.done).ratio,
+        }))}
+        runningSlug={next?.track.slug}
+      />
 
       {/* Progress and consistency */}
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">

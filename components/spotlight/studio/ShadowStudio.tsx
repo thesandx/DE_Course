@@ -207,7 +207,7 @@ export function ShadowStudio({ won: alreadyWon }: ShadowStudioProps) {
                 'rounded px-0.5 transition-colors',
                 token.stressed &&
                   'decoration-brand font-bold underline decoration-2 underline-offset-4',
-                active === tokenIndex && 'bg-brand text-on-night',
+                active === tokenIndex && 'bg-brand text-on-brand',
                 missed.includes(wordAt[tokenIndex] ?? -1) && 'bg-hard-soft text-hard',
               )}
             >

@@ -112,7 +112,7 @@ export function K8sDashboard({ name, progress, summary, today }: K8sDashboardPro
               <span aria-hidden="true" className="bg-track-3 size-1.5 rounded-full" />
               Rank {summary.rank.number} · {summary.rank.title}
             </span>
-            <h1 id="greeting" className="text-display">
+            <h1 id="greeting" className="font-poster text-display">
               Hi, {firstName}
             </h1>
             <p className="text-body text-on-night-soft max-w-md">
@@ -121,7 +121,8 @@ export function K8sDashboard({ name, progress, summary, today }: K8sDashboardPro
                 : 'Every lesson is done. Finish the missions and the drills, then pass the final exam.'}
             </p>
           </div>
-          <div className="shrink-0">
+          {/* cn() does not merge classes, so the ring hides through its wrapper. */}
+          <div className="hidden shrink-0 md:block">
             <ProgressRing
               ratio={goalRatio}
               label="Today's XP goal"
@@ -129,7 +130,6 @@ export function K8sDashboard({ name, progress, summary, today }: K8sDashboardPro
               thickness={10}
               tone="gold"
               surface="night"
-              className="hidden md:inline-grid"
             >
               <span className="flex flex-col items-center gap-0.5">
                 <span className="text-title">{summary.xpToday}</span>

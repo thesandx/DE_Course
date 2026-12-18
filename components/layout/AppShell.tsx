@@ -174,7 +174,7 @@ export function AppShell({
               >
                 <span
                   aria-hidden="true"
-                  className="bg-brand-gradient text-on-night text-small inline-grid size-9 shrink-0 place-items-center rounded-full font-semibold"
+                  className="bg-brand-gradient text-on-brand text-small inline-grid size-9 shrink-0 place-items-center rounded-full font-semibold"
                 >
                   {initialOf(learnerName)}
                 </span>
@@ -276,7 +276,7 @@ export function AppShell({
                   <Link
                     href="/profile"
                     aria-label={`Profile: ${learnerName}`}
-                    className="bg-brand-gradient text-on-night text-small inline-grid size-9 place-items-center rounded-full font-semibold md:hidden"
+                    className="bg-brand-gradient text-on-brand text-small inline-grid size-9 place-items-center rounded-full font-semibold md:hidden"
                   >
                     {initialOf(learnerName)}
                   </Link>

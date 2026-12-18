@@ -589,7 +589,7 @@ function Grid({ shape }: { shape: Extract<DiagramShape, { kind: 'grid' }> }) {
                     className={cn(
                       'rounded-box text-micro h-8 border text-center font-mono',
                       hit
-                        ? 'bg-brand border-brand text-on-night font-semibold'
+                        ? 'bg-brand border-brand text-on-brand font-semibold'
                         : 'bg-surface border-line text-ink-faint',
                     )}
                   >

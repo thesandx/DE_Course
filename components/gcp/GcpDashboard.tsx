@@ -128,7 +128,7 @@ export function GcpDashboard({
               <span aria-hidden="true" className="bg-track-5 size-1.5 rounded-full" />
               Rank {summary.rank.number} · {summary.rank.title}
             </span>
-            <h1 id="greeting" className="text-display">
+            <h1 id="greeting" className="font-poster text-display">
               Hi, {firstName}
             </h1>
             <p className="text-body text-on-night-soft max-w-md">

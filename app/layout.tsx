@@ -6,8 +6,10 @@ import localFont from 'next/font/local';
 import { Footer } from '@/components/layout/Footer';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { TabBar } from '@/components/layout/TabBar';
+import { WorldSync } from '@/components/layout/WorldSync';
 import { env } from '@/lib/env';
 import { THEME_COLORS, THEME_INIT_SCRIPT } from '@/lib/theme';
+import { WORLD_INIT_SCRIPT } from '@/lib/world';
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.appUrl),
@@ -43,22 +45,13 @@ export const viewport: Viewport = {
 };
 
 /**
- * Loop Ready typefaces, self-hosted from public/fonts (Latin subsets, ~180 KB
- * total, each weight loaded only when a page uses it). Space Grotesk sets the
- * headings, Inter the text, JetBrains Mono the code. Self-hosting means the
- * build never calls Google Fonts, so the Docker build works offline. All three
- * are under the SIL Open Font License. See design-language.md, "Type".
+ * The shared typefaces, self-hosted from public/fonts (Latin subsets, each
+ * weight loaded only when a page uses it). Inter sets the text and JetBrains
+ * Mono the code in every world; Inter Tight sets the campus headings.
+ * Self-hosting means the build never calls Google Fonts, so the Docker build
+ * works offline. All are under the SIL Open Font License. See
+ * design-language.md, "Type".
  */
-const spaceGrotesk = localFont({
-  src: [
-    { path: '../public/fonts/space-grotesk-500.woff2', weight: '500' },
-    { path: '../public/fonts/space-grotesk-600.woff2', weight: '600' },
-    { path: '../public/fonts/space-grotesk-700.woff2', weight: '700' },
-  ],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-});
-
 const inter = localFont({
   src: [
     { path: '../public/fonts/inter-400.woff2', weight: '400' },
@@ -76,6 +69,52 @@ const jetbrainsMono = localFont({
   ],
   variable: '--font-jetbrains-mono',
   display: 'swap',
+});
+
+/**
+ * The course worlds' faces (ADR-0029). Each world sets its headings in its own
+ * face: Inter Tight for the campus and the DE pipeline, Archivo for the GCP
+ * transit signs, Big Shoulders for the Kubernetes harbour (the stencil cut for
+ * posters), DM Serif Display for the Spotlight stage. Inter Tight preloads,
+ * because the campus uses it. The others have `preload: false`, so a page
+ * downloads only the faces its world uses. All are under the SIL Open Font
+ * License, self-hosted like the faces above.
+ */
+const interTight = localFont({
+  src: [{ path: '../public/fonts/inter-tight-var.woff2', weight: '500 800' }],
+  variable: '--font-inter-tight',
+  display: 'swap',
+});
+
+const archivo = localFont({
+  src: [{ path: '../public/fonts/archivo-var.woff2', weight: '500 800' }],
+  variable: '--font-archivo',
+  display: 'swap',
+  preload: false,
+});
+
+const bigShoulders = localFont({
+  src: [{ path: '../public/fonts/big-shoulders-display-700.woff2', weight: '700' }],
+  variable: '--font-big-shoulders',
+  display: 'swap',
+  preload: false,
+});
+
+const bigShouldersStencil = localFont({
+  src: [{ path: '../public/fonts/big-shoulders-stencil-800.woff2', weight: '800' }],
+  variable: '--font-big-shoulders-stencil',
+  display: 'swap',
+  preload: false,
+});
+
+const dmSerifDisplay = localFont({
+  src: [
+    { path: '../public/fonts/dm-serif-display-400.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/dm-serif-display-400-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-dm-serif-display',
+  display: 'swap',
+  preload: false,
 });
 
 /**
@@ -106,7 +145,15 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme={THEME}
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={[
+        inter.variable,
+        jetbrainsMono.variable,
+        interTight.variable,
+        archivo.variable,
+        bigShoulders.variable,
+        bigShouldersStencil.variable,
+        dmSerifDisplay.variable,
+      ].join(' ')}
       // The head script sets data-mode before React hydrates, so the server's
       // <html> attributes differ from the browser's on purpose.
       suppressHydrationWarning
@@ -119,6 +166,8 @@ export default function RootLayout({
           localStorage only. See lib/theme.ts.
         */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* The course world, from the path, before the first paint. See lib/world.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: WORLD_INIT_SCRIPT }} />
       </head>
       {/*
         pb-28 keeps the last line of every page clear of the floating TabBar,
@@ -142,6 +191,7 @@ export default function RootLayout({
           />
         </div>
         <TabBar />
+        <WorldSync />
       </body>
     </html>
   );
