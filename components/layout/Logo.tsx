@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Face } from '@/components/ui/Face';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { cn } from '@/lib/utils';
 
 export interface LogoProps {
@@ -20,8 +20,9 @@ export function Logo({ appName, compact = false, className }: LogoProps) {
         className,
       )}
     >
-      <span className="bg-brand shadow-glow inline-grid size-8 shrink-0 place-items-center rounded-full">
-        <Face size={26} blush={false} />
+      {/* `ink` and `on-ink` contrast in every world and mode; `brand` does not. */}
+      <span className="bg-ink text-on-ink rounded-input inline-grid size-8 shrink-0 place-items-center">
+        <LogoMark size={26} />
       </span>
       <span className={cn('truncate', compact && 'max-sm:sr-only')}>{appName}</span>
     </Link>
