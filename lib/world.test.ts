@@ -7,20 +7,22 @@ describe('worldForPath', () => {
     expect(worldForPath('/de')).toBe('de');
     expect(worldForPath('/de/tracks/sql')).toBe('de');
     expect(worldForPath('/gcp/lines/design')).toBe('gcp');
+    expect(worldForPath('/gcp-architect/case-studies/ehr-healthcare')).toBe('gcp-architect');
     expect(worldForPath('/k8s/ports')).toBe('k8s');
     expect(worldForPath('/spotlight/studio/mic')).toBe('spotlight');
   });
 
-  it('keeps the hub, the profile and other courses on the campus', () => {
+  it('keeps the hub, the profile and the design page on the campus', () => {
     expect(worldForPath('/')).toBeNull();
     expect(worldForPath('/profile')).toBeNull();
-    expect(worldForPath('/gcp-architect/lines')).toBeNull();
+    expect(worldForPath('/notes')).toBeNull();
     expect(worldForPath('/design')).toBeNull();
   });
 
   it('knows only the listed worlds', () => {
     expect(isWorld('de')).toBe(true);
-    expect(isWorld('gcp-architect')).toBe(false);
+    expect(isWorld('gcp-architect')).toBe(true);
+    expect(isWorld('profile')).toBe(false);
   });
 });
 
@@ -32,7 +34,7 @@ describe('WORLD_INIT_SCRIPT', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it.each([...WORLDS.map((world) => `/${world}/x`), '/', '/profile', '/gcp-architect'])(
+  it.each([...WORLDS.map((world) => `/${world}/x`), '/', '/profile', '/gcp-architects'])(
     'agrees with worldForPath on %s',
     (path) => {
       window.history.replaceState(null, '', path);

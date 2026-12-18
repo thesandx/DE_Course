@@ -10,7 +10,7 @@
  */
 
 /** The courses that have their own world. Every other path is the campus. */
-export const WORLDS = ['de', 'gcp', 'k8s', 'spotlight'] as const;
+export const WORLDS = ['de', 'gcp', 'gcp-architect', 'k8s', 'spotlight'] as const;
 
 export type World = (typeof WORLDS)[number];
 
@@ -18,6 +18,7 @@ export type World = (typeof WORLDS)[number];
 export const WORLD_NAMES: Readonly<Record<World, string>> = {
   de: 'The pipeline: a dark terminal in phosphor green',
   gcp: 'Transit: black-and-white signage and a line map',
+  'gcp-architect': 'The drawing office: blueprint blue, a grid and safety yellow',
   k8s: 'Harbour: navy water, signal orange and stencil type',
   spotlight: 'The stage: velvet, a gold spotlight and a serif face',
 };
@@ -39,5 +40,5 @@ export function worldForPath(pathname: string): World | null {
  */
 export const WORLD_INIT_SCRIPT =
   "(function(){var w=(location.pathname.split('/')[1]||'');" +
-  "if(['de','gcp','k8s','spotlight'].indexOf(w)>=0)document.documentElement.setAttribute('data-world',w);" +
+  "if(['de','gcp','gcp-architect','k8s','spotlight'].indexOf(w)>=0)document.documentElement.setAttribute('data-world',w);" +
   "else document.documentElement.removeAttribute('data-world');})();";

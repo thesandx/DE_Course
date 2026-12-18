@@ -62,3 +62,4 @@ Do **not** write one for a routine choice with an obvious answer. An ADR per pul
 | [0027](./0027-move-a-phone-number-with-its-progress.md)                         | Move a phone number to this account, with its progress                          | Accepted |
 | [0028](./0028-let-each-learner-pick-pips-models-from-openrouter.md)             | Let each learner pick Pip's models from OpenRouter's catalogue                  | Accepted |
 | [0029](./0029-give-each-course-its-own-world.md)                                | Give each course its own world                                                  | Accepted |
+| [0030](./0030-give-cloud-architect-the-drawing-office-world.md)                 | Give the Cloud Architect course the drawing office world                        | Accepted |
