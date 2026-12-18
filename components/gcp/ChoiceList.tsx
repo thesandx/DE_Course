@@ -66,7 +66,7 @@ export function ChoiceList({
                 className={cn(
                   'rounded-box text-micro inline-grid size-6 shrink-0 place-items-center border font-mono font-semibold',
                   (current === 'idle' || current === 'muted') && 'border-line-strong bg-surface',
-                  current === 'selected' && 'bg-brand border-brand text-on-night',
+                  current === 'selected' && 'bg-brand border-brand text-on-brand',
                   (current === 'right' || current === 'answer') &&
                     'bg-easy-bar border-easy-bar text-on-night',
                   current === 'wrong' && 'bg-hard-bar border-hard-bar text-on-night',

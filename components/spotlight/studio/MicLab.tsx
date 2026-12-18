@@ -422,7 +422,7 @@ export function MicLab({ won: alreadyWon, aiEnabled }: MicLabProps) {
                 'squish inline-grid size-16 shrink-0 place-items-center rounded-full border transition-colors disabled:opacity-60',
                 phase === 'recording'
                   ? 'bg-hard text-on-night border-hard'
-                  : 'bg-brand text-on-night border-brand shadow-glow',
+                  : 'bg-brand text-on-brand border-brand shadow-glow',
               )}
             >
               <Icon

@@ -10,7 +10,7 @@ If a rule here conflicts with your training defaults, this file wins. If it bloc
 
 ## The idea in one paragraph
 
-Loop Ready is a calm study desk with a bright signal on it. The **desk** is a warm paper page, white cards with a 1px hairline and a soft shadow, and clear type. The **signal** is a dark navy band with a pink glow: the hero of each page, the streak and the senior signals. Pink means "do this next". Each track has its own colour, and that colour marks the track everywhere.
+Loop Ready is a calm study desk with a bright signal on it. The **desk** is a paper page, white cards with a 1px hairline and a soft shadow, and clear type. The **signal** is a dark band with a glow in the brand colour: the hero of each page, the streak and the senior signals. The brand colour means "do this next". Each course is its own world with its own palette and type (see [Course worlds](#course-worlds)). Each track has its own colour, and that colour marks the track everywhere.
 
 Three words to test every decision against: **focused, honest, motivating.**
 
@@ -28,8 +28,8 @@ Three words to test every decision against: **focused, honest, motivating.**
 4. **Outlines are 1px hairlines.** `border border-line` on cards, `border-line-strong` on inputs and secondary buttons. A coloured rail is `border-l-4`; a coloured tile edge is `border-t-4`. No other widths.
 5. **Shadows are soft and token-only.** `shadow-card` on cards, `shadow-raised` on a lifted element, `shadow-float` on a sheet, `shadow-glow` on the primary button and the logo only.
 6. **Radius follows hierarchy.** `rounded-dot` on calendar cells and checkboxes, `rounded-box` on badges, `rounded-input` on inputs, `rounded-card` on cards, `rounded-sheet` on hero bands, `rounded-pill` on buttons and chips.
-7. **One primary action per screen.** Exactly one `Button variant="primary"` (pink) is visible in any viewport. The rest are `secondary`, `dark`, `night` or `quiet`.
-8. **Three typefaces, fixed roles.** `font-display` (Space Grotesk, 500 to 700) for headings and big numbers. `font-sans` (Inter, 400 to 600) for text. `font-mono` (JetBrains Mono, 400 and 500) for code, counts and short metadata. No fourth face.
+7. **One primary action per screen.** Exactly one `Button variant="primary"` (the brand colour) is visible in any viewport. The rest are `secondary`, `dark`, `night` or `quiet`.
+8. **Typefaces have fixed roles.** `font-display` for headings and big numbers. `font-poster` for the course home headline only. `font-sans` (Inter, 400 to 600) for text. `font-mono` (JetBrains Mono, 400 and 500) for code, counts and short metadata. The world sets the display and poster faces (see [Course worlds](#course-worlds)). Do not add a face to a component.
 9. **Colour has a job.** `brand` means "do this". `night` means "this matters most on the page". `track-1` to `track-20` mean "this track". `easy`, `medium` and `hard` mean difficulty, and also right (`easy`) and wrong (`hard`) answers. `gold` means XP and milestones. Never pick a colour because it looks nice.
 10. **One dark band per section.** A page has one `bg-night-glow` hero. A second dark element, such as the loop readiness band or a senior signal, uses `bg-night-soft` or sits inside a white card.
 11. **Motion answers the user.** Press, navigate, open, select, finish, error. No scroll-triggered fade-ins, no looping decoration. See [Motion](#motion).
@@ -61,7 +61,7 @@ All tokens are in `styles/globals.css`. Tailwind v4 generates the utilities.
 | `track-1` … `track-20`                    | `bg-track-2`, `border-l-track-2` | One colour per track. Use `lib/course/track-style`. |
 | `heat-0` … `heat-4`                       | `bg-heat-3`                      | The study calendar only                             |
 
-White text (`text-on-night`) goes on `night` and `brand`. Text on an `ink` fill is `text-on-ink`, because `ink` turns light in dark mode. Text on `gold` is `text-gold-ink`. Text on a `-soft` fill uses the matching dark tone.
+White text (`text-on-night`) goes on `night`. Text on a `brand` fill is `text-on-brand`, because a world's brand can be light. Text on an `ink` fill is `text-on-ink`, because `ink` turns light in dark mode. Text on `gold` is `text-gold-ink`. Text on a `-soft` fill uses the matching dark tone.
 
 ### Type
 
@@ -78,7 +78,7 @@ White text (`text-on-night`) goes on `night` and `brand`. Text on an `ink` fill 
 | `text-key`     | display | Big glanceable numbers: streak, XP, counts          |
 | `eyebrow`      | sans    | The small uppercase label above a section title     |
 
-- Sentence case for every heading, button and label. The only uppercase text is an `eyebrow` and a table head.
+- Sentence case for every heading, button and label. The only uppercase text is an `eyebrow` and a table head. The Harbour world sets its headings in uppercase through CSS; the source text stays in sentence case.
 - Body line length stays under about 70 characters (`max-w-prose` or `max-w-2xl`).
 - One word in the landing headline can carry `text-gradient-brand`. Nothing else uses a gradient on text.
 
@@ -95,7 +95,7 @@ White text (`text-on-night`) goes on `night` and `brand`. Text on an `ink` fill 
 | `shadow-card`      | soft, 1 to 3px          | Cards                                |
 | `shadow-raised`    | soft, larger            | A lifted card, the sample question   |
 | `shadow-float`     | soft, largest           | Sheets and dialogs                   |
-| `shadow-glow`      | pink glow               | The primary button and the logo only |
+| `shadow-glow`      | brand glow              | The primary button and the logo only |
 | `squish` (utility) | hover lifts, press dips | Anything pressable. Buttons have it. |
 | `ease-settle`      | no overshoot            | Things that move from A to B         |
 | `ease-spring`      | soft overshoot          | A selection that slides into place   |
@@ -226,6 +226,27 @@ Budget limits per viewport, all themes:
 - One `Speech` bubble.
 - Two `Sticker`s (zero in `calm` and `night`).
 - One `bg-night-glow` hero.
+
+---
+
+## Course worlds
+
+Each course has its own world. The campus (the hub, the profile, notes and `/design`) is neutral: off-white paper, black ink, Inter Tight. See [ADR-0029](../../docs/adr/0029-give-each-course-its-own-world.md).
+
+| World     | Path         | Character                                        | Display face          |
+| --------- | ------------ | ------------------------------------------------ | --------------------- |
+| Pipeline  | `/de`        | Graphite, phosphor green, amber for "running"    | Inter Tight           |
+| Transit   | `/gcp`       | White, signage black, blue (amber in dark)       | Archivo               |
+| Harbour   | `/k8s`       | Sand and navy, signal orange, uppercase headings | Big Shoulders stencil |
+| The Stage | `/spotlight` | Cream and velvet, crimson (gold in dark)         | DM Serif Display      |
+| Campus    | other paths  | Off-white, black ink                             | Inter Tight           |
+
+- **How it applies.** `data-world` on `<html>` names the world. `WORLD_INIT_SCRIPT` (`lib/world.ts`) sets it before the first paint. `WorldSync` keeps it correct after a navigation.
+- **Tokens only.** A world re-assigns the same tokens in `styles/globals.css`, in a light block and a dark block. The two blocks set the same keys. A component never reads the world.
+- **Text on a brand fill is `text-on-brand`.** A world's brand can be light, so `text-on-night` on `bg-brand` is a defect.
+- **The poster face.** Put `font-poster` on the course home headline only.
+- **One signature per world.** The run graph (`PipelineMap`), the metro line, the port route and the act route. Do not add a second device to a world.
+- **To add a world.** Add the slug to `WORLDS` and to the script in `lib/world.ts`, add the light and dark blocks, and add a row to this table.
 
 ---
 

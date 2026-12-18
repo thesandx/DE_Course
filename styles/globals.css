@@ -17,38 +17,41 @@
  */
 @theme {
   /*
-   * Loop Ready tokens. The rulebook is .github/instructions/design-language.md
-   * and ADR-0007. Colour has a job: navy ink for the one thing that matters on
-   * a screen, pink for the action, a hue per track for the curriculum.
+   * Campus tokens. The rulebook is .github/instructions/design-language.md,
+   * ADR-0007 and ADR-0029. The campus (the hub, the profile, sign-in) is quiet
+   * on purpose: off-white, near-black ink, black for the action. Each course
+   * re-assigns these tokens as its own world further down ("Course worlds"),
+   * so a component never knows which course it is in.
    */
 
   /* Surfaces */
-  --color-paper: #f8f5f0; /* page background — warm cream */
+  --color-paper: #f4f4f1; /* page background — a quiet off-white */
   --color-surface: #ffffff; /* cards, inputs, sheets */
-  --color-sunken: #f3eee7; /* wells, progress tracks, stat boxes */
+  --color-sunken: #ebebe6; /* wells, progress tracks, stat boxes */
 
-  /* Ink — navy, never pure black */
-  --color-ink: #17142e;
-  --color-ink-soft: #625f78; /* secondary text; 6.1:1 on paper */
-  --color-ink-faint: #8b889c; /* eyebrows and meta only, never body text */
+  /* Ink — near black */
+  --color-ink: #141414;
+  --color-ink-soft: #55554f; /* secondary text; 7.0:1 on paper */
+  --color-ink-faint: #6f6f69; /* eyebrows and meta only, never body text; 4.8:1 */
   --color-on-ink: #ffffff; /* text and icons on an `ink` fill: an active pill, the dark button */
-  --color-line: #ebe5dc; /* hairlines between and around cards */
-  --color-line-strong: #d8d0c4; /* outline buttons and inputs */
+  --color-line: #e2e2dc; /* hairlines between and around cards */
+  --color-line-strong: #cfcfc7; /* outline buttons and inputs */
 
-  /* Brand — the one colour that means "do this" */
-  --color-brand: #ff3d6e;
-  --color-brand-deep: #d92a5a; /* brand text on paper: 4.6:1 */
-  --color-brand-hover: #d92a5a; /* the primary button under the pointer */
-  --color-brand-soft: #ffe4ec;
-  --color-iris: #7b61ff; /* the far end of the brand gradient */
+  /* Brand — the one colour that means "do this". Each world picks its own. */
+  --color-brand: #141414;
+  --color-brand-deep: #141414; /* brand text on paper */
+  --color-brand-hover: #33332f; /* the primary button under the pointer */
+  --color-brand-soft: #e4e4de;
+  --color-on-brand: #ffffff; /* text and icons on a `brand` fill: the primary button */
+  --color-iris: #5b4cf0; /* the second accent: XP, the far end of the brand gradient */
 
   /* Night — the dark hero bands */
-  --color-night: #1d1838;
-  --color-night-deep: #141029;
-  --color-night-raised: #29244a;
-  --color-night-line: #3b355e;
+  --color-night: #1a1a1a;
+  --color-night-deep: #0e0e0e;
+  --color-night-raised: #262626;
+  --color-night-line: #3a3a3a;
   --color-on-night: #ffffff;
-  --color-on-night-soft: #b9b5cf;
+  --color-on-night-soft: #b8b8b1;
 
   /* Gold — the warm call to action and milestones */
   --color-gold: #ffc53d;
@@ -89,11 +92,11 @@
   --color-track-20: #9c4f7a;
 
   /* Study calendar — four steps from empty to busy */
-  --color-heat-0: #f1ebe3;
-  --color-heat-1: #fbc6d5;
-  --color-heat-2: #f6799d;
-  --color-heat-3: #ff3d6e;
-  --color-heat-4: #5b4cf0;
+  --color-heat-0: #e8e8e2;
+  --color-heat-1: #c4c4bc;
+  --color-heat-2: #8d8d85;
+  --color-heat-3: #4a4a45;
+  --color-heat-4: #141414;
 
   /* Candy tones — soft fills for identity (avatars, tags), never meaning */
   --color-butter: #ffe9a8;
@@ -128,10 +131,12 @@
   --color-code-error: rgb(229 72 106 / 0.22); /* the line an error points at */
 
   /* Type. The font variables come from next/font/local in app/layout.tsx. */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The course home headline: the one place a world shows its loudest face. */
+  --font-poster: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale — only these sizes exist */
   --text-hero: clamp(2.5rem, 1.7rem + 3.4vw, 3.5rem); /* the landing headline */
@@ -165,7 +170,7 @@
   --shadow-card: 0 1px 2px 0 rgb(23 20 46 / 0.04), 0 1px 1px 0 rgb(23 20 46 / 0.03);
   --shadow-raised: 0 12px 32px -14px rgb(23 20 46 / 0.22), 0 2px 6px -2px rgb(23 20 46 / 0.06);
   --shadow-float: 0 24px 60px -24px rgb(23 20 46 / 0.4);
-  --shadow-glow: 0 10px 24px -8px rgb(255 61 110 / 0.55);
+  --shadow-glow: 0 10px 24px -10px color-mix(in srgb, var(--color-brand) 55%, transparent);
 
   /* Motion */
   --ease-squish: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoots — for things that pop */
@@ -330,31 +335,32 @@
   [data-mode='dark'] {
     color-scheme: dark;
 
-    /* Surfaces: a deep navy desk. Cards rise lighter; wells sink darker. */
-    --color-paper: #0f0d1d;
-    --color-surface: #18152f;
-    --color-sunken: #221e3f; /* wells sit a step lighter, so an empty bar still shows */
+    /* Surfaces: a near-black desk. Cards rise lighter; wells lighter still. */
+    --color-paper: #111111;
+    --color-surface: #1a1a1a;
+    --color-sunken: #262626; /* wells sit a step lighter, so an empty bar still shows */
 
-    /* Ink: a soft lavender white, never pure white on the page. */
-    --color-ink: #f1eefb;
-    --color-ink-soft: #b1adca; /* 8.4:1 on paper */
-    --color-ink-faint: #8682a6; /* 5.1:1 on paper */
-    --color-on-ink: #0f0d1d;
-    --color-line: #2a2648;
-    --color-line-strong: #3d3864;
+    /* Ink: a warm off-white, never pure white on the page. */
+    --color-ink: #f2f2ee;
+    --color-ink-soft: #b8b8b1; /* 9.4:1 on paper */
+    --color-ink-faint: #8e8e87; /* 5.6:1 on paper */
+    --color-on-ink: #111111;
+    --color-line: #2a2a2a;
+    --color-line-strong: #3d3d3d;
 
-    /* Brand: a touch brighter, so pink still reads on navy. */
-    --color-brand: #ff4f7d;
-    --color-brand-deep: #ff86a6; /* brand text on paper: 7.6:1 */
-    --color-brand-hover: #e8386a; /* stays dark enough for white text */
-    --color-brand-soft: #3b1730;
+    /* Brand: the action inverts to off-white, with dark text on it. */
+    --color-brand: #f2f2ee;
+    --color-brand-deep: #f2f2ee;
+    --color-brand-hover: #d6d6d0;
+    --color-brand-soft: #2c2c2c;
+    --color-on-brand: #111111;
     --color-iris: #9d8bff;
 
     /* Night bands sit one step above the page, with a visible edge colour. */
-    --color-night: #1f1945;
-    --color-night-deep: #0a0918; /* code blocks: darker than any card */
-    --color-night-raised: #2d2658;
-    --color-night-line: #433c72;
+    --color-night: #1c1c1c;
+    --color-night-deep: #0a0a0a; /* code blocks: darker than any card */
+    --color-night-raised: #2a2a2a;
+    --color-night-line: #404040;
 
     /* Difficulty: lighter text, deep tinted fills. */
     --color-easy: #4ade9f;
@@ -373,11 +379,11 @@
     --color-track-20: #c77da6;
 
     /* Study calendar: empty is a dim well, busy glows. */
-    --color-heat-0: #26224a;
-    --color-heat-1: #5c2347;
-    --color-heat-2: #a8386a;
-    --color-heat-3: #ff4f7d;
-    --color-heat-4: #7d6cff;
+    --color-heat-0: #262626;
+    --color-heat-1: #4a4a45;
+    --color-heat-2: #7d7d76;
+    --color-heat-3: #b8b8b1;
+    --color-heat-4: #f2f2ee;
 
     /* Candy tones: deep tints, so ink on them stays readable. */
     --color-butter: #43360f;
@@ -392,7 +398,322 @@
     --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 1px 1px 0 rgb(0 0 0 / 0.2);
     --shadow-raised: 0 14px 34px -14px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.4);
     --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.85);
-    --shadow-glow: 0 10px 28px -8px rgb(255 79 125 / 0.5);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Course worlds (ADR-0029). `data-world` on <html> comes from the     */
+/* path (lib/world.ts). Each world re-assigns the same tokens, once    */
+/* for light and once for dark, so every component in a course takes  */
+/* the course's look with no change. Both blocks of a world set the    */
+/* same tokens: the light block also matches in dark mode, and the     */
+/* dark block wins there only because it is more specific.             */
+/* See design-language.md > Course worlds.                             */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  /* ---- Senior DE: the pipeline. A terminal in phosphor green. ---- */
+  [data-world='de'] {
+    --color-paper: #f5f8f6;
+    --color-surface: #ffffff;
+    --color-sunken: #e8efeb;
+    --color-ink: #0b0f0e;
+    --color-ink-soft: #43524c;
+    --color-ink-faint: #5f6e68;
+    --color-on-ink: #ffffff;
+    --color-line: #dbe4df;
+    --color-line-strong: #bccac3;
+    --color-brand: #2fcb86;
+    --color-brand-deep: #0a7a4a;
+    --color-brand-hover: #27b377;
+    --color-brand-soft: #d9f4e7;
+    --color-on-brand: #04140c;
+    --color-iris: #a8620c;
+    --color-night: #0b0f0e;
+    --color-night-deep: #070a09;
+    --color-night-raised: #16201c;
+    --color-night-line: #2c3a35;
+    --color-on-night: #e6ede9;
+    --color-on-night-soft: #b4c2bc;
+    --color-gold: #f5b83d;
+    --color-gold-deep: #f59e3d;
+    --color-heat-0: #e3ebe6;
+    --color-heat-1: #a8e6c8;
+    --color-heat-2: #4fd39a;
+    --color-heat-3: #17a868;
+    --color-heat-4: #0b5e3b;
+    --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 12px;
+    --radius-sheet: 16px;
+    --radius-input: 10px;
+  }
+
+  [data-mode='dark'][data-world='de'] {
+    --color-paper: #0b0f0e;
+    --color-surface: #111816;
+    --color-sunken: #1a2420;
+    --color-ink: #e6ede9;
+    --color-ink-soft: #b4c2bc;
+    --color-ink-faint: #8a9a93;
+    --color-on-ink: #0b0f0e;
+    --color-line: #1f2a26;
+    --color-line-strong: #2c3a35;
+    --color-brand: #3ddc97;
+    --color-brand-deep: #3ddc97;
+    --color-brand-hover: #5be6a9;
+    --color-brand-soft: #12302a;
+    --color-on-brand: #06130d;
+    --color-iris: #f5b83d;
+    --color-night: #111816;
+    --color-night-deep: #070a09;
+    --color-night-raised: #1a2420;
+    --color-night-line: #2c3a35;
+    --color-on-night: #e6ede9;
+    --color-on-night-soft: #b4c2bc;
+    --color-gold: #f5b83d;
+    --color-gold-deep: #f59e3d;
+    --color-heat-0: #16201c;
+    --color-heat-1: #1d4634;
+    --color-heat-2: #27805a;
+    --color-heat-3: #3ddc97;
+    --color-heat-4: #a5f0cb;
+    --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 12px;
+    --radius-sheet: 16px;
+    --radius-input: 10px;
+  }
+
+  /* ---- GCP Data Engineer: transit. Signage, a line map, square corners. ---- */
+  [data-world='gcp'] {
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-sunken: #f0f0f0;
+    --color-ink: #111111;
+    --color-ink-soft: #4d4d4d;
+    --color-ink-faint: #6b6b6b;
+    --color-on-ink: #ffffff;
+    --color-line: #dddddd;
+    --color-line-strong: #111111;
+    --color-brand: #111111;
+    --color-brand-deep: #0060a8;
+    --color-brand-hover: #333333;
+    --color-brand-soft: #e6f0f8;
+    --color-on-brand: #ffffff;
+    --color-iris: #0067b1;
+    --color-night: #111111;
+    --color-night-deep: #000000;
+    --color-night-raised: #222222;
+    --color-night-line: #3a3a3a;
+    --color-on-night: #ffffff;
+    --color-on-night-soft: #bdbdbd;
+    --color-gold: #ffb000;
+    --color-gold-deep: #f2a900;
+    --color-heat-0: #eeeeee;
+    --color-heat-1: #b3d4ea;
+    --color-heat-2: #4f9bd0;
+    --color-heat-3: #0067b1;
+    --color-heat-4: #111111;
+    --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 6px;
+    --radius-sheet: 6px;
+    --radius-input: 6px;
+  }
+
+  [data-mode='dark'][data-world='gcp'] {
+    --color-paper: #0a0a0a;
+    --color-surface: #161616;
+    --color-sunken: #222222;
+    --color-ink: #f5f5f5;
+    --color-ink-soft: #bdbdbd;
+    --color-ink-faint: #8f8f8f;
+    --color-on-ink: #0a0a0a;
+    --color-line: #2a2a2a;
+    --color-line-strong: #5a5a5a;
+    --color-brand: #ffb000;
+    --color-brand-deep: #ffb000;
+    --color-brand-hover: #ffc233;
+    --color-brand-soft: #2a2108;
+    --color-on-brand: #1a1200;
+    --color-iris: #5aa9e6;
+    --color-night: #161616;
+    --color-night-deep: #000000;
+    --color-night-raised: #222222;
+    --color-night-line: #3a3a3a;
+    --color-on-night: #ffffff;
+    --color-on-night-soft: #bdbdbd;
+    --color-gold: #ffb000;
+    --color-gold-deep: #f2a900;
+    --color-heat-0: #1f1f1f;
+    --color-heat-1: #3a2c08;
+    --color-heat-2: #7a5a0a;
+    --color-heat-3: #c48a00;
+    --color-heat-4: #ffb000;
+    --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 6px;
+    --radius-sheet: 6px;
+    --radius-input: 6px;
+  }
+
+  /* ---- Kubernetes: the harbour. Navy, signal orange, stencil posters. ---- */
+  [data-world='k8s'] {
+    --color-paper: #f1ede4;
+    --color-surface: #ffffff;
+    --color-sunken: #e6e0d3;
+    --color-ink: #0b1e33;
+    --color-ink-soft: #3e5268;
+    --color-ink-faint: #5a6c80;
+    --color-on-ink: #ffffff;
+    --color-line: #dcd5c6;
+    --color-line-strong: #b9ae99;
+    --color-brand: #ff6a13;
+    --color-brand-deep: #b04508;
+    --color-brand-hover: #f25c05;
+    --color-brand-soft: #ffe3d1;
+    --color-on-brand: #1a0a00;
+    --color-iris: #157272;
+    --color-night: #0b1e33;
+    --color-night-deep: #06121f;
+    --color-night-raised: #0f2740;
+    --color-night-line: #1e3a58;
+    --color-on-night: #f1ede4;
+    --color-on-night-soft: #b7c2cf;
+    --color-gold: #e0b43a;
+    --color-gold-deep: #ff8a3d;
+    --color-heat-0: #e3dccd;
+    --color-heat-1: #b7c6d6;
+    --color-heat-2: #4f7ba6;
+    --color-heat-3: #1e3a58;
+    --color-heat-4: #ff6a13;
+    --font-display: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-big-shoulders-stencil), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 4px;
+    --radius-sheet: 4px;
+    --radius-input: 4px;
+  }
+
+  [data-mode='dark'][data-world='k8s'] {
+    --color-paper: #0b1e33;
+    --color-surface: #0f2740;
+    --color-sunken: #173352;
+    --color-ink: #f1ede4;
+    --color-ink-soft: #b7c2cf;
+    --color-ink-faint: #8fa3b8;
+    --color-on-ink: #0b1e33;
+    --color-line: #1e3a58;
+    --color-line-strong: #2f5b86;
+    --color-brand: #ff6a13;
+    --color-brand-deep: #ff8a3d;
+    --color-brand-hover: #ff8a3d;
+    --color-brand-soft: #3a2414;
+    --color-on-brand: #1a0a00;
+    --color-iris: #4fc1c1;
+    --color-night: #0f2740;
+    --color-night-deep: #06121f;
+    --color-night-raised: #173352;
+    --color-night-line: #2f5b86;
+    --color-on-night: #f1ede4;
+    --color-on-night-soft: #b7c2cf;
+    --color-gold: #e0b43a;
+    --color-gold-deep: #ff8a3d;
+    --color-heat-0: #132e4b;
+    --color-heat-1: #2f5b86;
+    --color-heat-2: #1c8c8c;
+    --color-heat-3: #e0b43a;
+    --color-heat-4: #ff6a13;
+    --font-display: var(--font-big-shoulders), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-big-shoulders-stencil), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 4px;
+    --radius-sheet: 4px;
+    --radius-input: 4px;
+  }
+
+  /* ---- Spotlight: the stage. Velvet, a gold spotlight, a serif face. ---- */
+  [data-world='spotlight'] {
+    --color-paper: #f7eedd;
+    --color-surface: #fffbf3;
+    --color-sunken: #efe2ca;
+    --color-ink: #2a1a12;
+    --color-ink-soft: #5e4636;
+    --color-ink-faint: #74604f;
+    --color-on-ink: #ffffff;
+    --color-line: #e4d3b6;
+    --color-line-strong: #cdb894;
+    --color-brand: #8e1b2b;
+    --color-brand-deep: #8e1b2b;
+    --color-brand-hover: #741421;
+    --color-brand-soft: #f3dadb;
+    --color-on-brand: #fff5e6;
+    --color-iris: #9a6512;
+    --color-night: #1a0e10;
+    --color-night-deep: #0b0607;
+    --color-night-raised: #2a1a1c;
+    --color-night-line: #4a2e2a;
+    --color-on-night: #f7eedd;
+    --color-on-night-soft: #d8c7aa;
+    --color-gold: #f2c14e;
+    --color-gold-deep: #e0a23a;
+    --color-heat-0: #ecdfc6;
+    --color-heat-1: #e8c48a;
+    --color-heat-2: #c98a2b;
+    --color-heat-3: #8e1b2b;
+    --color-heat-4: #4a0c16;
+    --font-display: var(--font-dm-serif-display), ui-serif, Georgia, serif;
+    --font-poster: var(--font-dm-serif-display), ui-serif, Georgia, serif;
+    --radius-card: 8px;
+    --radius-sheet: 10px;
+    --radius-input: 8px;
+  }
+
+  [data-mode='dark'][data-world='spotlight'] {
+    --color-paper: #120a0c;
+    --color-surface: #1e1214;
+    --color-sunken: #2a1a1c;
+    --color-ink: #f7eedd;
+    --color-ink-soft: #d8c7aa;
+    --color-ink-faint: #a8957a;
+    --color-on-ink: #120a0c;
+    --color-line: #3a2226;
+    --color-line-strong: #5a3a34;
+    --color-brand: #f2c14e;
+    --color-brand-deep: #f2c14e;
+    --color-brand-hover: #f6cf6e;
+    --color-brand-soft: #3a2a10;
+    --color-on-brand: #2a1a00;
+    --color-iris: #e8a3a3;
+    --color-night: #1e1214;
+    --color-night-deep: #0b0607;
+    --color-night-raised: #2a1a1c;
+    --color-night-line: #5a3a34;
+    --color-on-night: #f7eedd;
+    --color-on-night-soft: #d8c7aa;
+    --color-gold: #f2c14e;
+    --color-gold-deep: #e0a23a;
+    --color-heat-0: #261719;
+    --color-heat-1: #5e1220;
+    --color-heat-2: #8e1b2b;
+    --color-heat-3: #c98a2b;
+    --color-heat-4: #f2c14e;
+    --font-display: var(--font-dm-serif-display), ui-serif, Georgia, serif;
+    --font-poster: var(--font-dm-serif-display), ui-serif, Georgia, serif;
+    --radius-card: 8px;
+    --radius-sheet: 10px;
+    --radius-input: 8px;
+  }
+
+  /* A serif display face reads best at its own weight, without tight tracking. */
+  [data-world='spotlight'] :is(h1, h2, h3) {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* The harbour's condensed signage face is set in capitals, a little open. */
+  [data-world='k8s'] :is(h1, h2, h3) {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -585,14 +906,26 @@
 @utility bg-night-glow {
   background-color: var(--color-night);
   background-image:
-    radial-gradient(60% 80% at 92% 0%, rgb(255 61 110 / 0.32), transparent 60%),
-    radial-gradient(50% 70% at 12% 110%, rgb(123 97 255 / 0.34), transparent 60%);
+    radial-gradient(
+      60% 80% at 92% 0%,
+      color-mix(in srgb, var(--color-brand) 32%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      50% 70% at 12% 110%,
+      color-mix(in srgb, var(--color-iris) 34%, transparent),
+      transparent 60%
+    );
 }
 
 /* A quieter night band, for the second dark section on a page. */
 @utility bg-night-soft {
   background-color: var(--color-night);
-  background-image: radial-gradient(70% 90% at 100% 0%, rgb(123 97 255 / 0.16), transparent 60%);
+  background-image: radial-gradient(
+    70% 90% at 100% 0%,
+    color-mix(in srgb, var(--color-iris) 16%, transparent),
+    transparent 60%
+  );
 }
 
 /* The warm call to action: gold into orange, with a soft light disc. */
@@ -605,7 +938,11 @@
 
 /* The landing hero wash: a faint pink glow in the top-right corner. */
 @utility bg-wash {
-  background-image: radial-gradient(45% 60% at 100% 0%, rgb(255 61 110 / 0.1), transparent 70%);
+  background-image: radial-gradient(
+    45% 60% at 100% 0%,
+    color-mix(in srgb, var(--color-brand) 10%, transparent),
+    transparent 70%
+  );
 }
 
 /* The brand progress fill, pink into gold, for milestones. */

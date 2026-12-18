@@ -530,7 +530,7 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
               className={cn(
                 'rounded-pill text-small inline-flex min-h-11 shrink-0 items-center gap-1.5 border px-3 font-semibold',
                 webSearch
-                  ? 'bg-brand text-on-night border-brand'
+                  ? 'bg-brand text-on-brand border-brand'
                   : 'bg-sunken border-line text-ink-soft hover:text-ink',
               )}
             >

@@ -177,7 +177,7 @@ export default async function LessonPage({ params }: Props) {
                           className={cn(
                             'text-micro inline-grid size-6 shrink-0 place-items-center rounded-full font-mono font-semibold',
                             itemDone && 'bg-easy-bar text-on-night',
-                            !itemDone && current && 'bg-brand text-on-night',
+                            !itemDone && current && 'bg-brand text-on-brand',
                             !itemDone && !current && 'border-line-strong text-ink-faint border',
                           )}
                         >

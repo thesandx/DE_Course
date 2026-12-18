@@ -27,7 +27,7 @@ export function buttonStyles({
     size === 'sm' && 'min-h-11 px-4 text-small md:min-h-9',
     size === 'md' && 'min-h-11 px-5 text-body',
     size === 'lg' && 'min-h-12 px-6 text-body',
-    variant === 'primary' && 'squish bg-brand text-on-night shadow-glow hover:bg-brand-hover',
+    variant === 'primary' && 'squish bg-brand text-on-brand shadow-glow hover:bg-brand-hover',
     variant === 'secondary' &&
       'squish border-line-strong bg-surface text-ink hover:border-ink-faint border',
     variant === 'dark' && 'squish bg-ink text-on-ink shadow-raised',

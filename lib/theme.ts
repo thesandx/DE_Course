@@ -28,8 +28,8 @@ export const THEME_CHANGE_EVENT = 'loop-ready-theme-change';
  * mode; `tests/site-checklist.test.ts` fails when they differ.
  */
 export const THEME_COLORS: Readonly<Record<ThemeMode, string>> = {
-  light: '#f8f5f0',
-  dark: '#0f0d1d',
+  light: '#f4f4f1',
+  dark: '#111111',
 };
 
 /** Reads a stored value. Anything unknown, or nothing, means `system`. */
@@ -57,4 +57,4 @@ export const THEME_INIT_SCRIPT =
   "var c=s==='light'||s==='dark'?s:'system';" +
   "var m=c==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):c;" +
   "d.setAttribute('data-mode',m);var k=document.querySelectorAll('meta[name=\"theme-color\"]');" +
-  "for(var i=0;i<k.length;i++)k[i].setAttribute('content',m==='dark'?'#0f0d1d':'#f8f5f0');})();";
+  "for(var i=0;i<k.length;i++)k[i].setAttribute('content',m==='dark'?'#111111':'#f4f4f1');})();";
