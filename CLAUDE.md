@@ -489,6 +489,8 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0027](./docs/adr/0027-move-a-phone-number-with-its-progress.md)                         | A number on another account moves here after its OTP, with that account's progress; the old account is disabled — over a refusal                                   |
 | [0028](./docs/adr/0028-let-each-learner-pick-pips-models-from-openrouter.md)             | Each learner picks Pip's models from OpenRouter's DeepSeek, Claude and OpenAI list; a price cap holds — over a fixed allowlist in code                             |
 | [0029](./docs/adr/0029-give-each-course-its-own-world.md)                                | Each course has its own world: tokens re-assigned under `data-world` on `<html>`; a neutral campus for the hub — over one palette, over a component set per course |
+| [0030](./docs/adr/0030-give-cloud-architect-the-drawing-office-world.md)                 | The Cloud Architect course gets the drawing office world (blueprint blue, a grid, safety yellow) on the shared metro screens — over own screens                    |
+| [0030](./docs/adr/0030-give-cloud-architect-the-drawing-office-world.md)                 | The Cloud Architect course gets the drawing office world (blueprint blue, a grid, safety yellow) on the shared metro screens — over own screens                    |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

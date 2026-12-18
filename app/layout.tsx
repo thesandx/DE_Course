@@ -75,7 +75,8 @@ const jetbrainsMono = localFont({
  * The course worlds' faces (ADR-0029). Each world sets its headings in its own
  * face: Inter Tight for the campus and the DE pipeline, Archivo for the GCP
  * transit signs, Big Shoulders for the Kubernetes harbour (the stencil cut for
- * posters), DM Serif Display for the Spotlight stage. Inter Tight preloads,
+ * posters), DM Serif Display for the Spotlight stage, IBM Plex Sans Condensed
+ * for the Cloud Architect drawing office. Inter Tight preloads,
  * because the campus uses it. The others have `preload: false`, so a page
  * downloads only the faces its world uses. All are under the SIL Open Font
  * License, self-hosted like the faces above.
@@ -117,6 +118,16 @@ const dmSerifDisplay = localFont({
   preload: false,
 });
 
+const plexCondensed = localFont({
+  src: [
+    { path: '../public/fonts/ibm-plex-sans-condensed-600.woff2', weight: '600' },
+    { path: '../public/fonts/ibm-plex-sans-condensed-700.woff2', weight: '700' },
+  ],
+  variable: '--font-plex-condensed',
+  display: 'swap',
+  preload: false,
+});
+
 /**
  * The product theme. 'playroom' is the default token set; 'calm' and 'night'
  * re-assign tokens in styles/globals.css. Set once per product, here only.
@@ -153,6 +164,7 @@ export default function RootLayout({
         bigShoulders.variable,
         bigShouldersStencil.variable,
         dmSerifDisplay.variable,
+        plexCondensed.variable,
       ].join(' ')}
       // The head script sets data-mode before React hydrates, so the server's
       // <html> attributes differ from the browser's on purpose.
