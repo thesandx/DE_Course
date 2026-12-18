@@ -26,7 +26,8 @@ describe('LogoMark', () => {
   it('is a sticker: a white rim behind a dark outline, so it shows on any page', () => {
     const { container } = render(<LogoMark />);
     expect(container.querySelector('[data-part="rim"]')).toHaveAttribute('stroke', '#ffffff');
-    expect(container.querySelector('[data-part="body"]')).toHaveAttribute('stroke', '#2a2250');
+    expect(container.querySelector('[data-part="rim"]')).toHaveAttribute('fill', '#ffffff');
+    expect(container.querySelector('[data-part="body"] path')).toHaveAttribute('stroke', '#2a2250');
   });
 
   it('uses no colour token, so a course world cannot hide it', () => {

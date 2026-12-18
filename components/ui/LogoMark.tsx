@@ -8,66 +8,103 @@ export interface LogoMarkProps {
   className?: string;
 }
 
-/* The mascot's own colours. They are fixed on purpose: a course world re-assigns
+/* Loop's own colours. They are fixed on purpose: a course world re-assigns
  * every token, and the old logo vanished where `brand` and `ink` matched. */
-const BODY = '#ffd66e';
+const FUR = '#ffb15c';
+const CREAM = '#fff1d6';
 const OUTLINE = '#2a2250';
-const BLUSH = '#ff9db8';
+const PINK = '#ff9db8';
 const RIM = '#ffffff';
 
-const ANTENNA = { x1: 24, y1: 12.5, x2: 24, y2: 9.6 } as const;
-const LOOP = { cx: 24, cy: 6.4, r: 3.2 } as const;
-const BODY_SHAPE = { cx: 24, cy: 27.5, rx: 16.5, ry: 15 } as const;
+const TAIL = 'M42 52 C55 54 59 42 53 37 C48 33 44 40 49 42';
+const LEFT_EAR = 'M17 23 L16 9 L28 17 Z';
+const RIGHT_EAR = 'M47 23 L48 9 L36 17 Z';
+const BODY = { cx: 32, cy: 48, rx: 14, ry: 11 } as const;
+const HEAD = { cx: 32, cy: 29, rx: 16, ry: 13 } as const;
+const LEFT_PAW = { cx: 25.5, cy: 57.5, rx: 4.2, ry: 2.8 } as const;
+const RIGHT_PAW = { cx: 38.5, cy: 57.5, rx: 4.2, ry: 2.8 } as const;
 
 /**
- * Loopy, the Loop Ready mascot: a round butter-yellow friend whose antenna ends
- * in a loop. It is a sticker: a dark outline inside a white rim. The outline
- * shows on a light page and the rim shows on a dark one, so the mascot is
- * visible in every course world and both modes with no token at all.
+ * Loop, the Loop Ready mascot: a small orange cat whose tail curls into a
+ * loop. It is a sticker: a dark outline inside a white rim. The outline shows
+ * on a light page and the rim shows on a dark one, so Loop is visible in every
+ * course world and both modes with no token at all.
  *
  * `app/icon.svg` and the PNG icons draw the same shapes.
  */
-export function LogoMark({ size = 32, label, className }: LogoMarkProps) {
+export function LogoMark({ size = 36, label, className }: LogoMarkProps) {
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
+  const line = { stroke: OUTLINE, strokeWidth: 2.4, strokeLinejoin: 'round' } as const;
 
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="-4 -1 72 66"
       width={size}
       height={size}
       className={cn('shrink-0 overflow-visible', className)}
       {...a11y}
     >
+      {/* The white rim: every outer shape, drawn wider, behind the cat. */}
       <g
         data-part="rim"
-        fill="none"
+        fill={RIM}
         stroke={RIM}
-        strokeWidth="6"
+        strokeWidth="7"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <line {...ANTENNA} />
-        <circle {...LOOP} />
-        <ellipse {...BODY_SHAPE} />
+        <path d={TAIL} fill="none" strokeWidth="14" />
+        <path d={LEFT_EAR} />
+        <path d={RIGHT_EAR} />
+        <ellipse {...BODY} />
+        <ellipse {...HEAD} />
+        <ellipse {...LEFT_PAW} />
+        <ellipse {...RIGHT_PAW} />
       </g>
-      <g data-part="body" stroke={OUTLINE} strokeWidth="2.4" strokeLinecap="round">
-        <line {...ANTENNA} />
-        <circle {...LOOP} fill={BODY} />
-        <ellipse {...BODY_SHAPE} fill={BODY} />
+
+      <g data-part="body">
+        <path
+          d={TAIL}
+          fill="none"
+          stroke={OUTLINE}
+          strokeWidth="9.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d={TAIL} fill="none" stroke={FUR} strokeWidth="5" strokeLinecap="round" />
+        <path d={LEFT_EAR} fill={FUR} {...line} />
+        <path d={RIGHT_EAR} fill={FUR} {...line} />
+        <ellipse {...BODY} fill={FUR} {...line} />
+        <ellipse cx="32" cy="50" rx="7.5" ry="6" fill={CREAM} />
+        <ellipse {...HEAD} fill={FUR} {...line} />
+        <path d="M19 19 L18.5 12.5 L24 16.5 Z" fill={PINK} />
+        <path d="M45 19 L45.5 12.5 L40 16.5 Z" fill={PINK} />
+        <ellipse {...LEFT_PAW} fill={CREAM} {...line} />
+        <ellipse {...RIGHT_PAW} fill={CREAM} {...line} />
       </g>
-      <ellipse cx="13.6" cy="31.5" rx="3.3" ry="2" fill={BLUSH} />
-      <ellipse cx="34.4" cy="31.5" rx="3.3" ry="2" fill={BLUSH} />
-      <circle cx="18" cy="26.5" r="3" fill={OUTLINE} />
-      <circle cx="30" cy="26.5" r="3" fill={OUTLINE} />
-      <circle cx="19.1" cy="25.4" r="1.05" fill={RIM} />
-      <circle cx="31.1" cy="25.4" r="1.05" fill={RIM} />
-      <path
-        d="M21.3 31.2q2.7 2.9 5.4 0"
-        fill="none"
-        stroke={OUTLINE}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
+
+      <g data-part="face">
+        <circle cx="25.5" cy="29" r="2.7" fill={OUTLINE} />
+        <circle cx="38.5" cy="29" r="2.7" fill={OUTLINE} />
+        <circle cx="26.5" cy="28" r="1" fill={RIM} />
+        <circle cx="39.5" cy="28" r="1" fill={RIM} />
+        <ellipse cx="20" cy="34" rx="3.2" ry="1.9" fill={PINK} />
+        <ellipse cx="44" cy="34" rx="3.2" ry="1.9" fill={PINK} />
+        <path
+          d="M30.6 32.2h2.8l-1.4 1.6z"
+          fill={PINK}
+          stroke={PINK}
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M29 35.2q1.5 1.6 3 0q1.5 1.6 3 0"
+          fill="none"
+          stroke={OUTLINE}
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      </g>
     </svg>
   );
 }
