@@ -55,7 +55,7 @@ Themes in this template change colour tokens only. The mockups also change type,
 
 - White text on the brand pink is below WCAG AA contrast for small text (about 3.4:1). The owner accepted this to match the mockups. Brand buttons use semibold text at 15px or larger to reduce the effect.
 - A future merge from the upstream template conflicts in `styles/globals.css`, the primitives and `design-language.md`.
-- The mascot face from Mochi stays only in the logo and in empty states. (The logo part is superseded by [ADR-0032](./0032-draw-the-logo-as-a-loop-on-an-ink-tile.md).)
+- The mascot face from Mochi stays only in the logo and in empty states. (The logo part is superseded by [ADR-0032](./0032-draw-the-logo-as-a-sticker-mascot.md).)
 
 **Neutral**
 

@@ -138,7 +138,7 @@ Each primitive lives in `components/ui/`, has a colocated test, and renders on `
 | `Badge`       | A short state in words: "Host", "Ready". Not pressable.                  |
 | `Chip`        | A pill that names one thing, often with an `Avatar`. Not pressable.      |
 | `ContactLink` | A phone number (`tel:`) or an email address (`mailto:`) to tap.          |
-| `LogoMark`    | The Loop Ready mark. Put it on `bg-ink text-on-ink`, never on `brand`.   |
+| `LogoMark`    | Loopy, the mascot in the logo. Fixed colours; place it as it is.         |
 | `Alert`       | A message in the interface voice: a result, a problem, a status.         |
 | `Progress`    | How far through something the user is. It shows the value in words.      |
 | `Spinner`     | Work that the user asked for and that is not complete yet.               |
@@ -248,7 +248,7 @@ Each course has its own world. The campus (the hub, the profile, notes and `/des
 - **Text on a brand fill is `text-on-brand`.** A world's brand can be light, so `text-on-night` on `bg-brand` is a defect.
 - **The poster face.** Put `font-poster` on the course home headline only.
 - **One signature per world.** The run graph (`PipelineMap`), the metro line, the drafting grid, the port route and the act route. Do not add a second device to a world.
-- **The logo is `ink` with `text-on-ink`.** `LogoMark` draws in `currentColor` on an `ink` tile. Every world and mode sets that pair to contrast. Never put the mark on `brand`: in some worlds `brand` is the same colour as `ink`.
+- **The logo is a sticker.** `LogoMark` draws Loopy in fixed colours, with a dark outline inside a white rim. It reads no token, so no world can hide it. Do not put it on a tile or recolour it.
 - **To add a world.** Add the slug to `WORLDS` and to the script in `lib/world.ts`, add the light and dark blocks, and add a row to this table.
 
 ---
@@ -520,7 +520,7 @@ Write an external link as a full URL. `Footer` renders it as a plain `<a>`, and 
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----- |
 | Page titles        | Every `page.tsx` exports `metadata` with a `title`. The layout adds `\| <app name>`. The home page may use the default.     | Test  |
 | Meta descriptions  | Every `page.tsx` exports a `description` of one sentence, under 160 characters, that says what the page is for.             | Test  |
-| A favicon          | `app/icon.svg` is the Loop Ready mark. Next.js serves it and links it on every page.                                        | Test  |
+| A favicon          | `app/icon.svg` is Loopy, the mascot. Next.js serves it and links it on every page.                                          | Test  |
 | The copyright year | Never type a year. `Footer owner="…"` builds `© <year> <owner>` from the clock. A static page fixes the year at build time. | Test  |
 
 A statically rendered page keeps the year of its build. Every deploy rebuilds it. Deploy at least once a year, or make the page dynamic.

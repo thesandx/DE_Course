@@ -64,4 +64,4 @@ Do **not** write one for a routine choice with an obvious answer. An ADR per pul
 | [0029](./0029-give-each-course-its-own-world.md)                                | Give each course its own world                                                  | Accepted |
 | [0030](./0030-give-cloud-architect-the-drawing-office-world.md)                 | Give the Cloud Architect course the drawing office world                        | Accepted |
 | [0031](./0031-write-an-interviewer-packet-after-each-mock.md)                   | Write an interviewer packet after each mock                                     | Accepted |
-| [0032](./0032-draw-the-logo-as-a-loop-on-an-ink-tile.md)                        | Draw the logo as a loop on an ink tile                                          | Accepted |
+| [0032](./0032-draw-the-logo-as-a-sticker-mascot.md)                             | Draw the logo as a sticker mascot                                               | Accepted |

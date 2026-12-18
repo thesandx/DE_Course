@@ -16,15 +16,23 @@ describe('LogoMark', () => {
     expect(screen.getByRole('img', { name: 'Loop Ready' })).toBeInTheDocument();
   });
 
-  it('draws only in the current colour, so the fill behind it decides the contrast', () => {
+  it('renders at the requested size', () => {
     const { container } = render(<LogoMark size={40} />);
     const svg = container.querySelector('svg');
     expect(svg).toHaveAttribute('width', '40');
-    expect(svg).toHaveAttribute('stroke', 'currentColor');
-    expect(svg).toHaveAttribute('fill', 'none');
-    for (const path of container.querySelectorAll('path')) {
-      expect(path).not.toHaveAttribute('stroke');
-      expect(path).not.toHaveAttribute('fill');
+    expect(svg).toHaveAttribute('height', '40');
+  });
+
+  it('is a sticker: a white rim behind a dark outline, so it shows on any page', () => {
+    const { container } = render(<LogoMark />);
+    expect(container.querySelector('[data-part="rim"]')).toHaveAttribute('stroke', '#ffffff');
+    expect(container.querySelector('[data-part="body"]')).toHaveAttribute('stroke', '#2a2250');
+  });
+
+  it('uses no colour token, so a course world cannot hide it', () => {
+    const { container } = render(<LogoMark />);
+    for (const node of container.querySelectorAll('svg *')) {
+      expect(node.getAttribute('class') ?? '').not.toMatch(/(fill|stroke|text)-/);
     }
   });
 });

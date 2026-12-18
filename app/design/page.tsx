@@ -140,16 +140,16 @@ export default function DesignPage() {
           <section id="mark" className="flex flex-col gap-5">
             <h2 className="text-title">The mark</h2>
             <div className="flex flex-wrap items-center gap-4">
-              <span className="bg-ink text-on-ink rounded-input inline-grid size-8 place-items-center">
-                <LogoMark size={26} />
-              </span>
-              <span className="bg-ink text-on-ink rounded-card inline-grid size-20 place-items-center">
-                <LogoMark size={64} label="Loop Ready" />
+              <LogoMark size={36} />
+              <LogoMark size={96} label="Loopy, the Loop Ready mascot" />
+              <span className="bg-night rounded-card inline-grid size-28 place-items-center">
+                <LogoMark size={96} />
               </span>
             </div>
             <p className="max-w-prose">
-              A loop that a check mark breaks out of: the interview rounds, then ready. It draws in
-              the current colour on an ink fill, so it shows in every course world and both modes.
+              Loopy, a round friend whose antenna ends in a loop. It is a sticker: a dark outline
+              inside a white rim, in its own fixed colours. It shows on a light page and a dark one,
+              in every course world.
             </p>
           </section>
 

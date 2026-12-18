@@ -20,10 +20,7 @@ export function Logo({ appName, compact = false, className }: LogoProps) {
         className,
       )}
     >
-      {/* `ink` and `on-ink` contrast in every world and mode; `brand` does not. */}
-      <span className="bg-ink text-on-ink rounded-input inline-grid size-8 shrink-0 place-items-center">
-        <LogoMark size={26} />
-      </span>
+      <LogoMark size={36} />
       <span className={cn('truncate', compact && 'max-sm:sr-only')}>{appName}</span>
     </Link>
   );
