@@ -37,9 +37,15 @@ export const dynamic = 'force-dynamic';
 /** A packet is one call for a whole loop. A few rewrites an hour is plenty. */
 const limiter = new RateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
 
-/** A packet for six rounds is a page of JSON. */
-const PACKET_MAX_TOKENS = 3_000;
-const PACKET_TIMEOUT_MS = 100_000;
+/**
+ * A packet for six rounds is about 1,500 tokens of JSON. Reasoning models
+ * think first, and their thinking counts against the same cap: DeepSeek V4.1
+ * Flash spent 3,000 tokens on thinking and wrote nothing, and with 10,000 it
+ * was cut off mid-packet (tried 2026-12-18). So the call asks for low effort,
+ * and the cap is a brake on cost, not the expected size.
+ */
+const PACKET_MAX_TOKENS = 12_000;
+const PACKET_TIMEOUT_MS = 150_000;
 
 function json(status: number, error: string, message: string, headers?: HeadersInit): NextResponse {
   return NextResponse.json({ error, message }, { status, ...(headers && { headers }) });
@@ -132,7 +138,7 @@ export async function POST(request: Request): Promise<Response> {
       ),
       request.signal,
       false,
-      { maxTokens: PACKET_MAX_TOKENS, timeoutMs: PACKET_TIMEOUT_MS },
+      { maxTokens: PACKET_MAX_TOKENS, timeoutMs: PACKET_TIMEOUT_MS, reasoningEffort: 'low' },
     );
     const text = await readAll(stream);
     const packet = parsePacket(

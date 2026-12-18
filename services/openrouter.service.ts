@@ -131,6 +131,12 @@ export interface StreamOptions {
   maxTokens?: number;
   /** The whole answer must arrive within this. Default `ANSWER_TIMEOUT_MS`. */
   timeoutMs?: number;
+  /**
+   * How long a reasoning model may think before it writes. Its thinking
+   * counts against `maxTokens`, so a long task asks for `low`. OpenRouter
+   * maps it for each provider and ignores it for a model that does not reason.
+   */
+  reasoningEffort?: 'low' | 'medium' | 'high';
 }
 
 /**
@@ -179,6 +185,9 @@ export async function streamAnswer(
       messages,
       stream: true,
       max_tokens: options.maxTokens ?? MAX_ANSWER_TOKENS,
+      ...(options.reasoningEffort !== undefined && {
+        reasoning: { effort: options.reasoningEffort },
+      }),
       ...(webSearch && { plugins: [WEB_SEARCH_PLUGIN] }),
     }),
     signal: AbortSignal.any([signal, AbortSignal.timeout(options.timeoutMs ?? ANSWER_TIMEOUT_MS)]),

@@ -127,6 +127,7 @@ describe('POST /api/mock/packet', () => {
     const sent = JSON.stringify(streamAnswer.mock.calls[0]?.[1]);
     expect(sent).toContain(plan[2]?.problems[0]?.signals[0] ?? 'missing');
     expect(sent).toContain('rating: No hire');
+    expect(streamAnswer.mock.calls[0]?.[4]).toMatchObject({ reasoningEffort: 'low' });
   });
 
   it('refuses answers that do not match the loop’s questions', async () => {

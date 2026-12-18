@@ -50,7 +50,7 @@ A packet would follow the learner to other devices. But the mock and its answers
 
 **Bad**
 
-- A Pip packet is one larger model call for a whole loop, up to 3,000 tokens of output.
+- A Pip packet is one larger model call for a whole loop. Reasoning models think before they write, so the call asks for low reasoning effort and caps the output at 12,000 tokens. With DeepSeek V4.1 Flash a packet costs well under one US cent.
 - A strict quote check can drop evidence that the learner showed in other words.
 - A packet lives in one browser, like the mock.
 

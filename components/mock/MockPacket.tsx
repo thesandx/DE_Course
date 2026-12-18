@@ -201,7 +201,7 @@ export function MockPacket({
             })),
           })),
         }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(120_000)]),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(170_000)]),
       });
       const body: unknown = await response.json().catch(() => null);
       const pip = pipPacketSchema.safeParse(body);
