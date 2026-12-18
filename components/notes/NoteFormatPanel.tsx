@@ -5,12 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { PipMascot } from '@/components/assistant/PipMascot';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
-import {
-  ASSISTANT_MODELS,
-  DEFAULT_MODEL_ID,
-  isAssistantModel,
-  MODEL_STORAGE_KEY,
-} from '@/lib/assistant/models';
+import { usePipModels } from '@/hooks/usePipModels';
+import { type AssistantModel, MODEL_STORAGE_KEY, startingModel } from '@/lib/assistant/models';
 import { unwrapAnswer } from '@/lib/notes/format';
 import {
   FORMAT_MODE_LABELS,
@@ -41,12 +37,11 @@ export interface NoteFormatPanelProps {
 
 type Phase = 'choose' | 'working' | 'done';
 
-function readModel(): string {
+function readModel(models: readonly AssistantModel[]): string {
   try {
-    const saved = window.localStorage.getItem(MODEL_STORAGE_KEY);
-    return saved !== null && isAssistantModel(saved) ? saved : DEFAULT_MODEL_ID;
+    return startingModel(window.localStorage.getItem(MODEL_STORAGE_KEY), models);
   } catch {
-    return DEFAULT_MODEL_ID;
+    return startingModel(null, models);
   }
 }
 
@@ -71,7 +66,8 @@ export function NoteFormatPanel({
   const [mode, setMode] = useState<FormatMode>(empty ? 'summary' : 'tidy');
   const [instruction, setInstruction] = useState('');
   // The panel opens on a click, so it never renders on the server.
-  const [model, setModel] = useState(readModel);
+  const models = usePipModels();
+  const [model, setModel] = useState(() => readModel(models));
   const [phase, setPhase] = useState<Phase>('choose');
   const [result, setResult] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +76,7 @@ export function NoteFormatPanel({
   useEffect(() => () => abortRef.current?.abort(), []);
 
   function chooseModel(id: string) {
-    if (!isAssistantModel(id)) return;
+    if (!models.some((option) => option.id === id)) return;
     setModel(id);
     try {
       window.localStorage.setItem(MODEL_STORAGE_KEY, id);
@@ -261,7 +257,7 @@ export function NoteFormatPanel({
                 onChange={(event) => chooseModel(event.target.value)}
                 className="bg-surface border-line rounded-pill text-small text-ink min-h-11 min-w-0 flex-1 cursor-pointer border px-3 font-semibold sm:max-w-xs"
               >
-                {ASSISTANT_MODELS.map((option) => (
+                {models.map((option) => (
                   <option key={option.id} value={option.id}>
                     {option.label} · {option.note}
                   </option>

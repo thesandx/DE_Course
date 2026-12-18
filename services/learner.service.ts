@@ -2,6 +2,7 @@ import 'server-only';
 
 import { redirect } from 'next/navigation';
 
+import type { AssistantModel } from '@/lib/assistant/models';
 import { COURSE_SLUGS, type CourseSlug } from '@/lib/course/courses';
 import { type GcpSummary, summarizeGcp } from '@/lib/course/gcp/summary';
 import { type PcaSummary, summarizePca } from '@/lib/course/gcp-architect/summary';
@@ -33,6 +34,8 @@ export interface ShellContext {
   course?: CourseSlug;
   /** The course's streak and XP for the top bar. Absent outside a course. */
   stats?: ShellStats;
+  /** The learner's own Pip models, for the dropdowns. Absent means the built-in list. */
+  pipModels?: readonly AssistantModel[];
 }
 
 export interface Learner {
@@ -67,7 +70,11 @@ export async function loadLearner(user: SessionUser): Promise<Learner> {
     record,
     enrolled,
     today: isoDay(new Date()),
-    shell: { learnerName: name, enrolled },
+    shell: {
+      learnerName: name,
+      enrolled,
+      ...(record.pipModels !== undefined && { pipModels: record.pipModels }),
+    },
   };
 }
 

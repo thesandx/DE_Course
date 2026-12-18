@@ -7,8 +7,9 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { Textarea } from '@/components/ui/Textarea';
+import { usePipModels } from '@/hooks/usePipModels';
 import type { Grade } from '@/lib/assistant/grade';
-import { DEFAULT_MODEL_ID, isAssistantModel, MODEL_STORAGE_KEY } from '@/lib/assistant/models';
+import { type AssistantModel, MODEL_STORAGE_KEY, startingModel } from '@/lib/assistant/models';
 import type { PipGrade } from '@/lib/course/mock-session';
 
 export interface PipGraderProps {
@@ -22,12 +23,11 @@ export interface PipGraderProps {
   onGrade: (grade: PipGrade) => void;
 }
 
-function readModel(): string {
+function readModel(models: readonly AssistantModel[]): string {
   try {
-    const saved = window.localStorage.getItem(MODEL_STORAGE_KEY);
-    return saved !== null && isAssistantModel(saved) ? saved : DEFAULT_MODEL_ID;
+    return startingModel(window.localStorage.getItem(MODEL_STORAGE_KEY), models);
   } catch {
-    return DEFAULT_MODEL_ID;
+    return startingModel(null, models);
   }
 }
 
@@ -51,6 +51,7 @@ function isGrade(value: unknown): value is Grade {
  * whole exchange again. Pip's grade replaces the learner's own ticks.
  */
 export function PipGrader({ slug, answer, grade, enabled, onGrade }: PipGraderProps) {
+  const models = usePipModels();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reply, setReply] = useState('');
@@ -73,7 +74,7 @@ export function PipGrader({ slug, answer, grade, enabled, onGrade }: PipGraderPr
         body: JSON.stringify({
           slug,
           answer: written,
-          model: readModel(),
+          model: readModel(models),
           ...(followUp !== undefined && { followUp }),
         }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(75_000)]),

@@ -93,7 +93,7 @@ test('the Spotlight coach refuses a caller without a session', async ({ request 
       mode: 'guest',
       guest: 0,
       turns: [{ who: 'host', text: 'Hello?' }],
-      model: 'deepseek/deepseek-v4.1-flash',
+      model: 'deepseek/deepseek-v4.1-flash-1214',
     },
   });
 

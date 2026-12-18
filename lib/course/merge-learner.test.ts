@@ -63,4 +63,14 @@ describe('mergeLearnerRecords', () => {
       MAX_DAYS_KEPT,
     );
   });
+
+  it("keeps the caller's Pip models, and takes the other account's only when the caller has none", () => {
+    const sonnet = { id: 'anthropic/claude-sonnet-5.5', label: 'Sonnet', note: '', images: true };
+    const luna = { id: 'openai/gpt-6-luna', label: 'Luna', note: '', images: true };
+    const mine: LearnerRecord = { ...EMPTY_LEARNER, pipModels: [sonnet] };
+    const theirs: LearnerRecord = { ...EMPTY_LEARNER, pipModels: [luna] };
+    expect(mergeLearnerRecords(mine, theirs).pipModels).toEqual([sonnet]);
+    expect(mergeLearnerRecords(EMPTY_LEARNER, theirs).pipModels).toEqual([luna]);
+    expect(mergeLearnerRecords(EMPTY_LEARNER, EMPTY_LEARNER).pipModels).toBeUndefined();
+  });
 });

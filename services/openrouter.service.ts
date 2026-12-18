@@ -9,6 +9,7 @@ import {
 } from '@/lib/assistant/sources';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
+import { findCatalogueModel } from '@/services/model-catalogue.service';
 
 /**
  * OpenRouter, for the AI doubt assistant and the Spotlight studio. Two calls:
@@ -39,7 +40,13 @@ const WEB_SEARCH_PLUGIN = { id: 'web', engine: 'exa', max_results: 5 } as const;
 
 /** Why the assistant could not answer. The route maps `reason` to a status and a message. */
 export type AssistantFailure =
-  'not_configured' | 'model_blocked' | 'out_of_credits' | 'busy' | 'upstream';
+  | 'not_configured'
+  | 'model_blocked'
+  | 'model_unavailable'
+  | 'images_unsupported'
+  | 'out_of_credits'
+  | 'busy'
+  | 'upstream';
 
 export class AssistantError extends Error {
   readonly reason: AssistantFailure;
@@ -113,6 +120,12 @@ export function sourcesFromEvent(data: string): WebSource[] {
   return sources;
 }
 
+function hasImage(message: ModelMessage): boolean {
+  return (
+    Array.isArray(message.content) && message.content.some((part) => part.type === 'image_url')
+  );
+}
+
 export interface StreamOptions {
   /** Caps the answer. Default `MAX_ANSWER_TOKENS`. */
   maxTokens?: number;
@@ -139,6 +152,17 @@ export async function streamAnswer(
 ): Promise<ReadableStream<Uint8Array>> {
   if (env.openrouterApiKey === '') {
     throw new AssistantError('not_configured', 'OPENROUTER_API_KEY is not set');
+  }
+
+  // Every model call passes here, so this is the one place that holds the
+  // line on which models Pip may use: in OpenRouter's catalogue, a picker
+  // provider or a built-in model, and under the price cap.
+  const choice = await findCatalogueModel(model);
+  if (choice === null) {
+    throw new AssistantError('model_unavailable', `Model ${model} is not in the catalogue`);
+  }
+  if (!choice.images && messages.some(hasImage)) {
+    throw new AssistantError('images_unsupported', `Model ${model} does not read images`);
   }
 
   const response = await fetch(ENDPOINT, {

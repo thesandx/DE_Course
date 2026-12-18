@@ -1,7 +1,9 @@
 import Link from 'next/link';
 
 import { DoubtAssistant } from '@/components/assistant/DoubtAssistant';
+import { PipModelsProvider } from '@/components/assistant/PipModelsProvider';
 import { StudyTimer } from '@/components/course/StudyTimer';
+import type { AssistantModel } from '@/lib/assistant/models';
 import { copyrightLine } from '@/lib/contact';
 import { PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { type CourseSlug, getCourse } from '@/lib/course/courses';
@@ -35,6 +37,8 @@ export interface AppShellProps {
   course?: CourseSlug;
   /** The course's streak and XP. Absent outside a course, where no tracker applies. */
   stats?: ShellStats;
+  /** The learner's own Pip models. Absent means the built-in list. */
+  pipModels?: readonly AssistantModel[] | undefined;
   /**
    * `sidebar`: the dashboard and lists — a sidebar from `md` up, search in the
    * top bar. `focus`: a lesson or a problem — no sidebar, a breadcrumb instead,
@@ -127,6 +131,7 @@ export function AppShell({
   enrolled,
   course,
   stats,
+  pipModels,
   variant = 'sidebar',
   crumbs = [],
   back,
@@ -143,220 +148,223 @@ export function AppShell({
     stats?.levelLine ?? `${enrolled.length} ${enrolled.length === 1 ? 'course' : 'courses'}`;
 
   return (
-    <div data-app-shell className="flex min-h-dvh flex-1 flex-col">
-      {variant === 'sidebar' && (
-        <aside className="border-line bg-paper fixed inset-y-0 left-0 z-20 hidden w-56 flex-col gap-6 border-r px-3 py-5 md:flex">
-          <Logo appName={appName} className="px-2" />
-          <SidebarNav enrolled={enrolled} counts={SIDEBAR_COUNTS} />
-          <div className="mt-auto flex flex-col gap-2">
-            {stats !== undefined && (
-              <div className="bg-night-glow rounded-card text-on-night flex flex-col gap-1 p-4">
-                <Icon name="flame" filled className="text-gold-deep size-5" />
-                <p className="font-display text-key font-semibold">
-                  {stats.streak} {stats.streak === 1 ? 'day' : 'days'}
-                </p>
-                <p className="text-small text-on-night-soft">
-                  {course === undefined ? 'Study' : getCourse(course).short} streak · best{' '}
-                  {stats.bestStreak}
-                </p>
-              </div>
-            )}
-            <Link
-              href="/profile"
-              className="bg-surface border-line rounded-card hover:border-line-strong flex items-center gap-3 border p-3 transition-colors"
-            >
-              <span
-                aria-hidden="true"
-                className="bg-brand-gradient text-on-night text-small inline-grid size-9 shrink-0 place-items-center rounded-full font-semibold"
-              >
-                {initialOf(learnerName)}
-              </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="text-body truncate font-semibold">{learnerName}</span>
-                <span className="text-small text-ink-faint truncate">{levelLine}</span>
-              </span>
-            </Link>
-          </div>
-        </aside>
-      )}
-
-      <div className={cn('flex min-w-0 flex-1 flex-col', variant === 'sidebar' && 'md:pl-56')}>
-        <header className="bg-paper/90 border-line sticky top-0 z-10 border-b backdrop-blur">
-          <div
-            className={cn(
-              'mx-auto flex w-full items-center gap-3 px-4 py-2.5 md:gap-4 md:px-8 md:py-3',
-              variant === 'sidebar' ? 'max-w-5xl md:px-8' : 'max-w-7xl',
-            )}
-          >
-            {variant === 'focus' && back !== undefined && (
-              <BackButton {...back} className="md:hidden" />
-            )}
-            <Logo
-              appName={appName}
-              compact={stats !== undefined}
-              className={cn(
-                variant === 'sidebar' && 'md:hidden',
-                variant === 'focus' && back !== undefined && 'hidden md:flex',
+    // The learner's own Pip models reach the doubt helper and the notes formatter.
+    <PipModelsProvider models={pipModels}>
+      <div data-app-shell className="flex min-h-dvh flex-1 flex-col">
+        {variant === 'sidebar' && (
+          <aside className="border-line bg-paper fixed inset-y-0 left-0 z-20 hidden w-56 flex-col gap-6 border-r px-3 py-5 md:flex">
+            <Logo appName={appName} className="px-2" />
+            <SidebarNav enrolled={enrolled} counts={SIDEBAR_COUNTS} />
+            <div className="mt-auto flex flex-col gap-2">
+              {stats !== undefined && (
+                <div className="bg-night-glow rounded-card text-on-night flex flex-col gap-1 p-4">
+                  <Icon name="flame" filled className="text-gold-deep size-5" />
+                  <p className="font-display text-key font-semibold">
+                    {stats.streak} {stats.streak === 1 ? 'day' : 'days'}
+                  </p>
+                  <p className="text-small text-on-night-soft">
+                    {course === undefined ? 'Study' : getCourse(course).short} streak · best{' '}
+                    {stats.bestStreak}
+                  </p>
+                </div>
               )}
-            />
-
-            {variant === 'sidebar' && course === undefined ? (
-              <span className="hidden md:block" />
-            ) : variant === 'sidebar' ? (
-              <form
-                action={`/${course}/search`}
-                role="search"
-                className="hidden max-w-sm flex-1 md:block"
+              <Link
+                href="/profile"
+                className="bg-surface border-line rounded-card hover:border-line-strong flex items-center gap-3 border p-3 transition-colors"
               >
-                <label className="bg-surface border-line rounded-pill shadow-card focus-within:border-line-strong flex min-h-11 items-center gap-2.5 border px-4">
-                  <Icon name="search" className="text-ink-faint size-4" />
-                  <span className="sr-only">Search {courseShort}</span>
-                  <input
-                    id={SHELL_SEARCH_ID}
-                    type="search"
-                    name="q"
-                    placeholder={`Search the ${courseShort} course`}
-                    className="text-body placeholder:text-ink-faint min-w-0 flex-1 bg-transparent outline-none"
-                  />
-                  <kbd className="border-line text-micro text-ink-faint rounded-box bg-sunken border px-1.5 py-0.5 font-mono">
-                    ⌘K
-                  </kbd>
-                </label>
-              </form>
-            ) : (
-              <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
-                <ol className="text-body flex items-center gap-2">
-                  {crumbs.map((crumb, index) => (
-                    <li key={crumb.label} className="flex min-w-0 items-center gap-2">
-                      {index > 0 && (
-                        <span aria-hidden="true" className="text-ink-faint">
-                          /
-                        </span>
-                      )}
-                      {crumb.href !== undefined ? (
-                        <Link href={crumb.href} className="text-ink-soft hover:text-ink truncate">
-                          {crumb.label}
-                        </Link>
-                      ) : (
-                        <span aria-current="page" className="truncate font-semibold">
-                          {crumb.label}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-
-            <div className="ml-auto flex shrink-0 items-center gap-2">
-              <ThemeToggle />
-              {course !== undefined && (
-                <>
-                  <Link
-                    href={`/${course}/search`}
-                    aria-label={`Search ${courseShort}`}
-                    className={cn(
-                      'bg-surface border-line text-ink-soft hover:text-ink inline-grid size-11 place-items-center rounded-full border',
-                      variant === 'sidebar' && 'md:hidden',
-                    )}
-                  >
-                    <Icon name="search" className="size-5" />
-                  </Link>
-                  <SearchShortcut href={`/${course}/search`} inputId={SHELL_SEARCH_ID} />
-                </>
-              )}
-              {stats === undefined ? (
-                <Link
-                  href="/profile"
-                  aria-label={`Profile: ${learnerName}`}
-                  className="bg-brand-gradient text-on-night text-small inline-grid size-9 place-items-center rounded-full font-semibold md:hidden"
+                <span
+                  aria-hidden="true"
+                  className="bg-brand-gradient text-on-night text-small inline-grid size-9 shrink-0 place-items-center rounded-full font-semibold"
                 >
                   {initialOf(learnerName)}
-                </Link>
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-body truncate font-semibold">{learnerName}</span>
+                  <span className="text-small text-ink-faint truncate">{levelLine}</span>
+                </span>
+              </Link>
+            </div>
+          </aside>
+        )}
+
+        <div className={cn('flex min-w-0 flex-1 flex-col', variant === 'sidebar' && 'md:pl-56')}>
+          <header className="bg-paper/90 border-line sticky top-0 z-10 border-b backdrop-blur">
+            <div
+              className={cn(
+                'mx-auto flex w-full items-center gap-3 px-4 py-2.5 md:gap-4 md:px-8 md:py-3',
+                variant === 'sidebar' ? 'max-w-5xl md:px-8' : 'max-w-7xl',
+              )}
+            >
+              {variant === 'focus' && back !== undefined && (
+                <BackButton {...back} className="md:hidden" />
+              )}
+              <Logo
+                appName={appName}
+                compact={stats !== undefined}
+                className={cn(
+                  variant === 'sidebar' && 'md:hidden',
+                  variant === 'focus' && back !== undefined && 'hidden md:flex',
+                )}
+              />
+
+              {variant === 'sidebar' && course === undefined ? (
+                <span className="hidden md:block" />
               ) : variant === 'sidebar' ? (
-                <>
-                  <span className="md:hidden">
-                    <span className="bg-surface border-line rounded-pill text-small inline-flex min-h-9 items-center gap-1 border px-3 font-semibold">
-                      <Icon name="flame" filled className="text-gold-deep size-4" />
-                      {stats.streak}
-                      <span className="sr-only"> day streak</span>
-                    </span>
-                  </span>
-                  <span className="md:hidden">
-                    <span className="bg-surface border-line rounded-pill text-small text-iris inline-flex min-h-9 items-center border px-3 font-semibold">
-                      {stats.xp} XP
-                    </span>
-                  </span>
-                  <span className="hidden items-center gap-2 md:flex">
-                    <StatPill
-                      icon="flame"
-                      value={String(stats.streak)}
-                      label="day streak"
-                      tone="brand"
+                <form
+                  action={`/${course}/search`}
+                  role="search"
+                  className="hidden max-w-sm flex-1 md:block"
+                >
+                  <label className="bg-surface border-line rounded-pill shadow-card focus-within:border-line-strong flex min-h-11 items-center gap-2.5 border px-4">
+                    <Icon name="search" className="text-ink-faint size-4" />
+                    <span className="sr-only">Search {courseShort}</span>
+                    <input
+                      id={SHELL_SEARCH_ID}
+                      type="search"
+                      name="q"
+                      placeholder={`Search the ${courseShort} course`}
+                      className="text-body placeholder:text-ink-faint min-w-0 flex-1 bg-transparent outline-none"
                     />
-                    <StatPill
-                      icon="star"
-                      value={String(stats.xp)}
-                      label={stats.xpTarget === null ? 'XP' : `of ${stats.xpTarget} XP`}
-                      tone="iris"
-                    />
-                  </span>
-                </>
+                    <kbd className="border-line text-micro text-ink-faint rounded-box bg-sunken border px-1.5 py-0.5 font-mono">
+                      ⌘K
+                    </kbd>
+                  </label>
+                </form>
               ) : (
-                <>
-                  <span className="bg-surface border-line rounded-pill text-small inline-flex min-h-9 items-center gap-1 border px-3 font-semibold">
-                    <Icon name="flame" filled className="text-gold-deep size-4" />
-                    {stats.streak}
-                    <span className="hidden sm:inline"> day streak</span>
-                    <span className="sr-only sm:hidden"> day streak</span>
-                  </span>
-                  <span className="bg-surface border-line rounded-pill text-small hidden min-h-9 items-center border px-3 font-semibold sm:inline-flex">
-                    {xpLabel}
-                  </span>
+                <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
+                  <ol className="text-body flex items-center gap-2">
+                    {crumbs.map((crumb, index) => (
+                      <li key={crumb.label} className="flex min-w-0 items-center gap-2">
+                        {index > 0 && (
+                          <span aria-hidden="true" className="text-ink-faint">
+                            /
+                          </span>
+                        )}
+                        {crumb.href !== undefined ? (
+                          <Link href={crumb.href} className="text-ink-soft hover:text-ink truncate">
+                            {crumb.label}
+                          </Link>
+                        ) : (
+                          <span aria-current="page" className="truncate font-semibold">
+                            {crumb.label}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                <ThemeToggle />
+                {course !== undefined && (
+                  <>
+                    <Link
+                      href={`/${course}/search`}
+                      aria-label={`Search ${courseShort}`}
+                      className={cn(
+                        'bg-surface border-line text-ink-soft hover:text-ink inline-grid size-11 place-items-center rounded-full border',
+                        variant === 'sidebar' && 'md:hidden',
+                      )}
+                    >
+                      <Icon name="search" className="size-5" />
+                    </Link>
+                    <SearchShortcut href={`/${course}/search`} inputId={SHELL_SEARCH_ID} />
+                  </>
+                )}
+                {stats === undefined ? (
                   <Link
                     href="/profile"
                     aria-label={`Profile: ${learnerName}`}
-                    className="text-body hidden size-9 place-items-center font-semibold md:inline-grid"
+                    className="bg-brand-gradient text-on-night text-small inline-grid size-9 place-items-center rounded-full font-semibold md:hidden"
                   >
                     {initialOf(learnerName)}
                   </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </header>
-
-        {children}
-
-        <footer className="mt-auto">
-          <div
-            className={cn(
-              'text-small text-ink-soft mx-auto flex w-full flex-col gap-3 px-4 py-8 sm:flex-row sm:items-center sm:justify-between md:px-8',
-              variant === 'sidebar' ? 'max-w-5xl' : 'max-w-7xl',
-            )}
-          >
-            <p>{copyrightLine(appName)}</p>
-            <nav aria-label="Footer">
-              <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                {FOOTER_LINKS.map((link) => (
-                  <li key={link.href}>
+                ) : variant === 'sidebar' ? (
+                  <>
+                    <span className="md:hidden">
+                      <span className="bg-surface border-line rounded-pill text-small inline-flex min-h-9 items-center gap-1 border px-3 font-semibold">
+                        <Icon name="flame" filled className="text-gold-deep size-4" />
+                        {stats.streak}
+                        <span className="sr-only"> day streak</span>
+                      </span>
+                    </span>
+                    <span className="md:hidden">
+                      <span className="bg-surface border-line rounded-pill text-small text-iris inline-flex min-h-9 items-center border px-3 font-semibold">
+                        {stats.xp} XP
+                      </span>
+                    </span>
+                    <span className="hidden items-center gap-2 md:flex">
+                      <StatPill
+                        icon="flame"
+                        value={String(stats.streak)}
+                        label="day streak"
+                        tone="brand"
+                      />
+                      <StatPill
+                        icon="star"
+                        value={String(stats.xp)}
+                        label={stats.xpTarget === null ? 'XP' : `of ${stats.xpTarget} XP`}
+                        tone="iris"
+                      />
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="bg-surface border-line rounded-pill text-small inline-flex min-h-9 items-center gap-1 border px-3 font-semibold">
+                      <Icon name="flame" filled className="text-gold-deep size-4" />
+                      {stats.streak}
+                      <span className="hidden sm:inline"> day streak</span>
+                      <span className="sr-only sm:hidden"> day streak</span>
+                    </span>
+                    <span className="bg-surface border-line rounded-pill text-small hidden min-h-9 items-center border px-3 font-semibold sm:inline-flex">
+                      {xpLabel}
+                    </span>
                     <Link
-                      href={link.href}
-                      className="hover:text-ink inline-flex min-h-11 items-center"
+                      href="/profile"
+                      aria-label={`Profile: ${learnerName}`}
+                      className="text-body hidden size-9 place-items-center font-semibold md:inline-grid"
                     >
-                      {link.label}
+                      {initialOf(learnerName)}
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </footer>
-      </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </header>
 
-      <DoubtAssistant enabled={env.assistantEnabled} />
-      {/* Time on a course page counts toward the study streak map on the home page. */}
-      {course !== undefined && <StudyTimer />}
-    </div>
+          {children}
+
+          <footer className="mt-auto">
+            <div
+              className={cn(
+                'text-small text-ink-soft mx-auto flex w-full flex-col gap-3 px-4 py-8 sm:flex-row sm:items-center sm:justify-between md:px-8',
+                variant === 'sidebar' ? 'max-w-5xl' : 'max-w-7xl',
+              )}
+            >
+              <p>{copyrightLine(appName)}</p>
+              <nav aria-label="Footer">
+                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                  {FOOTER_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="hover:text-ink inline-flex min-h-11 items-center"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </footer>
+        </div>
+
+        <DoubtAssistant enabled={env.assistantEnabled} />
+        {/* Time on a course page counts toward the study streak map on the home page. */}
+        {course !== undefined && <StudyTimer />}
+      </div>
+    </PipModelsProvider>
   );
 }
