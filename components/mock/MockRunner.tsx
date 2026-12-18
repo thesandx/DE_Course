@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { MockBriefing } from '@/components/mock/MockBriefing';
+import { MockPacket } from '@/components/mock/MockPacket';
 import { MockReview } from '@/components/mock/MockReview';
 import { MockRoundStage } from '@/components/mock/MockRoundStage';
 import { MockScorecard } from '@/components/mock/MockScorecard';
@@ -51,6 +52,8 @@ export function MockRunner({ loop, seed, rounds, pipEnabled = false }: MockRunne
   const mock = useMockSession(loop.slug, seed, plan, minutes);
   const { session, now } = mock;
   const heading = useRef<HTMLHeadingElement>(null);
+  /** After the loop: the scorecard, or the interviewer packet behind it. */
+  const [showPacket, setShowPacket] = useState(false);
 
   const scores = scoreRounds(
     facts,
@@ -65,7 +68,7 @@ export function MockRunner({ loop, seed, rounds, pipEnabled = false }: MockRunne
     if (!mock.ready) return;
     window.scrollTo({ top: 0 });
     heading.current?.focus({ preventScroll: true });
-  }, [mock.ready, phase, step]);
+  }, [mock.ready, phase, step, showPacket]);
 
   // Keep the scorecard in this browser's history once the loop ends.
   const finishedAt = session.finishedAt;
@@ -160,6 +163,23 @@ export function MockRunner({ loop, seed, rounds, pipEnabled = false }: MockRunne
     );
   }
 
+  if (showPacket) {
+    return (
+      <MockPacket
+        loop={loop}
+        rounds={rounds}
+        session={session}
+        scores={scores}
+        verdict={verdict}
+        limits={limits}
+        storageKey={mock.storageKey}
+        pipEnabled={pipEnabled}
+        onBack={() => setShowPacket(false)}
+        headingRef={heading}
+      />
+    );
+  }
+
   return (
     <MockScorecard
       loop={loop}
@@ -168,7 +188,11 @@ export function MockRunner({ loop, seed, rounds, pipEnabled = false }: MockRunne
       scores={scores}
       verdict={verdict}
       limits={limits}
-      onRetry={mock.restart}
+      onRetry={() => {
+        setShowPacket(false);
+        mock.restart();
+      }}
+      onPacket={() => setShowPacket(true)}
       headingRef={heading}
     />
   );
