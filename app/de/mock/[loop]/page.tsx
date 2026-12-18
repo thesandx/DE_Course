@@ -113,7 +113,9 @@ export default async function MockLoopPage({ params, searchParams }: Props) {
           slug: loop.slug,
           name: loop.name,
           summary: loop.summary,
-          ...(loop.company !== undefined ? { guideHref: `/de/companies/${loop.company}` } : {}),
+          ...(loop.company !== undefined
+            ? { guideHref: `/de/companies/${loop.company}`, company: loop.company }
+            : {}),
         }}
         seed={seed}
         rounds={rounds}

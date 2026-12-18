@@ -130,7 +130,7 @@ const rawGradeSchema = z.object({
 });
 
 /** Lowercase, straight quotes, one space: so a quote matches across small differences. */
-function normalise(text: string): string {
+export function normalise(text: string): string {
   return text
     .toLowerCase()
     .replace(/[‘’]/g, "'")
@@ -141,7 +141,7 @@ function normalise(text: string): string {
 }
 
 /** The first JSON object in the model's text, without a code fence around it. */
-function jsonPart(text: string): unknown {
+export function jsonPart(text: string): unknown {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
   if (start === -1 || end <= start) return null;

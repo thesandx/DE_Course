@@ -38,6 +38,7 @@ function finished() {
 describe('MockScorecard', () => {
   it('praises a loop with no weak round and offers the next steps', () => {
     const onRetry = vi.fn();
+    const onPacket = vi.fn();
     render(
       <MockScorecard
         loop={{ slug: 'quick', name: 'One-hour practice loop', summary: '' }}
@@ -47,6 +48,7 @@ describe('MockScorecard', () => {
         verdict={verdictFor([0.9])}
         limits={[45 * 60_000]}
         onRetry={onRetry}
+        onPacket={onPacket}
         headingRef={null}
       />,
     );
@@ -59,6 +61,8 @@ describe('MockScorecard', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Retry these questions' }));
     expect(onRetry).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'Open the packet' }));
+    expect(onPacket).toHaveBeenCalledOnce();
     const stats = screen.getByText('Hints').parentElement;
     expect(stats).toHaveTextContent('1');
   });

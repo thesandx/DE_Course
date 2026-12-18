@@ -109,6 +109,14 @@ const BANDS: readonly (Verdict & { min: number })[] = [
   },
 ];
 
+/**
+ * One interviewer's rating of one round, from its score alone: the same bands
+ * as the verdict, without the red-flag rule, which only a whole loop has.
+ */
+export function ratingFor(score: number): VerdictLabel {
+  return (BANDS.find((item) => score >= item.min) ?? BANDS[BANDS.length - 1])?.label ?? 'No hire';
+}
+
 /** The debrief's verdict for the round scores of a finished loop. */
 export function verdictFor(roundScores: readonly number[]): Verdict {
   const overall = average(roundScores);

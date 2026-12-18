@@ -17,6 +17,8 @@ export interface MockScorecardProps {
   /** The clock limit of each round, in ms, at the pace of this run. */
   limits: readonly number[];
   onRetry: () => void;
+  /** Opens the interviewer packet: what the people who decide would read. */
+  onPacket: () => void;
   headingRef: React.Ref<HTMLHeadingElement>;
 }
 
@@ -38,6 +40,7 @@ export function MockScorecard({
   verdict,
   limits,
   onRetry,
+  onPacket,
   headingRef,
 }: MockScorecardProps) {
   const overall = average(scores);
@@ -96,6 +99,24 @@ export function MockScorecard({
           </p>
         </div>
       </header>
+
+      <section
+        aria-labelledby="packet-heading"
+        className="bg-surface border-line rounded-card shadow-card border-l-brand flex flex-col gap-4 border border-l-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      >
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 id="packet-heading" className="text-title">
+            Read your interviewer packet
+          </h2>
+          <p className="text-body text-ink-soft">
+            The people who decide never see the interview. They read what each interviewer wrote: a
+            rating, the evidence, the concerns and a level. See yours, and what to fix.
+          </p>
+        </div>
+        <Button variant="primary" onClick={onPacket} className="shrink-0 self-start sm:self-center">
+          Open the packet
+        </Button>
+      </section>
 
       <div className="grid gap-6 lg:grid-cols-5 lg:items-start">
         <section
@@ -181,7 +202,7 @@ export function MockScorecard({
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Link href={`/de/mock/${loop.slug}`} className={buttonStyles({ variant: 'primary' })}>
+        <Link href={`/de/mock/${loop.slug}`} className={buttonStyles({ variant: 'secondary' })}>
           Run a new {loop.slug === 'quick' ? 'practice loop' : 'loop'}
         </Link>
         <Button variant="secondary" onClick={onRetry}>

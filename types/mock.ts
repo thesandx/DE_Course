@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { Difficulty } from '@/types/course';
+import type { Company, Difficulty } from '@/types/course';
 import type { RunnableSpec } from '@/types/runner';
 
 /**
@@ -38,4 +38,6 @@ export interface MockLoopView {
   summary: string;
   /** The company's loop guide, on a company loop. */
   guideHref?: string;
+  /** The company whose loop this is: it decides who reads the packet. */
+  company?: Company;
 }
