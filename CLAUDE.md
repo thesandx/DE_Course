@@ -210,25 +210,26 @@ with `import 'server-only';`. That import is not decoration: it makes a Client
 Component importing the module a build error rather than a credential in a
 browser bundle.
 
-| Module                     | What it owns                                                                 |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| `firestore.client.ts`      | The lazy Firestore singleton, pinned to the named database                   |
-| `storage.client.ts`        | The lazy Storage singleton and the app's bucket                              |
-| `repository.ts`            | Typed, zod-validated, cursor-paginated collections                           |
-| `storage.service.ts`       | Signed upload/read URLs, upload verification, server writes and reads        |
-| `sharded-counter.ts`       | Counters above one write per second                                          |
-| `auth.service.ts`          | Session cookies: mint, verify, revoke; link tokens. `requireUser()` gates    |
-| `user.service.ts`          | `users/{uid}` profiles, keyed by the Firebase uid                            |
-| `firebase-admin.client.ts` | The lazy Admin app. **Auth only** — never Firestore or Storage               |
-| `openrouter.service.ts`    | Model calls. Holds the OpenRouter key; streams text, transcribes speech      |
-| `notes.service.ts`         | Chapter notes at `notebooks/{uid}/notes/{key}`. The newer edit wins          |
-| `course-video.service.ts`  | Signed read URLs for the course videos in the bucket. `null` when absent     |
-| `note-image.service.ts`    | Note images at `note-images/{uid}/{id}.jpg`. JPEG only; signed reads         |
-| `highlights.service.ts`    | Course-text highlights at `notebooks/{uid}/highlights/{key}`. Newer wins     |
-| `take.service.ts`          | Mic Lab takes at `notebooks/{uid}/takes/{id}`, `take-videos/`, `take-audio/` |
-| `lib/storage-paths.ts`     | Path construction and upload rules — pure, so it is tested without a bucket  |
-| `lib/document-ids.ts`      | Guards a caller-supplied document id against hotspot shapes — pure           |
-| `lib/session-cookie.ts`    | The cookie's name and attributes — pure                                      |
+| Module                       | What it owns                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `firestore.client.ts`        | The lazy Firestore singleton, pinned to the named database                   |
+| `storage.client.ts`          | The lazy Storage singleton and the app's bucket                              |
+| `repository.ts`              | Typed, zod-validated, cursor-paginated collections                           |
+| `storage.service.ts`         | Signed upload/read URLs, upload verification, server writes and reads        |
+| `sharded-counter.ts`         | Counters above one write per second                                          |
+| `auth.service.ts`            | Session cookies: mint, verify, revoke; link tokens. `requireUser()` gates    |
+| `user.service.ts`            | `users/{uid}` profiles, keyed by the Firebase uid                            |
+| `firebase-admin.client.ts`   | The lazy Admin app. **Auth only** — never Firestore or Storage               |
+| `openrouter.service.ts`      | Model calls. Holds the OpenRouter key; streams text, transcribes speech      |
+| `model-catalogue.service.ts` | OpenRouter's model list for Pip's picker. Checks every model call; price cap |
+| `notes.service.ts`           | Chapter notes at `notebooks/{uid}/notes/{key}`. The newer edit wins          |
+| `course-video.service.ts`    | Signed read URLs for the course videos in the bucket. `null` when absent     |
+| `note-image.service.ts`      | Note images at `note-images/{uid}/{id}.jpg`. JPEG only; signed reads         |
+| `highlights.service.ts`      | Course-text highlights at `notebooks/{uid}/highlights/{key}`. Newer wins     |
+| `take.service.ts`            | Mic Lab takes at `notebooks/{uid}/takes/{id}`, `take-videos/`, `take-audio/` |
+| `lib/storage-paths.ts`       | Path construction and upload rules — pure, so it is tested without a bucket  |
+| `lib/document-ids.ts`        | Guards a caller-supplied document id against hotspot shapes — pure           |
+| `lib/session-cookie.ts`      | The cookie's name and attributes — pure                                      |
 
 Both clients are created **lazily**. A module that defines a repository opens no
 connection at import time, which is what lets `next build` import every route on
@@ -486,6 +487,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0025](./docs/adr/0025-share-one-metro-engine-between-the-gcp-exam-courses.md)           | The GCP Data Engineer and Cloud Architect courses share one metro engine and its screens — over a copy of the GCP course                               |
 | [0026](./docs/adr/0026-link-google-and-phone-to-one-account.md)                          | Google and phone sign-in link to one account from the profile, so both open the same progress — over a uid map, over an automatic merge                |
 | [0027](./docs/adr/0027-move-a-phone-number-with-its-progress.md)                         | A number on another account moves here after its OTP, with that account's progress; the old account is disabled — over a refusal                       |
+| [0028](./docs/adr/0028-let-each-learner-pick-pips-models-from-openrouter.md)             | Each learner picks Pip's models from OpenRouter's DeepSeek, Claude and OpenAI list; a price cap holds — over a fixed allowlist in code                 |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

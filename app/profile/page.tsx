@@ -6,12 +6,14 @@ import { SignOutButton } from '@/components/auth/SignOutButton';
 import { AppShell } from '@/components/layout/AppShell';
 import { Icon } from '@/components/layout/Icon';
 import { PageHeading } from '@/components/layout/PageHeading';
+import { PipModelPicker } from '@/components/profile/PipModelPicker';
 import { ProfileForm } from '@/components/profile/ProfileForm';
 import { SignInMethods } from '@/components/profile/SignInMethods';
 import { ThemePicker } from '@/components/profile/ThemePicker';
 import { Avatar } from '@/components/ui/Avatar';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
+import type { AssistantModel } from '@/lib/assistant/models';
 import { COURSES } from '@/lib/course/courses';
 import { formatPhoneForDisplay } from '@/lib/phone';
 import type { SessionUser } from '@/services/auth.service';
@@ -38,7 +40,7 @@ import { requireUserProfile } from '@/services/user.service';
 
 export const metadata: Metadata = {
   title: 'Profile',
-  description: 'Your name, date of birth and gender, and the ways you sign in.',
+  description: "Your name, date of birth and gender, the ways you sign in, and Pip's models.",
   robots: { index: false, follow: false },
 };
 
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function ProfilePage(): Promise<React.JSX.Element> {
-  const { user, enrolled, shell } = await requireLearner('/profile');
+  const { user, enrolled, shell, record } = await requireLearner('/profile');
   const courses = COURSES.filter((course) => (enrolled as readonly string[]).includes(course.slug));
 
   return (
@@ -65,7 +67,7 @@ export default async function ProfilePage(): Promise<React.JSX.Element> {
       */}
       <main className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-6 sm:px-8 md:py-8 lg:grid-cols-3 lg:items-start lg:gap-12">
         <Suspense fallback={<ProfileSkeleton />}>
-          <ProfileDetails user={user} />
+          <ProfileDetails user={user} pipModels={record.pipModels ?? []} />
         </Suspense>
       </main>
     </AppShell>
@@ -100,7 +102,13 @@ function ProfileSkeleton(): React.JSX.Element {
 }
 
 /** The part of the page that needs Firestore. It streams in after the app bar. */
-async function ProfileDetails({ user }: { user: SessionUser }): Promise<React.JSX.Element> {
+async function ProfileDetails({
+  user,
+  pipModels,
+}: {
+  user: SessionUser;
+  pipModels: readonly AssistantModel[];
+}): Promise<React.JSX.Element> {
   const profile = await requireUserProfile(user);
 
   const contact: ReadonlyArray<{ label: string; value: string }> = [
@@ -182,6 +190,7 @@ async function ProfileDetails({ user }: { user: SessionUser }): Promise<React.JS
           phoneNumber={user.phoneNumber ?? profile.phoneNumber}
         />
         <ThemePicker className="mt-2" />
+        <PipModelPicker initial={pipModels} className="mt-2" />
         <SignOutButton redirectTo="/" variant="secondary" block />
       </section>
     </>

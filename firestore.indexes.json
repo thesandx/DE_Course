@@ -103,6 +103,11 @@
       "indexes": []
     },
     {
+      "collectionGroup": "learners",
+      "fieldPath": "pipModels",
+      "indexes": []
+    },
+    {
       "collectionGroup": "story-banks",
       "fieldPath": "stories",
       "indexes": []

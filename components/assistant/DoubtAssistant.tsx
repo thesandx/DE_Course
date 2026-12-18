@@ -8,6 +8,7 @@ import { Icon } from '@/components/layout/Icon';
 import { Alert } from '@/components/ui/Alert';
 import { useFloatingPanel } from '@/hooks/useFloatingPanel';
 import { IMAGE_ACCEPT, useImageAttachments } from '@/hooks/useImageAttachments';
+import { usePipModels } from '@/hooks/usePipModels';
 import {
   ASSISTANT_NAME,
   type ChatMessage,
@@ -19,13 +20,7 @@ import {
   messagesToSend,
   toCourseDialect,
 } from '@/lib/assistant/chat';
-import {
-  ASSISTANT_MODELS,
-  DEFAULT_MODEL_ID,
-  isAssistantModel,
-  MODEL_STORAGE_KEY,
-  modelReadsImages,
-} from '@/lib/assistant/models';
+import { MODEL_STORAGE_KEY, modelReadsImages, startingModel } from '@/lib/assistant/models';
 import { hostOf, isWebUrl, splitSources, type WebSource } from '@/lib/assistant/sources';
 import { cn } from '@/lib/utils';
 
@@ -178,7 +173,8 @@ function loadChat(path: string): PanelMessage[] {
  * On a phone the panel is a sheet over the page; from `md` up it is a card at
  * the bottom right, so the lesson stays readable beside it.
  *
- * The model comes from the dropdown and is remembered in this browser. The
+ * The model comes from the dropdown, which lists the models the learner
+ * chose on the profile page (or the built-in list), and is remembered in this browser. The
  * chat is remembered per page for the browser session.
  *
  * The photo button attaches up to three images to a question: a screenshot
@@ -194,7 +190,11 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useFloatingPanel('assistant', open, () => setOpen(false));
-  const [model, setModel] = useState(DEFAULT_MODEL_ID);
+  const models = usePipModels();
+  const [chosenModel, setModel] = useState<string | null>(null);
+  // The learner's list can change under the panel (saved on the profile), so
+  // a model that left it falls back to the default or the list's first model.
+  const model = startingModel(chosenModel, models);
   const [webSearch, setWebSearch] = useState(false);
   const [messages, setMessages] = useState<PanelMessage[]>([]);
   const [draft, setDraft] = useState('');
@@ -211,7 +211,7 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const attachments = useImageAttachments();
   const [dragging, setDragging] = useState(false);
-  const canAttach = modelReadsImages(model);
+  const canAttach = modelReadsImages(model, models);
 
   // The chat belongs to the page. A new page loads its own chat. Updating
   // state during render is React's pattern for resetting on a prop change.
@@ -220,7 +220,7 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
       // The first client render: also read the remembered model. Nothing that
       // reads it is on screen until the panel opens, so hydration still matches.
       const saved = readStorage(() => window.localStorage, MODEL_STORAGE_KEY);
-      if (saved !== null && isAssistantModel(saved)) setModel(saved);
+      if (saved !== null) setModel(saved);
       if (readStorage(() => window.localStorage, WEB_KEY) === 'on') setWebSearch(true);
     }
     setLoadedPath(pathname);
@@ -290,7 +290,7 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
   }
 
   function chooseModel(id: string) {
-    if (!isAssistantModel(id)) return;
+    if (!models.some((option) => option.id === id)) return;
     setModel(id);
     writeStorage(() => window.localStorage, MODEL_STORAGE_KEY, id);
   }
@@ -499,7 +499,7 @@ export function DoubtAssistant({ enabled, className }: DoubtAssistantProps) {
                 onChange={(event) => chooseModel(event.target.value)}
                 className="bg-sunken border-line rounded-pill text-small text-ink min-h-11 w-full cursor-pointer appearance-none border pr-9 pl-3 font-semibold"
               >
-                {ASSISTANT_MODELS.map((option) => (
+                {models.map((option) => (
                   <option key={option.id} value={option.id}>
                     {option.label} · {option.note}
                   </option>

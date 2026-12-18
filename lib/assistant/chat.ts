@@ -6,7 +6,7 @@
 import { z } from 'zod';
 
 import type { PageContext } from '@/lib/assistant/context';
-import { isAssistantModel, modelReadsImages } from '@/lib/assistant/models';
+import { isAssistantModel } from '@/lib/assistant/models';
 
 /** The mascot's name. The panel and the system prompt use the same one. */
 export const ASSISTANT_NAME = 'Pip';
@@ -81,34 +81,30 @@ export function defaultImageQuestion(count: number): string {
     : 'Explain these images in the context of this page.';
 }
 
-export const askSchema = z
-  .object({
-    model: z.string().refine(isAssistantModel, 'Pick a model from the list.'),
-    /** The page the learner is on. The server reads the page text from the catalogue. */
-    path: z.string().max(300).startsWith('/'),
-    /** Text the learner selected on the page, if any. */
-    quote: z.string().trim().max(MAX_QUOTE_CHARS).optional(),
-    /** Search the web before answering. Each search costs money, so it is off unless asked. */
-    webSearch: z.boolean().optional(),
-    messages: z
-      .array(messageSchema)
-      .min(1)
-      .max(MAX_HISTORY)
-      .refine((messages) => messages[messages.length - 1]?.role === 'user', {
-        message: 'The last message must be the question.',
-      })
-      .refine(
-        (messages) => messages.every((message) => message.role === 'user' || !message.images),
-        { message: 'Only a question can carry images.' },
-      )
-      .refine((messages) => imageCount(messages) <= MAX_IMAGES_PER_REQUEST, {
-        message: `Send at most ${MAX_IMAGES_PER_REQUEST} images in one chat.`,
-      }),
-  })
-  .refine((input) => imageCount(input.messages) === 0 || modelReadsImages(input.model), {
-    message: 'This model cannot read images. Pick another model.',
-    path: ['model'],
-  });
+export const askSchema = z.object({
+  model: z.string().refine(isAssistantModel, 'Pick a model from the list.'),
+  /** The page the learner is on. The server reads the page text from the catalogue. */
+  path: z.string().max(300).startsWith('/'),
+  /** Text the learner selected on the page, if any. */
+  quote: z.string().trim().max(MAX_QUOTE_CHARS).optional(),
+  /** Search the web before answering. Each search costs money, so it is off unless asked. */
+  webSearch: z.boolean().optional(),
+  messages: z
+    .array(messageSchema)
+    .min(1)
+    .max(MAX_HISTORY)
+    .refine((messages) => messages[messages.length - 1]?.role === 'user', {
+      message: 'The last message must be the question.',
+    })
+    .refine((messages) => messages.every((message) => message.role === 'user' || !message.images), {
+      message: 'Only a question can carry images.',
+    })
+    .refine((messages) => imageCount(messages) <= MAX_IMAGES_PER_REQUEST, {
+      message: `Send at most ${MAX_IMAGES_PER_REQUEST} images in one chat.`,
+    }),
+});
+// Whether the model reads images is checked on the server against OpenRouter's
+// catalogue (`streamAnswer`), because a learner's own models are not listed here.
 
 export type AskInput = z.infer<typeof askSchema>;
 

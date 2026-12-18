@@ -33,6 +33,9 @@ vi.mock('@/services/openrouter.service', () => ({
   AssistantError: FakeAssistantError,
   streamAnswer: (...args: unknown[]) => streamAnswer(...args),
 }));
+vi.mock('@/services/model-catalogue.service', () => ({
+  findCatalogueModel: async (id: string) => ({ id, label: id, note: '', images: true }),
+}));
 vi.mock('@/services/notes.service', () => ({
   getNoteOrNull: (...args: unknown[]) => getNoteOrNull(...args),
 }));

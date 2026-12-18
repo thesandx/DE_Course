@@ -20,7 +20,7 @@ We will call OpenRouter only from the server, in `services/openrouter.service.ts
 
 - The key is the `OPENROUTER_API_KEY` secret. Secret Manager supplies it at runtime. `deploy.yml` mounts it only when the `OPENROUTER_SECRET` repository variable names the secret. Without it, the helper says it is not set up.
 - The browser sends the page path, not the page text. `lib/assistant/context.ts` reads the lesson, problem, lab or station text from the catalogue and puts it in the system prompt.
-- The model dropdown is an allowlist in `lib/assistant/models.ts`. The server refuses any other model id.
+- The model dropdown is an allowlist in `lib/assistant/models.ts`. The server refuses any other model id. [ADR-0028](./0028-let-each-learner-pick-pips-models-from-openrouter.md) later keeps this list as the default and lets each learner pick their own models.
 - Each learner gets 30 questions in 10 minutes per instance (`lib/assistant/rate-limit.ts`), and one answer is capped at 1,200 tokens.
 - The answer streams back as plain text. The panel renders it with `Prose`, after it converts standard Markdown to the course dialect.
 - The chat is not stored on the server. The browser keeps it per page for the session.

@@ -2,6 +2,8 @@ import 'server-only';
 
 import { z } from 'zod';
 
+import { pipModelsSchema } from '@/lib/assistant/model-schema';
+import type { AssistantModel } from '@/lib/assistant/models';
 import { COURSE_SLUGS, type CourseSlug } from '@/lib/course/courses';
 import { mergeLearnerRecords } from '@/lib/course/merge-learner';
 import {
@@ -38,6 +40,9 @@ import { createRepository, DocumentAlreadyExistsError } from '@/services/reposit
  *   - `courses`: course → that course's tracker, `{ done, days }`.
  *   - `studyTime`: local day → seconds on a course page that day, across
  *     every course. Optional; it feeds the study streak map on the home page.
+ *   - `pipModels`: the models in the learner's Pip dropdown, at most 12.
+ *     Optional; absent or empty means the built-in list. Every page reads this
+ *     document already, so the dropdown costs no extra read.
  *
  * Each tracker is bounded the same way as before: `done` holds only ids that
  * exist in that course's catalogue (`COURSE_RULES`), and `days` keeps the
@@ -81,6 +86,8 @@ export const learnerSchema = z.object({
   // Optional: documents written before time tracking have no field. Nothing
   // needs a backfill, because an absent map reads as "no time yet".
   studyTime: studyTimeSchema.optional(),
+  // Optional, like studyTime: no field means the built-in model list.
+  pipModels: pipModelsSchema.optional(),
 });
 
 export type LearnerPayload = z.infer<typeof learnerSchema>;
@@ -104,8 +111,12 @@ export class UnknownCourseItemError extends Error {
 }
 
 function toRecord(document: LearnerPayload): LearnerRecord {
-  const record: LearnerRecord = { enrolled: document.enrolled, courses: document.courses };
-  return document.studyTime === undefined ? record : { ...record, studyTime: document.studyTime };
+  return {
+    enrolled: document.enrolled,
+    courses: document.courses,
+    ...(document.studyTime !== undefined && { studyTime: document.studyTime }),
+    ...(document.pipModels !== undefined && { pipModels: document.pipModels }),
+  };
 }
 
 function toPayload(record: LearnerRecord): LearnerPayload {
@@ -118,6 +129,11 @@ function toPayload(record: LearnerRecord): LearnerPayload {
   }
   const payload: LearnerPayload = { enrolled: { ...record.enrolled }, courses };
   if (record.studyTime !== undefined) payload.studyTime = { ...record.studyTime };
+  // An empty list is written, not left out: `update` cannot remove a field,
+  // and an empty list reads as the built-in list.
+  if (record.pipModels !== undefined) {
+    payload.pipModels = record.pipModels.map((model) => ({ ...model }));
+  }
   return payload;
 }
 
@@ -224,4 +240,21 @@ export async function recordStudyTime(
   const added = Math.min(Math.round(seconds), MAX_SECONDS_PER_REPORT);
   if (added <= 0) return;
   await writeLearner(user, (before) => applyLearnerStudyTime(before, day, added));
+}
+
+/**
+ * Saves the models in the caller's Pip dropdown. An empty list goes back to
+ * the built-in list. The caller checks each model against the catalogue first.
+ */
+export async function savePipModels(
+  user: SessionUser,
+  models: readonly AssistantModel[],
+): Promise<void> {
+  await writeLearner(user, (before) =>
+    // A learner with no document and no models gets no document either.
+    models.length === 0 && before.pipModels === undefined
+      ? before
+      : { ...before, pipModels: models.map((model) => ({ ...model })) },
+  );
+  logger.info('Pip models saved', { uid: user.uid, count: models.length });
 }

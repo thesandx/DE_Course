@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { DEFAULT_MODEL_ID, isAssistantModel, MODEL_STORAGE_KEY } from '@/lib/assistant/models';
+import { usePipModels } from '@/hooks/usePipModels';
+import { type AssistantModel, MODEL_STORAGE_KEY, startingModel } from '@/lib/assistant/models';
 import type { ChatTurn, EarlierTake } from '@/lib/course/spotlight/studio/takes';
 
 /** What the browser sends to `POST /api/spotlight/coach`, without the model. */
@@ -29,12 +30,11 @@ export type CoachAsk =
     };
 
 /** The learner's model from Pip's dropdown, or the default. */
-function readModel(): string {
+function readModel(models: readonly AssistantModel[]): string {
   try {
-    const saved = window.localStorage.getItem(MODEL_STORAGE_KEY);
-    return saved !== null && isAssistantModel(saved) ? saved : DEFAULT_MODEL_ID;
+    return startingModel(window.localStorage.getItem(MODEL_STORAGE_KEY), models);
   } catch {
-    return DEFAULT_MODEL_ID;
+    return startingModel(null, models);
   }
 }
 
@@ -67,6 +67,7 @@ export interface Coach {
  * `POST /api/spotlight/coach` with the model the learner picked for Pip.
  */
 export function useCoach(): Coach {
+  const models = usePipModels();
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -76,46 +77,49 @@ export function useCoach(): Coach {
     controller.current?.abort();
   }, []);
 
-  const ask = useCallback(async (input: CoachAsk): Promise<string | null> => {
-    controller.current?.abort();
-    const current = new AbortController();
-    controller.current = current;
-    setBusy(true);
-    setText('');
-    setError(null);
-    try {
-      const response = await fetch('/api/spotlight/coach', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...input, model: readModel() }),
-        signal: AbortSignal.any([current.signal, AbortSignal.timeout(90_000)]),
-      });
-      if (!response.ok || response.body === null) {
-        setError(await failureMessage(response));
-        return null;
-      }
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let reply = '';
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        reply += decoder.decode(value, { stream: true });
+  const ask = useCallback(
+    async (input: CoachAsk): Promise<string | null> => {
+      controller.current?.abort();
+      const current = new AbortController();
+      controller.current = current;
+      setBusy(true);
+      setText('');
+      setError(null);
+      try {
+        const response = await fetch('/api/spotlight/coach', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...input, model: readModel(models) }),
+          signal: AbortSignal.any([current.signal, AbortSignal.timeout(90_000)]),
+        });
+        if (!response.ok || response.body === null) {
+          setError(await failureMessage(response));
+          return null;
+        }
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let reply = '';
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          reply += decoder.decode(value, { stream: true });
+          setText(reply);
+        }
+        reply += decoder.decode();
         setText(reply);
+        return reply.trim() === '' ? null : reply;
+      } catch {
+        if (!current.signal.aborted) {
+          setError('The coach could not answer. Check your connection and try again.');
+        }
+        return null;
+      } finally {
+        if (controller.current === current) controller.current = null;
+        setBusy(false);
       }
-      reply += decoder.decode();
-      setText(reply);
-      return reply.trim() === '' ? null : reply;
-    } catch {
-      if (!current.signal.aborted) {
-        setError('The coach could not answer. Check your connection and try again.');
-      }
-      return null;
-    } finally {
-      if (controller.current === current) controller.current = null;
-      setBusy(false);
-    }
-  }, []);
+    },
+    [models],
+  );
 
   useEffect(() => () => controller.current?.abort(), []);
 

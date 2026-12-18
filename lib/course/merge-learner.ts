@@ -17,6 +17,8 @@ import { MAX_SECONDS_PER_DAY } from '@/lib/course/study-time';
  * - Daily activity and study time add up, because both accounts studied.
  *   Study time stops at 24 hours a day.
  * - Only the newest `MAX_DAYS_KEPT` days stay, as on every write.
+ * - The caller's Pip models stay; the other account's are used only when the
+ *   caller has none.
  *
  * Nothing is taken away from `into`, so a merge can never lose progress.
  */
@@ -35,7 +37,13 @@ export function mergeLearnerRecords(into: LearnerRecord, from: LearnerRecord): L
     if (enrolled[slug] === undefined && firstDay !== undefined) enrolled[slug] = firstDay;
   }
 
-  const merged: LearnerRecord = { enrolled, courses };
+  // The caller's own Pip models stay; the other account's are a fallback.
+  const pipModels = into.pipModels ?? from.pipModels;
+  const merged: LearnerRecord = {
+    enrolled,
+    courses,
+    ...(pipModels !== undefined && { pipModels }),
+  };
   if (into.studyTime === undefined && from.studyTime === undefined) return merged;
   return {
     ...merged,

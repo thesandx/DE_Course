@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DoubtAssistant } from './DoubtAssistant';
+import { PipModelsProvider } from './PipModelsProvider';
 
 let pathname = '/de/tracks/sql/window-functions';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
@@ -29,8 +30,34 @@ describe('DoubtAssistant', () => {
     render(<DoubtAssistant enabled />);
     fireEvent.click(screen.getByRole('button', { name: /Ask Pip/ }));
     expect(screen.getByRole('dialog', { name: /Pip/ })).toBeInTheDocument();
-    expect(screen.getByLabelText('Model')).toHaveValue('deepseek/deepseek-v4.1-flash');
+    expect(screen.getByLabelText('Model')).toHaveValue('deepseek/deepseek-v4.1-flash-1214');
     expect(screen.getByRole('button', { name: /Explain this page in simple words/ })).toBeVisible();
+  });
+
+  it("lists the learner's own models, and leaves a remembered model that left the list", () => {
+    window.localStorage.setItem('loop-ready-assistant-model', 'google/gemini-4-neon');
+    render(
+      <PipModelsProvider
+        models={[
+          {
+            id: 'anthropic/claude-sonnet-5.5',
+            label: 'Claude Sonnet 5.5',
+            note: '$2',
+            images: true,
+          },
+          { id: 'openai/gpt-6-luna', label: 'GPT-6 Luna', note: '$0.10', images: false },
+        ]}
+      >
+        <DoubtAssistant enabled />
+      </PipModelsProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Ask Pip/ }));
+    const select = screen.getByLabelText('Model');
+    expect(select).toHaveValue('anthropic/claude-sonnet-5.5');
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Claude Sonnet 5.5 · $2',
+      'GPT-6 Luna · $0.10',
+    ]);
   });
 
   it('remembers the chosen model', () => {

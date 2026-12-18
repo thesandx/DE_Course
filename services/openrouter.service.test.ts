@@ -7,6 +7,12 @@ const envMock = vi.hoisted(() => ({
 }));
 vi.mock('@/lib/env', () => envMock);
 vi.mock('@/lib/logger', () => ({ logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn() } }));
+const findCatalogueModel = vi.hoisted(() =>
+  vi.fn(async (id: string) =>
+    id === 'unknown/model' ? null : { id, label: id, note: '', images: id !== 'text/only' },
+  ),
+);
+vi.mock('@/services/model-catalogue.service', () => ({ findCatalogueModel }));
 
 const {
   AssistantError,
@@ -93,6 +99,29 @@ describe('streamAnswer', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('refuses a model that is not in the catalogue, before any call', async () => {
+    await expect(
+      streamAnswer('unknown/model', MESSAGES, new AbortController().signal),
+    ).rejects.toMatchObject({ reason: 'model_unavailable' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses images for a model that cannot read them', async () => {
+    const withImage = [
+      {
+        role: 'user' as const,
+        content: [
+          { type: 'text' as const, text: 'What is this?' },
+          { type: 'image_url' as const, image_url: { url: 'data:image/jpeg;base64,AAAA' } },
+        ],
+      },
+    ];
+    await expect(
+      streamAnswer('text/only', withImage, new AbortController().signal),
+    ).rejects.toMatchObject({ reason: 'images_unsupported' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('streams the text and sends the key only in the header', async () => {
     fetchMock.mockResolvedValue(
       sse([
@@ -104,7 +133,7 @@ describe('streamAnswer', () => {
       ]),
     );
     const stream = await streamAnswer(
-      'deepseek/deepseek-v4.1-flash',
+      'deepseek/deepseek-v4.1-flash-1214',
       MESSAGES,
       new AbortController().signal,
     );
@@ -115,7 +144,7 @@ describe('streamAnswer', () => {
     expect(new Headers(init?.headers).get('Authorization')).toBe(`Bearer ${KEY}`);
     expect(String(init?.body)).not.toContain(KEY);
     expect(JSON.parse(String(init?.body))).toMatchObject({
-      model: 'deepseek/deepseek-v4.1-flash',
+      model: 'deepseek/deepseek-v4.1-flash-1214',
       stream: true,
     });
     expect(init?.signal).toBeInstanceOf(AbortSignal);

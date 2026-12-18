@@ -21,8 +21,16 @@ describe('askSchema', () => {
     expect(askSchema.safeParse(VALID).success).toBe(true);
   });
 
-  it('refuses a model outside the list', () => {
-    expect(askSchema.safeParse({ ...VALID, model: 'openai/gpt-6-astra-pro' }).success).toBe(false);
+  it('refuses a model of another provider or a malformed id', () => {
+    for (const model of ['mistral/large', 'openai/', 'openai/GPT 6', 'deepseek']) {
+      expect(askSchema.safeParse({ ...VALID, model }).success).toBe(false);
+    }
+  });
+
+  it('accepts a picker provider model, which the server then checks in the catalogue', () => {
+    expect(askSchema.safeParse({ ...VALID, model: 'anthropic/claude-sonnet-5.5' }).success).toBe(
+      true,
+    );
   });
 
   it('refuses a chat that does not end with a question', () => {

@@ -7,6 +7,7 @@
  * and never drifts between the server and the screen.
  */
 
+import type { AssistantModel } from '@/lib/assistant/models';
 import type { CourseSlug } from '@/lib/course/courses';
 import type { Difficulty } from '@/types/course';
 
@@ -201,6 +202,11 @@ export interface LearnerRecord {
    * until the learner's first tracked minute.
    */
   studyTime?: Readonly<Record<string, number>>;
+  /**
+   * The models the learner put in Pip's dropdown, chosen on the profile page
+   * from OpenRouter's catalogue. Absent means the built-in list.
+   */
+  pipModels?: readonly AssistantModel[];
 }
 
 export const EMPTY_LEARNER: LearnerRecord = { enrolled: {}, courses: {} };

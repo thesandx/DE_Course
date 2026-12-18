@@ -39,6 +39,15 @@ const TRANSCRIBE_FAILURES: Readonly<Record<AssistantFailure, { status: number; m
       message:
         'The OpenRouter account does not allow the speech-to-text models. The live transcript is kept.',
     },
+    // Chat-model checks; transcription never raises them, but the map is total.
+    model_unavailable: {
+      status: 502,
+      message: 'No speech-to-text model answered. The live transcript is kept.',
+    },
+    images_unsupported: {
+      status: 502,
+      message: 'No speech-to-text model answered. The live transcript is kept.',
+    },
     out_of_credits: {
       status: 402,
       message: 'The OpenRouter account is out of credit. The live transcript is kept.',
