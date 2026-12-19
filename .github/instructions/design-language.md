@@ -138,7 +138,7 @@ Each primitive lives in `components/ui/`, has a colocated test, and renders on `
 | `Badge`       | A short state in words: "Host", "Ready". Not pressable.                  |
 | `Chip`        | A pill that names one thing, often with an `Avatar`. Not pressable.      |
 | `ContactLink` | A phone number (`tel:`) or an email address (`mailto:`) to tap.          |
-| `LogoMark`    | Loop the cat, the logo mascot. Fixed colours; place it as it is.         |
+| `LogoMark`    | Dino, the logo mascot (a picture). Fixed colours; place it as it is.     |
 | `Alert`       | A message in the interface voice: a result, a problem, a status.         |
 | `Progress`    | How far through something the user is. It shows the value in words.      |
 | `Spinner`     | Work that the user asked for and that is not complete yet.               |
@@ -248,7 +248,7 @@ Each course has its own world. The campus (the hub, the profile, notes and `/des
 - **Text on a brand fill is `text-on-brand`.** A world's brand can be light, so `text-on-night` on `bg-brand` is a defect.
 - **The poster face.** Put `font-poster` on the course home headline only.
 - **One signature per world.** The run graph (`PipelineMap`), the metro line, the drafting grid, the port route and the act route. Do not add a second device to a world.
-- **The logo is a sticker.** `LogoMark` draws Loop the cat in fixed colours, with a dark outline inside a white rim. It reads no token, so no world can hide it. Do not put it on a tile or recolour it.
+- **The logo is a sticker.** `LogoMark` shows Dino, a cut-out picture with a dark outline inside a white rim. It reads no token, so no world can hide it. Do not put it on a tile or recolour it.
 - **To add a world.** Add the slug to `WORLDS` and to the script in `lib/world.ts`, add the light and dark blocks, and add a row to this table.
 
 ---
@@ -357,7 +357,7 @@ The source order is the phone order. Screen readers and the keyboard follow it a
 - **Thumb reach.** Navigation is at the bottom. The primary action is at the end of the form, at full width.
 - **Safe areas.** The page draws under the notch (`viewportFit: 'cover'`). Fixed chrome pads itself with `env(safe-area-inset-*)`, as `TabBar` does.
 - **Press feedback, not a tap flash.** The base styles remove the grey tap highlight. `squish` and `press` answer the tap.
-- **Installable.** `app/manifest.ts` sets `display: 'standalone'`. The icons are in `public/icons/` (192px, 512px and a maskable 512px) and `app/apple-icon.png`. `THEME_COLORS` in `lib/theme.ts` match `--color-paper` in each mode, and the manifest uses the light one. When you change the mark, export `app/icon.svg` again at each size.
+- **Installable.** `app/manifest.ts` sets `display: 'standalone'`. The icons are in `public/icons/` (192px, 512px and a maskable 512px) and `app/apple-icon.png`. `THEME_COLORS` in `lib/theme.ts` match `--color-paper` in each mode, and the manifest uses the light one. When you change the mark, export `app/icon.png` again at each size.
 - **No service worker.** The template has none, on purpose. A browser cache keeps the old build after a deploy: the same failure as trap 26 in a CDN. Add one only with a versioned cache and an update prompt. Record that decision in an ADR.
 
 ### Never
@@ -520,7 +520,7 @@ Write an external link as a full URL. `Footer` renders it as a plain `<a>`, and 
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----- |
 | Page titles        | Every `page.tsx` exports `metadata` with a `title`. The layout adds `\| <app name>`. The home page may use the default.     | Test  |
 | Meta descriptions  | Every `page.tsx` exports a `description` of one sentence, under 160 characters, that says what the page is for.             | Test  |
-| A favicon          | `app/icon.svg` is Loop, the cat mascot. Next.js serves it and links it on every page.                                       | Test  |
+| A favicon          | `app/icon.png` is Dino, the mascot. Next.js serves it and links it on every page.                                           | Test  |
 | The copyright year | Never type a year. `Footer owner="…"` builds `© <year> <owner>` from the clock. A static page fixes the year at build time. | Test  |
 
 A statically rendered page keeps the year of its build. Every deploy rebuilds it. Deploy at least once a year, or make the page dynamic.

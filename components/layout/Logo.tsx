@@ -20,7 +20,7 @@ export function Logo({ appName, compact = false, className }: LogoProps) {
         className,
       )}
     >
-      <LogoMark size={36} />
+      <LogoMark size={40} />
       <span className={cn('truncate', compact && 'max-sm:sr-only')}>{appName}</span>
     </Link>
   );

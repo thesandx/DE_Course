@@ -141,15 +141,15 @@ export default function DesignPage() {
             <h2 className="text-title">The mark</h2>
             <div className="flex flex-wrap items-center gap-4">
               <LogoMark size={36} />
-              <LogoMark size={96} label="Loop, the Loop Ready cat" />
+              <LogoMark size={96} label="Dino, the Loop Ready mascot" />
               <span className="bg-night rounded-card inline-grid size-28 place-items-center">
                 <LogoMark size={96} />
               </span>
             </div>
             <p className="max-w-prose">
-              Loop, a small orange cat whose tail curls into a loop. It is a sticker: a dark outline
-              inside a white rim, in its own fixed colours. It shows on a light page and a dark one,
-              in every course world.
+              Dino, a baby dinosaur with a book on its head. It is a sticker: a dark outline inside
+              a white rim, in its own fixed colours. It shows on a light page and a dark one, in
+              every course world.
             </p>
           </section>
 

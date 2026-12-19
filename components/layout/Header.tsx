@@ -52,7 +52,7 @@ export function Header({
       )}
     >
       <Link href="/" className="font-display flex min-h-11 min-w-0 items-center gap-2">
-        <LogoMark size={40} />
+        <LogoMark size={44} />
         <span className="truncate">{appName}</span>
       </Link>
       <div className="ml-auto flex shrink-0 items-center gap-3">

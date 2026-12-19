@@ -16,7 +16,7 @@ import { THEME_COLORS } from '@/lib/theme';
 export const THEME_COLOR = THEME_COLORS.light;
 
 /**
- * PNG icons in `public/icons/`, drawn from `app/icon.svg`. `any` icons keep
+ * PNG icons in `public/icons/`, made from `public/brand/dino.png`. `any` icons keep
  * their own shape. The `maskable` icon fills the square, with the mark inside
  * the centre 80%, so Android can cut it to a circle or a squircle.
  */
