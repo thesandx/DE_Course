@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Face } from '@/components/ui/Face';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { cn } from '@/lib/utils';
 
 export interface LogoProps {
@@ -20,9 +20,7 @@ export function Logo({ appName, compact = false, className }: LogoProps) {
         className,
       )}
     >
-      <span className="bg-brand shadow-glow inline-grid size-8 shrink-0 place-items-center rounded-full">
-        <Face size={26} blush={false} />
-      </span>
+      <LogoMark size={40} />
       <span className={cn('truncate', compact && 'max-sm:sr-only')}>{appName}</span>
     </Link>
   );

@@ -309,6 +309,7 @@
     --color-surface: #2a2150;
     --color-sunken: #140f29;
     --color-ink: #fff3f8;
+    --color-on-ink: #1b1535;
     --color-ink-soft: #b9aee0;
     --color-line: #0c0820; /* outlines go darker than the surface, not lighter */
     --color-brand: #ff6f9c;

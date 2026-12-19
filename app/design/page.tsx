@@ -18,6 +18,7 @@ import { ContactLink } from '@/components/ui/ContactLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Face } from '@/components/ui/Face';
 import { Input } from '@/components/ui/Input';
+import { LogoMark } from '@/components/ui/LogoMark';
 import { Progress } from '@/components/ui/Progress';
 import { RadioGroup } from '@/components/ui/RadioGroup';
 import { Select } from '@/components/ui/Select';
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
  * the list hides and the page is one scroll, like an app screen.
  */
 const DESIGN_SECTIONS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'mark', label: 'The mark' },
   { id: 'colour', label: 'Colour' },
   { id: 'type', label: 'Type' },
   { id: 'buttons', label: 'Buttons' },
@@ -135,6 +137,22 @@ export default function DesignPage() {
         </nav>
 
         <div className="flex flex-col gap-16 sm:gap-24 lg:col-span-3">
+          <section id="mark" className="flex flex-col gap-5">
+            <h2 className="text-title">The mark</h2>
+            <div className="flex flex-wrap items-center gap-4">
+              <LogoMark size={36} />
+              <LogoMark size={96} label="Dino, the Loop Ready mascot" />
+              <span className="bg-night rounded-card inline-grid size-28 place-items-center">
+                <LogoMark size={96} />
+              </span>
+            </div>
+            <p className="max-w-prose">
+              Dino, a baby dinosaur with a book on its head. It is a sticker: a dark outline inside
+              a white rim, in its own fixed colours. It shows on a light page and a dark one, in
+              every course world.
+            </p>
+          </section>
+
           <section id="colour" className="flex flex-col gap-5">
             <h2 className="text-title">Colour</h2>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
