@@ -38,10 +38,11 @@ const FORBIDDEN: readonly RegExp[] = [
   /^lib\/course\/tracks\//,
   /^lib\/course\/runnables\//,
   /^lib\/course\/labs\//,
-  /^lib\/course\/(gcp|gcp-architect|k8s|spotlight)\/catalog\.ts$/,
+  /^lib\/course\/(gcp|gcp-architect|k8s|spotlight|agents)\/catalog\.ts$/,
   /^lib\/course\/(gcp|gcp-architect)\/(lines|questions|case-studies|labs)\b/,
   /^lib\/course\/k8s\/ports\//,
   /^lib\/course\/spotlight\/acts\//,
+  /^lib\/course\/agents\/stations\//,
   /^lib\/notes\/targets\.ts$/,
   /^lib\/course\/search-index\.ts$/,
 ];

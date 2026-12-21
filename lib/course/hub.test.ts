@@ -20,6 +20,7 @@ describe('the course list', () => {
       'k8s',
       'spotlight',
       'gcp-architect',
+      'agents',
     ]);
     expect(isCourseSlug('k8s')).toBe(true);
     expect(isCourseSlug('rust')).toBe(false);

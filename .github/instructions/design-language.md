@@ -232,7 +232,7 @@ Budget limits per viewport, all themes:
 
 ## Course worlds
 
-Each course has its own world. The campus (the hub, the profile, notes and `/design`) is neutral: off-white paper, black ink, Inter Tight. See [ADR-0029](../../docs/adr/0029-give-each-course-its-own-world.md) and [ADR-0030](../../docs/adr/0030-give-cloud-architect-the-drawing-office-world.md).
+Each course has its own world. The campus (the hub, the profile, notes and `/design`) is neutral: off-white paper, black ink, Inter Tight. See [ADR-0029](../../docs/adr/0029-give-each-course-its-own-world.md), [ADR-0030](../../docs/adr/0030-give-cloud-architect-the-drawing-office-world.md) and [ADR-0033](../../docs/adr/0033-add-an-ai-agents-course-in-the-brigade-world.md).
 
 | World          | Path             | Character                                        | Display face            |
 | -------------- | ---------------- | ------------------------------------------------ | ----------------------- |
@@ -241,13 +241,14 @@ Each course has its own world. The campus (the hub, the profile, notes and `/des
 | Drawing office | `/gcp-architect` | Blueprint blue, a drafting grid, safety yellow   | IBM Plex Sans Condensed |
 | Harbour        | `/k8s`           | Sand and navy, signal orange, uppercase headings | Big Shoulders stencil   |
 | The Stage      | `/spotlight`     | Cream and velvet, crimson (gold in dark)         | DM Serif Display        |
+| Brigade        | `/agents`        | Butcher paper, herb green, a copper accent       | Bricolage Grotesque     |
 | Campus         | other paths      | Off-white, black ink                             | Inter Tight             |
 
 - **How it applies.** `data-world` on `<html>` names the world. `WORLD_INIT_SCRIPT` (`lib/world.ts`) sets it before the first paint. `WorldSync` keeps it correct after a navigation.
 - **Tokens only.** A world re-assigns the same tokens in `styles/globals.css`, in a light block and a dark block. The two blocks set the same keys. A component never reads the world.
 - **Text on a brand fill is `text-on-brand`.** A world's brand can be light, so `text-on-night` on `bg-brand` is a defect.
 - **The poster face.** Put `font-poster` on the course home headline only.
-- **One signature per world.** The run graph (`PipelineMap`), the metro line, the drafting grid, the port route and the act route. Do not add a second device to a world.
+- **One signature per world.** The run graph (`PipelineMap`), the metro line, the drafting grid, the port route, the act route and the station rail. Do not add a second device to a world.
 - **The logo is a sticker.** `LogoMark` shows Dino, a cut-out picture with a dark outline inside a white rim. It reads no token, so no world can hide it. Do not put it on a tile or recolour it.
 - **To add a world.** Add the slug to `WORLDS` and to the script in `lib/world.ts`, add the light and dark blocks, and add a row to this table.
 

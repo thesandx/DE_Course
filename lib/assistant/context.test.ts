@@ -48,6 +48,15 @@ describe('contextForPath', () => {
     expect(contextForPath('/k8s/ports/nope/x').label).toMatch(/K8s|Kubernetes/);
   });
 
+  it('gives an agents lesson, mission and station their own text', () => {
+    const lesson = contextForPath('/agents/stations/tools/function-tools');
+    expect(lesson.label).toMatch(/^Lesson: /);
+    expect(lesson.text).toContain('Basil');
+    expect(contextForPath('/agents/stations/tools/mission').label).toMatch(/^Mission: /);
+    expect(contextForPath('/agents/stations/tools').label).toMatch(/^Station 2: /);
+    expect(contextForPath('/agents/practice/dojo').label).toBe('ADK course');
+  });
+
   it('falls back to the course for a list page or an unknown slug', () => {
     expect(contextForPath('/de/problems').label).toBe('DE course');
     expect(contextForPath('/de/tracks/nope/nothing').label).toBe('DE course');

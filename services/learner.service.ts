@@ -3,6 +3,7 @@ import 'server-only';
 import { redirect } from 'next/navigation';
 
 import type { AssistantModel } from '@/lib/assistant/models';
+import { type AgentsSummary, summarizeAgents } from '@/lib/course/agents/summary';
 import { COURSE_SLUGS, type CourseSlug } from '@/lib/course/courses';
 import { type GcpSummary, summarizeGcp } from '@/lib/course/gcp/summary';
 import { type PcaSummary, summarizePca } from '@/lib/course/gcp-architect/summary';
@@ -15,6 +16,7 @@ import {
   type ProgressRecord,
 } from '@/lib/course/progress';
 import {
+  agentsShellStats,
   deShellStats,
   gcpShellStats,
   k8sShellStats,
@@ -178,5 +180,16 @@ export async function requireSpotlightLearner(
   return courseLearner(await requireLearner(returnTo), 'spotlight', options, (progress, today) => {
     const summary = summarizeSpotlight(progress, today);
     return { summary, stats: spotlightShellStats(summary) };
+  });
+}
+
+/** The signed-in AI agents learner, their tracker and its summary. */
+export async function requireAgentsLearner(
+  returnTo: string,
+  options: CourseOptions = {},
+): Promise<CourseLearner<AgentsSummary>> {
+  return courseLearner(await requireLearner(returnTo), 'agents', options, (progress, today) => {
+    const summary = summarizeAgents(progress, today);
+    return { summary, stats: agentsShellStats(summary) };
   });
 }

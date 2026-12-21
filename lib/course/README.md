@@ -9,6 +9,7 @@ The platform has these courses:
 - **PCA** (`/gcp-architect`): GCP Professional Cloud Architect exam prep, on the same metro engine, with four case-study drills. Its content and rules are in [`gcp-architect/`](./gcp-architect/README.md).
 - **K8s** (`/k8s`): Kubernetes for data engineers, as a voyage through ports. Its content and rules are in [`k8s/`](./k8s/README.md).
 - **Spotlight** (`/spotlight`): speaking simple, clear English on global tech stages, as a theatre season in acts, with a studio of practice rooms. Its content and rules are in [`spotlight/`](./spotlight/README.md).
+- **ADK** (`/agents`): building AI agents with Google ADK, as a restaurant kitchen of stations. Its content and rules are in [`agents/`](./agents/README.md).
 
 A learner joins each course separately. Each course keeps its own tracker in `learners/{uid}`.
 
@@ -36,6 +37,7 @@ A learner joins each course separately. Each course keeps its own tracker in `le
 | `metro.ts`, `metro-summary.ts`, `metro-courses.ts`                              | The shared metro engine of both GCP exam courses. See ADR-0025.                                    |
 | `k8s/`                                                                          | The Kubernetes course. See [`k8s/README.md`](./k8s/README.md).                                     |
 | `spotlight/`                                                                    | The Spotlight speaking course. See [`spotlight/README.md`](./spotlight/README.md).                 |
+| `agents/`                                                                       | The AI agents course. See [`agents/README.md`](./agents/README.md).                                |
 | `videos/`                                                                       | The explainer videos of the courses. See [Explainer videos](#explainer-videos).                    |
 | `story-bank.ts`                                                                 | The schema of a behavioral story, shared by the API route and the editor.                          |
 | `story-bank-themes.ts`                                                          | The story themes, the STAR fields and the strength checks. No zod.                                 |

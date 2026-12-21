@@ -7,11 +7,19 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Progress } from '@/components/ui/Progress';
 import { outcomeMessage, useRecordProgress } from '@/hooks/useRecordProgress';
+import type { CourseSlug } from '@/lib/course/courses';
 import { commandHint, isCommandRight, normalizeCommand } from '@/lib/course/k8s/dojo-check';
 import { cn } from '@/lib/utils';
 import type { DojoTask } from '@/types/k8s';
 
 export interface CommandDojoProps {
+  course: CourseSlug;
+  /** The label on the terminal, such as "kind-kq". */
+  shell: string;
+  /** Short names the check accepts, such as `k` for `kubectl`. */
+  aliases: Readonly<Record<string, string>>;
+  /** What a first wrong try says. */
+  nudge: string;
   tasks: readonly DojoTask[];
   /** The progress id of each task, in the same order. */
   ids: readonly string[];
@@ -24,11 +32,20 @@ type Result =
   { kind: 'idle' } | { kind: 'right'; typed: string } | { kind: 'wrong' } | { kind: 'shown' };
 
 /**
- * The kubectl dojo: a task appears, and the learner types the real command.
+ * A command dojo: a task appears, and the learner types the real command.
  * The check reads the command the way a shell would, so flags can come in any
- * order and `k` works as an alias. A solved task is saved once, for XP.
+ * order and the aliases of the course work. A solved task is saved once, for XP.
  */
-export function CommandDojo({ tasks, ids, solved, xpPerTask }: CommandDojoProps) {
+export function CommandDojo({
+  course,
+  shell,
+  aliases,
+  nudge,
+  tasks,
+  ids,
+  solved,
+  xpPerTask,
+}: CommandDojoProps) {
   const solvedSet = new Set(solved);
   const firstOpen = ids.findIndex((id) => !solvedSet.has(id));
   const [position, setPosition] = useState(firstOpen < 0 ? 0 : firstOpen);
@@ -36,7 +53,7 @@ export function CommandDojo({ tasks, ids, solved, xpPerTask }: CommandDojoProps)
   const [tries, setTries] = useState(0);
   const [result, setResult] = useState<Result>({ kind: 'idle' });
   const [error, setError] = useState<string | null>(null);
-  const { record, busy } = useRecordProgress('k8s');
+  const { record, busy } = useRecordProgress(course);
 
   const task = tasks[position];
   const id = ids[position];
@@ -51,13 +68,13 @@ export function CommandDojo({ tasks, ids, solved, xpPerTask }: CommandDojoProps)
   }
 
   async function check(): Promise<void> {
-    if (task === undefined || id === undefined || normalizeCommand(typed) === '') return;
-    if (!isCommandRight(task, typed)) {
+    if (task === undefined || id === undefined || normalizeCommand(typed, aliases) === '') return;
+    if (!isCommandRight(task, typed, aliases)) {
       setTries(tries + 1);
       setResult({ kind: 'wrong' });
       return;
     }
-    setResult({ kind: 'right', typed: normalizeCommand(typed) });
+    setResult({ kind: 'right', typed: normalizeCommand(typed, aliases) });
     if (!solvedSet.has(id)) setError(outcomeMessage(await record(id, true)));
   }
 
@@ -116,7 +133,7 @@ export function CommandDojo({ tasks, ids, solved, xpPerTask }: CommandDojoProps)
           {result.kind === 'right' && (
             <>
               <CodeBlock
-                label="kind-kq"
+                label={shell}
                 code={`$ ${result.typed}${task.output === '' ? '' : `\n${task.output}`}`}
               />
               <p className="text-body text-easy font-semibold">
@@ -137,7 +154,7 @@ export function CommandDojo({ tasks, ids, solved, xpPerTask }: CommandDojoProps)
                   It starts with <code className="font-mono">{commandHint(task, tries)}</code>.
                 </>
               ) : (
-                'Check the resource, the name and the flags.'
+                nudge
               )}
             </p>
           )}

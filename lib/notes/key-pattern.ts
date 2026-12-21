@@ -7,4 +7,4 @@
 
 /** A key is short, lower-case and colon-separated. Anything else is refused before a lookup. */
 export const NOTE_KEY_PATTERN =
-  /^(de|gcp|gcp-architect|k8s|spotlight):(lesson|problem|track|station|lab|case)(:[a-z0-9-]{1,80}){1,2}$/;
+  /^(de|gcp|gcp-architect|k8s|spotlight|agents):(lesson|problem|track|station|lab|case)(:[a-z0-9-]{1,80}){1,2}$/;

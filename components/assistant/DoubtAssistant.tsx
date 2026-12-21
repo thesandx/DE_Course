@@ -63,7 +63,10 @@ function suggestionsFor(path: string): readonly string[] {
       'Check my notes for mistakes',
     ];
   }
-  if (/^\/k8s\/ports\/[^/]+\/[^/]+$/.test(path) && !/\/(drill|mission)$/.test(path)) {
+  if (
+    /^\/(k8s\/ports|agents\/stations)\/[^/]+\/[^/]+$/.test(path) &&
+    !/\/(drill|mission)$/.test(path)
+  ) {
     return [
       'Explain this lesson in simple words',
       'A lab step failed. How do I debug it?',

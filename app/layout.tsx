@@ -76,7 +76,8 @@ const jetbrainsMono = localFont({
  * face: Inter Tight for the campus and the DE pipeline, Archivo for the GCP
  * transit signs, Big Shoulders for the Kubernetes harbour (the stencil cut for
  * posters), DM Serif Display for the Spotlight stage, IBM Plex Sans Condensed
- * for the Cloud Architect drawing office. Inter Tight preloads,
+ * for the Cloud Architect drawing office, Bricolage Grotesque for the AI agents
+ * kitchen. Inter Tight preloads,
  * because the campus uses it. The others have `preload: false`, so a page
  * downloads only the faces its world uses. All are under the SIL Open Font
  * License, self-hosted like the faces above.
@@ -128,6 +129,13 @@ const plexCondensed = localFont({
   preload: false,
 });
 
+const bricolage = localFont({
+  src: [{ path: '../public/fonts/bricolage-grotesque-var.woff2', weight: '500 800' }],
+  variable: '--font-bricolage',
+  display: 'swap',
+  preload: false,
+});
+
 /**
  * The product theme. 'playroom' is the default token set; 'calm' and 'night'
  * re-assign tokens in styles/globals.css. Set once per product, here only.
@@ -165,6 +173,7 @@ export default function RootLayout({
         bigShouldersStencil.variable,
         dmSerifDisplay.variable,
         plexCondensed.variable,
+        bricolage.variable,
       ].join(' ')}
       // The head script sets data-mode before React hydrates, so the server's
       // <html> attributes differ from the browser's on purpose.

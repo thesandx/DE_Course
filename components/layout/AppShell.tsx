@@ -5,6 +5,7 @@ import { PipModelsProvider } from '@/components/assistant/PipModelsProvider';
 import { StudyTimer } from '@/components/course/StudyTimer';
 import type { AssistantModel } from '@/lib/assistant/models';
 import { copyrightLine } from '@/lib/contact';
+import { INCIDENTS as AGENT_INCIDENTS, STATIONS } from '@/lib/course/agents/catalog';
 import { PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { type CourseSlug, getCourse } from '@/lib/course/courses';
 import { CARDS, LINES } from '@/lib/course/gcp/catalog';
@@ -60,6 +61,7 @@ const FOOTER_LINKS = [
   { href: '/gcp-architect/case-studies', label: 'PCA case studies' },
   { href: '/k8s/practice/cheatsheet', label: 'kubectl cheatsheet' },
   { href: '/spotlight/studio/mic', label: 'Spotlight Mic Lab' },
+  { href: '/agents/practice/cheatsheet', label: 'ADK cheatsheet' },
   { href: '/design', label: 'Design system' },
 ] as const;
 
@@ -123,6 +125,8 @@ const SIDEBAR_COUNTS: Readonly<Record<string, number>> = {
   '/k8s/practice': INCIDENTS.length,
   '/spotlight/acts': ACTS.length,
   '/spotlight/studio': ROOMS.length,
+  '/agents/stations': STATIONS.length,
+  '/agents/practice': AGENT_INCIDENTS.length,
 };
 
 export function AppShell({

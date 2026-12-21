@@ -11,6 +11,14 @@
  * To add a course: add a builder below and name it in `BUILDERS`.
  */
 
+import {
+  DOJO as AGENTS_DOJO,
+  hasDrill as hasAgentsDrill,
+  incidentsFor as agentsIncidentsFor,
+  lessonHref as agentsLessonHref,
+  stationCode,
+  STATIONS,
+} from '@/lib/course/agents/catalog';
 import { COMPANIES, DIFFICULTY_LABELS, KIND_LABELS, PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
 import { GCP } from '@/lib/course/gcp/catalog';
@@ -560,12 +568,123 @@ function spotlightIndex(): SearchEntry[] {
   return entries;
 }
 
+function agentsIndex(): SearchEntry[] {
+  const entries: SearchEntry[] = [];
+  for (const station of STATIONS) {
+    const dot = hueStyle(station.hue).fill;
+    const stationHref = `/agents/stations/${station.slug}`;
+    const code = stationCode(station);
+    entries.push({
+      id: `station:${station.slug}`,
+      kind: 'station',
+      title: station.title,
+      context: `${code} · ${station.tag}`,
+      href: stationHref,
+      dot,
+      detail: station.story,
+      keywords: station.lessons.map((lesson) => lesson.title),
+    });
+    for (const lesson of station.lessons) {
+      entries.push({
+        id: `lesson:${station.slug}:${lesson.slug}`,
+        kind: 'lesson',
+        title: lesson.title,
+        context: `${code} · ${station.title}`,
+        href: agentsLessonHref(station.slug, lesson.slug),
+        dot,
+        detail: stripInline(lesson.pain),
+        keywords: [
+          ...termsOf(lesson.body, lesson.fix, lesson.note ?? ''),
+          ...lesson.files.map((file) => file.name),
+        ],
+      });
+      if (lesson.lab.length > 0) {
+        entries.push({
+          id: `lab:${station.slug}:${lesson.slug}`,
+          kind: 'lab',
+          title: `Lab: ${lesson.title}`,
+          context: `${code} · ${station.title}`,
+          href: `${agentsLessonHref(station.slug, lesson.slug)}#lab`,
+          dot,
+          detail: `Hands-on lab · ${lesson.lab.length} steps in your terminal`,
+          keywords: ['lab', 'hands-on', ...termsOf(...lesson.lab.map((step) => step.text))],
+        });
+      }
+    }
+    entries.push({
+      id: `mission:${station.slug}`,
+      kind: 'drill',
+      title: `Mission: ${station.mission.title}`,
+      context: `${code} · ${station.title}`,
+      href: `${stationHref}/mission`,
+      dot,
+      detail: station.mission.brief,
+      keywords: ['mission', ...termsOf(...station.mission.tasks)],
+    });
+    if (hasAgentsDrill(station.slug)) {
+      entries.push({
+        id: `drill:${station.slug}`,
+        kind: 'drill',
+        title: `Incident drill: ${station.title}`,
+        context: `${code} · ${station.title}`,
+        href: `${stationHref}/drill`,
+        dot,
+        detail: 'Something broke during service. Read the logs and find the cause.',
+        keywords: [
+          'incident',
+          'pager',
+          ...agentsIncidentsFor(station.slug).map((item) => item.title),
+        ],
+      });
+    }
+  }
+  const drills: readonly { slug: string; title: string; detail: string; keywords?: string[] }[] = [
+    { slug: 'flashcards', title: 'Flashcards', detail: 'Flashcards for every station.' },
+    {
+      slug: 'sprint',
+      title: 'Pick the tool',
+      detail: 'A 60-second drill: match each situation to the ADK part that fits.',
+    },
+    {
+      slug: 'dojo',
+      title: 'CLI dojo',
+      detail: 'Type the real command for each task.',
+      keywords: AGENTS_DOJO.map((task) => task.answer),
+    },
+    {
+      slug: 'cheatsheet',
+      title: 'Cheatsheet',
+      detail: 'Web app ideas beside their ADK match, and every command of the labs.',
+      keywords: ['adk', 'gcloud', 'commands'],
+    },
+    {
+      slug: 'exam',
+      title: 'Final exam',
+      detail: '25 questions from every station: lesson checks and incidents.',
+    },
+  ];
+  for (const drill of drills) {
+    entries.push({
+      id: `practice:${drill.slug}`,
+      kind: 'drill',
+      title: drill.title,
+      context: 'Drills',
+      href: `/agents/practice/${drill.slug}`,
+      dot: 'bg-brand',
+      detail: drill.detail,
+      keywords: ['practice', 'drill', ...(drill.keywords ?? [])],
+    });
+  }
+  return entries;
+}
+
 const BUILDERS: Readonly<Record<CourseSlug, () => SearchEntry[]>> = {
   de: deIndex,
   gcp: () => metroIndex(GCP),
   k8s: k8sIndex,
   spotlight: spotlightIndex,
   'gcp-architect': pcaIndex,
+  agents: agentsIndex,
 };
 
 const cache = new Map<CourseSlug, readonly SearchEntry[]>();
@@ -579,14 +698,16 @@ export function searchIndex(course: CourseSlug): readonly SearchEntry[] {
   return built;
 }
 
-/** The top-level entries to browse before the learner types: tracks, lines, ports or acts. */
+/** The top-level entries to browse before the learner types: tracks, lines, ports, acts or kitchen stations. */
 export function browseEntries(course: CourseSlug): readonly SearchEntry[] {
   return searchIndex(course).filter(
     (entry) =>
       entry.kind === 'track' ||
       entry.kind === 'line' ||
       entry.kind === 'port' ||
-      entry.kind === 'act',
+      entry.kind === 'act' ||
+      // A metro station sits under its line; a kitchen station is a top level.
+      (course === 'agents' && entry.kind === 'station'),
   );
 }
 
@@ -611,6 +732,7 @@ export const SEARCH_EXAMPLES: Readonly<Record<CourseSlug, readonly string[]>> = 
     'Cloud Deploy',
     'EHR Healthcare',
   ],
+  agents: ['tool', 'session state', 'evalset', 'MCP', 'Model Armor', 'Cloud Run'],
 };
 
 /** What a course's search finds, for the heading and the placeholder. */
@@ -620,4 +742,5 @@ export const SEARCH_SCOPE: Readonly<Record<CourseSlug, string>> = {
   k8s: 'object, command or lesson',
   spotlight: 'skill, phrase or lesson',
   'gcp-architect': 'service, station or case study',
+  agents: 'idea, command or lesson',
 };

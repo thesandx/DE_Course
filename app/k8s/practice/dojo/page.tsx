@@ -4,6 +4,7 @@ import { CommandDojo } from '@/components/k8s/CommandDojo';
 import { AppShell } from '@/components/layout/AppShell';
 import { PageHeading } from '@/components/layout/PageHeading';
 import { DOJO, DOJO_XP, dojoId } from '@/lib/course/k8s/catalog';
+import { KUBECTL_ALIASES } from '@/lib/course/k8s/dojo-check';
 import { requireK8sLearner } from '@/services/learner.service';
 
 export const metadata: Metadata = {
@@ -35,6 +36,10 @@ export default async function K8sDojoPage() {
             <code className="font-mono">k</code> works, and flags can come in any order.
           </PageHeading>
           <CommandDojo
+            course="k8s"
+            shell="kind-kq"
+            aliases={KUBECTL_ALIASES}
+            nudge="Check the resource, the name and the flags."
             tasks={DOJO}
             ids={ids}
             solved={ids.filter((id) => progress.done[id] !== undefined)}

@@ -7,6 +7,7 @@
  * components read `lib/course/courses.ts` instead.
  */
 
+import { agentsXpForItem, isKnownAgentsItem } from '@/lib/course/agents/catalog';
 import { isKnownItem, xpForItem } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
 import { gcpXpForItem, isKnownGcpItem } from '@/lib/course/gcp/catalog';
@@ -26,6 +27,7 @@ export const COURSE_RULES: Readonly<Record<CourseSlug, CourseRules>> = {
   k8s: { isKnownItem: isKnownK8sItem, xpForItem: k8sXpForItem },
   spotlight: { isKnownItem: isKnownSpotlightItem, xpForItem: spotlightXpForItem },
   'gcp-architect': { isKnownItem: PCA.isKnownItem, xpForItem: PCA.xpForItem },
+  agents: { isKnownItem: isKnownAgentsItem, xpForItem: agentsXpForItem },
 };
 
 export function courseXp(course: CourseSlug, done: DoneMap): number {

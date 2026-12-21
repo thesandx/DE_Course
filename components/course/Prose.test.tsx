@@ -4,6 +4,15 @@ import { describe, expect, it } from 'vitest';
 import { Prose } from './Prose';
 
 describe('Prose', () => {
+  it('names the column of each cell when tables stack on a phone', () => {
+    const source = '| «Field» | Job |\n| --- | --- |\n| name | Names it |';
+    const { container, rerender } = render(<Prose source={source} stackTables />);
+    expect(container.querySelector('.stack-table')).not.toBeNull();
+    expect(screen.getByText('name').closest('td')).toHaveAttribute('data-label', 'Field');
+    rerender(<Prose source={source} />);
+    expect(container.querySelector('.stack-table')).toBeNull();
+  });
+
   it('renders every block kind with inline code and bold', () => {
     render(
       <Prose

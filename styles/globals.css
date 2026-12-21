@@ -779,6 +779,79 @@
   }
 
   /* A serif display face reads best at its own weight, without tight tracking. */
+  /* ---- AI agents: the brigade. Butcher paper, herb green, a copper pan. ---- */
+  [data-world='agents'] {
+    --color-paper: #f3efe6;
+    --color-surface: #fffdf8;
+    --color-sunken: #e9e3d6;
+    --color-ink: #1f1d1a;
+    --color-ink-soft: #55504a;
+    --color-ink-faint: #6b655c;
+    --color-on-ink: #ffffff;
+    --color-line: #ddd5c5;
+    --color-line-strong: #bfb5a1;
+    --color-brand: #3f6b4f;
+    --color-brand-deep: #345a42;
+    --color-brand-hover: #345a42;
+    --color-brand-soft: #dfeadf;
+    --color-on-brand: #ffffff;
+    --color-iris: #b4531f;
+    --color-night: #22201c;
+    --color-night-deep: #151310;
+    --color-night-raised: #2d2a25;
+    --color-night-line: #443f37;
+    --color-on-night: #f3efe6;
+    --color-on-night-soft: #c4bcad;
+    --color-gold: #e2a63b;
+    --color-gold-deep: #f08a4b;
+    --color-heat-0: #e4ddcf;
+    --color-heat-1: #c3d6c4;
+    --color-heat-2: #8fb698;
+    --color-heat-3: #5c8a6b;
+    --color-heat-4: #345a42;
+    --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 14px;
+    --radius-sheet: 18px;
+    --radius-input: 10px;
+  }
+
+  [data-mode='dark'][data-world='agents'] {
+    --color-paper: #141311;
+    --color-surface: #1d1b18;
+    --color-sunken: #282520;
+    --color-ink: #efeae0;
+    --color-ink-soft: #c2baac;
+    --color-ink-faint: #9c9486;
+    --color-on-ink: #141311;
+    --color-line: #332f29;
+    --color-line-strong: #565045;
+    --color-brand: #8fc29f;
+    --color-brand-deep: #a5d1b3;
+    --color-brand-hover: #a5d1b3;
+    --color-brand-soft: #22332a;
+    --color-on-brand: #0e1711;
+    --color-iris: #f08a4b;
+    --color-night: #22201c;
+    --color-night-deep: #0e0d0c;
+    --color-night-raised: #2d2a25;
+    --color-night-line: #443f37;
+    --color-on-night: #f3efe6;
+    --color-on-night-soft: #c4bcad;
+    --color-gold: #e2a63b;
+    --color-gold-deep: #f08a4b;
+    --color-heat-0: #282520;
+    --color-heat-1: #2f4a39;
+    --color-heat-2: #46705a;
+    --color-heat-3: #6a9d7b;
+    --color-heat-4: #8fc29f;
+    --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    --font-poster: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    --radius-card: 14px;
+    --radius-sheet: 18px;
+    --radius-input: 10px;
+  }
+
   [data-world='spotlight'] :is(h1, h2, h3) {
     font-weight: 400;
     letter-spacing: 0;
@@ -818,6 +891,43 @@
     96px 96px,
     24px 24px,
     24px 24px;
+}
+
+/* A table that a phone shows as blocks: one per row, each cell under its
+   column name. `Prose stackTables` sets it. From 40rem up it is a table. */
+@media (width < 40rem) {
+  .stack-table :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .stack-table thead {
+    display: none;
+  }
+
+  .stack-table tr + tr {
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .stack-table td {
+    border-top: 0;
+    padding-block: 0.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stack-table td:first-child {
+    padding-top: 0.75rem;
+  }
+
+  .stack-table td:last-child {
+    padding-bottom: 0.75rem;
+  }
+
+  .stack-table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-ink-faint);
+    font-weight: 500;
+  }
 }
 
 /* While the mode switches, colours change at once. A transition on every
