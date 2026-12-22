@@ -251,9 +251,9 @@ A new Google Cloud exam course can use the metro engine. Give its content to `cr
 
 ## Explainer videos
 
-Each GCP station, each PCA station, each DE track, each Kubernetes port and each Spotlight act has one explainer video of one to three minutes. The station page, the track page, the port page and the act page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
+Each GCP station, each PCA station, each DE track, each Kubernetes port, each Spotlight act and each AI agents station has one explainer video of one to three minutes. The station page, the track page, the port page and the act page show it under the header. The component [`components/course/CourseVideo.tsx`](../../components/course/CourseVideo.tsx) is the player. It has captions, chapters, a speed button, full screen and quick checks.
 
-A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `gcp-architect`, `de`, `k8s` or `spotlight`.
+A video has three parts, and each part lives in a different place. `<course>` is `gcp`, `gcp-architect`, `de`, `k8s`, `spotlight` or `agents`.
 
 | Part                             | Where                                                  |
 | -------------------------------- | ------------------------------------------------------ |
@@ -265,7 +265,7 @@ A video has three parts, and each part lives in a different place. `<course>` is
 
 [`services/course-video.service.ts`](../../services/course-video.service.ts) signs a read URL for the MP4 file. When the file is not in the bucket, the page shows no player. The reasons are in [ADR-0013](../../docs/adr/0013-make-station-videos-with-simcraft-and-keep-them-in-the-bucket.md).
 
-Do not edit the files in `videos/` that `collect.py` writes: `gcp.ts`, `gcp-architect.ts`, `de.ts`, `k8s.ts` and `spotlight.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
+Do not edit the files in `videos/` that `collect.py` writes: `gcp.ts`, `gcp-architect.ts`, `de.ts`, `k8s.ts`, `spotlight.ts` and `agents.ts`. To change a video, change its script and build it again. The steps are in [`scripts/course-videos/README.md`](../../scripts/course-videos/README.md).
 
 ### Rules for a video
 

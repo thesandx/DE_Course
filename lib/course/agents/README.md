@@ -71,7 +71,7 @@ Every lesson has one diagram. The rules are in [`../gcp/README.md`](../gcp/READM
 
 ## Explainer videos
 
-This course has no explainer videos. To add them, follow [`../README.md`](../README.md#explainer-videos).
+Each station has one explainer video of about one minute. The station page shows it under the header. The scripts are in `scripts/course-videos/agents/<slug>.json`. A test fails if a station has no video. When you change the text of a station, check its script too. The rules are in [`../README.md`](../README.md#explainer-videos).
 
 ## What was run
 

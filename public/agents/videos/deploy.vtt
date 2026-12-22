@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.505
+Basil lives in your terminal, and runs as you.
+
+2
+00:00:03.525 --> 00:00:05.080
+Guests cannot reach him there.
+
+3
+00:00:05.100 --> 00:00:07.190
+And he can touch all that you can.
+
+4
+00:00:07.210 --> 00:00:11.590
+So give him a container, his own identity, and a locked door.
+
+5
+00:00:11.610 --> 00:00:13.628
+The dev page is for developers.
+
+6
+00:00:13.648 --> 00:00:15.425
+Leave it out of production.
+
+7
+00:00:15.445 --> 00:00:20.060
+A small main file serves the agents as an API on Cloud Run.
+
+8
+00:00:20.080 --> 00:00:24.120
+By default, each new instance forgets every conversation.
+
+9
+00:00:24.140 --> 00:00:28.645
+So keep sessions in a real database, or in Agent Runtime.
+
+10
+00:00:28.665 --> 00:00:31.055
+Now lock the doors, one by one.
+
+11
+00:00:31.075 --> 00:00:34.440
+Basil gets his own service account, with one role.
+
+12
+00:00:34.460 --> 00:00:37.900
+The key moves to Secret Manager, out of plain text.
+
+13
+00:00:37.920 --> 00:00:39.675
+The back office becomes private.
+
+14
+00:00:39.695 --> 00:00:41.635
+Only Basil may call it.
+
+15
+00:00:41.655 --> 00:00:45.535
+He shows a short-lived identity token at the door.
+
+16
+00:00:45.555 --> 00:00:47.645
+Quick recap of going live.
+
+17
+00:00:47.665 --> 00:00:48.782
+Own your container.
+
+18
+00:00:48.802 --> 00:00:50.320
+Store sessions outside.
+
+19
+00:00:50.340 --> 00:00:51.283
+Give one role.
+
+20
+00:00:51.303 --> 00:00:53.280
+Keep services private.
+
+21
+00:00:53.300 --> 00:00:56.400
+Now start the first lesson below.

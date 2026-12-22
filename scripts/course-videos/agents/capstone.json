@@ -1,0 +1,153 @@
+{
+  "station": "capstone",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "It is Friday night, and the kitchen is full.",
+          "device": "big",
+          "text": "Friday night, a full house"
+        },
+        {
+          "say": "The owner writes: Basil says that the menu is unavailable.",
+          "device": "card",
+          "label": "A message",
+          "head": "The menu is unavailable",
+          "headmark": "unavailable",
+          "headmark_at": "unavailable"
+        },
+        {
+          "say": "Find it, fix it, prove it, and ship it.",
+          "device": "list",
+          "label": "Station 12 · Friday rush",
+          "items": ["Find it", "Fix it", "Prove it", "Ship it"],
+          "items_at": ["Find", "fix", "prove", "ship"]
+        }
+      ]
+    },
+    {
+      "title": "Find the layer",
+      "check": {
+        "prompt": "A refund call times out. What should the agent do?",
+        "options": [
+          "Tell the guest, and let a person check",
+          "Retry it five times",
+          "Refund with another tool"
+        ],
+        "answer": 0,
+        "why": "The first call may have worked. A second one can pay the guest twice."
+      },
+      "beats": [
+        {
+          "say": "Do not guess. Read the lines.",
+          "device": "big",
+          "text": "Do not guess, read the lines"
+        },
+        {
+          "say": "The menu tool fails twice, then the turn takes twenty-six seconds.",
+          "device": "card",
+          "label": "The lines say",
+          "head": "Two failures, 26 seconds",
+          "headmark": "26 seconds",
+          "headmark_at": "seconds"
+        },
+        {
+          "say": "So the back office is slow, and the timeout is too short for it.",
+          "device": "card",
+          "label": "The cause",
+          "head": "The timeout is too short",
+          "headmark": "too short",
+          "headmark_at": "short"
+        },
+        {
+          "say": "If half the calls fail at random, retry with a growing wait.",
+          "device": "card",
+          "label": "A flaky backend",
+          "head": "Retry, and wait longer",
+          "headmark": "Retry",
+          "headmark_at": "retry"
+        },
+        {
+          "say": "Retry only reads. A refund that runs twice pays twice.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Never retry a refund",
+          "mark": "Never",
+          "mark_at": "twice"
+        }
+      ]
+    },
+    {
+      "title": "Cost, then ship",
+      "beats": [
+        {
+          "say": "Next: what does one conversation cost?",
+          "device": "big",
+          "text": "What does one chat cost?"
+        },
+        {
+          "say": "Count input tokens, and output tokens. Thinking counts as output.",
+          "device": "card",
+          "label": "The bill",
+          "head": "Thinking is billed as output",
+          "headmark": "Thinking",
+          "headmark_at": "Thinking"
+        },
+        {
+          "say": "One refusal that thinks a lot costs more than a refund with three tools.",
+          "device": "card",
+          "label": "A surprise",
+          "head": "A refusal costs more",
+          "headmark": "costs more",
+          "headmark_at": "costs"
+        },
+        {
+          "say": "So lower the thinking level where the job is simple.",
+          "device": "card",
+          "label": "The fix",
+          "head": "Less thinking on simple jobs",
+          "headmark": "Less thinking",
+          "headmark_at": "lower"
+        },
+        {
+          "say": "Then run the tasting menu again, and ship through the pipeline.",
+          "device": "card",
+          "label": "Prove it",
+          "head": "Run the evals, then ship",
+          "headmark": "evals",
+          "headmark_at": "tasting"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the last service.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Read the lines. Fix the right layer. Never retry a payment. Know your cost.",
+          "device": "list",
+          "label": "Station 12",
+          "items": [
+            "Read the lines",
+            "Fix the right layer",
+            "Never retry a payment",
+            "Know your cost"
+          ],
+          "items_at": ["Read", "layer", "payment", "cost"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

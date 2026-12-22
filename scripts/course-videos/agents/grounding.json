@@ -1,0 +1,137 @@
+{
+  "station": "grounding",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "The cancellation fee changed last month.",
+          "device": "big",
+          "text": "The fee changed last month"
+        },
+        {
+          "say": "Basil quotes an old one, from memory. The guest complains.",
+          "device": "card",
+          "label": "The result",
+          "head": "A confident wrong answer",
+          "headmark": "wrong",
+          "headmark_at": "old"
+        },
+        {
+          "say": "Grounding means: answer from documents, not from memory.",
+          "device": "card",
+          "label": "Station 3 · Grounding",
+          "head": "Documents, not memory",
+          "headmark": "Documents",
+          "headmark_at": "documents"
+        }
+      ]
+    },
+    {
+      "title": "Retrieve, then answer",
+      "check": {
+        "prompt": "The search finds no match. What should Basil say?",
+        "options": ["That he does not know", "His best guess", "The oldest policy"],
+        "answer": 0,
+        "why": "A guess can be wrong with full confidence. An honest answer sends the guest to a person."
+      },
+      "beats": [
+        {
+          "say": "First find the passage. Then answer from it.",
+          "device": "big",
+          "text": "Find it, then answer from it"
+        },
+        {
+          "say": "A search tool brings back only the passages that fit the question.",
+          "device": "card",
+          "label": "Retrieve",
+          "head": "Only the passages that fit",
+          "headmark": "passages",
+          "headmark_at": "passages"
+        },
+        {
+          "say": "Rule one. Answer only from the passages, and name the source.",
+          "device": "card",
+          "label": "Rule one",
+          "head": "Only the passages, with a source",
+          "headmark": "source",
+          "headmark_at": "source"
+        },
+        {
+          "say": "Rule two. No match means: I don't know.",
+          "device": "card",
+          "label": "Rule two",
+          "head": "No match means I don't know",
+          "headmark": "No match",
+          "headmark_at": "match"
+        },
+        {
+          "say": "Without rule two, the model fills the gap by guessing.",
+          "device": "card",
+          "label": "The trap",
+          "text": "The model fills the gap",
+          "mark": "fills",
+          "mark_at": "fills"
+        }
+      ]
+    },
+    {
+      "title": "When you have many files",
+      "beats": [
+        {
+          "say": "Now you have four hundred PDF files.",
+          "device": "big",
+          "text": "Now it is 400 PDF files"
+        },
+        {
+          "say": "Agent Search stores, ranks and cites them for you.",
+          "device": "card",
+          "label": "Agent Search",
+          "head": "Ranking and citations, managed",
+          "headmark": "citations",
+          "headmark_at": "cites"
+        },
+        {
+          "say": "It runs inside the Gemini call, so it needs a Gemini model.",
+          "device": "card",
+          "label": "Know this",
+          "head": "It needs a Gemini model",
+          "headmark": "Gemini",
+          "headmark_at": "Gemini"
+        },
+        {
+          "say": "Give it to a small librarian agent, and let Basil ask the librarian.",
+          "device": "card",
+          "label": "The pattern",
+          "head": "A librarian agent that searches",
+          "headmark": "librarian",
+          "headmark_at": "librarian"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of grounding.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Search first. Answer from the source. Say so when nothing matches.",
+          "device": "list",
+          "label": "Station 3",
+          "items": ["Search first", "Answer from the source", "Admit when nothing matches"],
+          "items_at": ["Search", "source", "nothing"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

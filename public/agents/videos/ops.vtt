@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:01.570
+Basil is live.
+
+2
+00:00:01.590 --> 00:00:03.780
+The owner has three questions.
+
+3
+00:00:03.800 --> 00:00:05.105
+How long do guests wait?
+
+4
+00:00:05.125 --> 00:00:06.605
+How often do tools fail?
+
+5
+00:00:06.625 --> 00:00:08.290
+What does a chat cost?
+
+6
+00:00:08.310 --> 00:00:11.615
+You cannot answer from request logs alone.
+
+7
+00:00:11.635 --> 00:00:16.025
+A plugin writes one line for each tool result, and one for each turn.
+
+8
+00:00:16.045 --> 00:00:19.610
+The turn line has the time, the tokens, and the session.
+
+9
+00:00:19.630 --> 00:00:23.370
+Cloud Logging turns those lines into metrics and alerts.
+
+10
+00:00:23.390 --> 00:00:24.832
+Logs say that it is slow.
+
+11
+00:00:24.852 --> 00:00:26.755
+A trace says which step.
+
+12
+00:00:26.775 --> 00:00:28.592
+Never log what the guest wrote.
+
+13
+00:00:28.612 --> 00:00:31.205
+Numbers and ids are enough.
+
+14
+00:00:31.225 --> 00:00:33.715
+Now stop deploying from your laptop.
+
+15
+00:00:33.735 --> 00:00:36.390
+The usual shortcut is a key file in GitHub.
+
+16
+00:00:36.410 --> 00:00:38.200
+It never expires.
+
+17
+00:00:38.220 --> 00:00:43.760
+Instead, GitHub shows a short-lived token, and Google trusts only your repository.
+
+18
+00:00:43.780 --> 00:00:45.810
+Tests run on every pull request.
+
+19
+00:00:45.830 --> 00:00:48.535
+Deploys run after the merge.
+
+20
+00:00:48.555 --> 00:00:50.720
+Quick recap of operations.
+
+21
+00:00:50.740 --> 00:00:52.182
+Log one line per turn.
+
+22
+00:00:52.202 --> 00:00:53.295
+Keep messages out.
+
+23
+00:00:53.315 --> 00:00:55.380
+Deploy with no stored key.
+
+24
+00:00:55.400 --> 00:00:58.500
+Now start the first lesson below.

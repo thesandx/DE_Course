@@ -1,3 +1,4 @@
+import { VIDEO_TIMINGS as AGENTS_TIMINGS } from '@/lib/course/videos/agents';
 import { VIDEO_TIMINGS as DE_TIMINGS } from '@/lib/course/videos/de';
 import { VIDEO_TIMINGS as GCP_TIMINGS } from '@/lib/course/videos/gcp';
 import { VIDEO_TIMINGS as PCA_TIMINGS } from '@/lib/course/videos/gcp-architect';
@@ -6,10 +7,10 @@ import { VIDEO_TIMINGS as SPOTLIGHT_TIMINGS } from '@/lib/course/videos/spotligh
 import type { CourseVideo, VideoCourse } from '@/types/video';
 
 /**
- * The explainer videos: one per GCP and Cloud Architect station, one per DE
- * track, one per Kubernetes port and one per Spotlight act.
+ * The explainer videos: one per GCP, Cloud Architect and AI agents station, one
+ * per DE track, one per Kubernetes port and one per Spotlight act.
  *
- * `gcp.ts`, `gcp-architect.ts`, `de.ts`, `k8s.ts` and `spotlight.ts` are written by
+ * `gcp.ts`, `gcp-architect.ts`, `de.ts`, `k8s.ts`, `spotlight.ts` and `agents.ts` are written by
  * `scripts/course-videos/collect.py`. Do not edit them by hand: change the script of the video and build it again.
  * The rules are in `lib/course/README.md` > Explainer videos.
  */
@@ -21,6 +22,7 @@ export const COURSE_VIDEOS: Readonly<Record<VideoCourse, Readonly<Record<string,
   k8s: K8S_TIMINGS,
   spotlight: SPOTLIGHT_TIMINGS,
   'gcp-architect': PCA_TIMINGS,
+  agents: AGENTS_TIMINGS,
 };
 
 /** The video of a station or a track, if it has one. */

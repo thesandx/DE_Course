@@ -1,0 +1,136 @@
+{
+  "station": "human-in-the-loop",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "A guest says: the order was late, what can you do?",
+          "device": "big",
+          "text": "The order was late"
+        },
+        {
+          "say": "Basil refunds thirty pounds. Nobody asked him to.",
+          "device": "card",
+          "label": "Basil",
+          "head": "He refunds without asking",
+          "headmark": "without asking",
+          "headmark_at": "Nobody"
+        },
+        {
+          "say": "You need three layers: a yes, a limit, and a plan for failure.",
+          "device": "list",
+          "label": "Station 5 · Human in the loop",
+          "items": ["A yes", "A limit", "A plan for failure"],
+          "items_at": ["yes", "limit", "plan"]
+        }
+      ]
+    },
+    {
+      "title": "Ask, then limit",
+      "check": {
+        "prompt": "A guest talks the model into a forty pound refund. What stops it?",
+        "options": ["The guard, in code", "A longer instruction", "A kinder prompt"],
+        "answer": 0,
+        "why": "The guard runs before the tool on every call, whatever the model decided."
+      },
+      "beats": [
+        {
+          "say": "First, the tool asks for confirmation, and it stops.",
+          "device": "card",
+          "label": "Confirmation",
+          "head": "The tool asks, and stops",
+          "headmark": "stops",
+          "headmark_at": "stops"
+        },
+        {
+          "say": "It runs only after the guest presses yes. The model cannot fake that.",
+          "device": "card",
+          "label": "The yes",
+          "head": "The yes comes from the guest",
+          "headmark": "guest",
+          "headmark_at": "guest"
+        },
+        {
+          "say": "Second, a limit that nobody can talk around.",
+          "device": "big",
+          "text": "A limit in code, not in words"
+        },
+        {
+          "say": "An instruction is a request. A guard is code that runs before the tool.",
+          "device": "card",
+          "label": "The guard",
+          "head": "Code runs before the tool",
+          "headmark": "before",
+          "headmark_at": "before"
+        },
+        {
+          "say": "If a refund is over twenty-five pounds, the guard skips the tool.",
+          "device": "card",
+          "label": "The rule",
+          "head": "Over £25: skip the tool",
+          "headmark": "skip",
+          "headmark_at": "skips"
+        }
+      ]
+    },
+    {
+      "title": "When things fail",
+      "beats": [
+        {
+          "say": "Now it is Saturday night, and everything is slow.",
+          "device": "big",
+          "text": "Saturday night, all slow"
+        },
+        {
+          "say": "Give every call a timeout, so the guest never waits forever.",
+          "device": "card",
+          "label": "Slow backend",
+          "head": "A timeout on every call",
+          "headmark": "timeout",
+          "headmark_at": "timeout"
+        },
+        {
+          "say": "Turn a crash into a status, so the guest gets an apology.",
+          "device": "card",
+          "label": "A bug",
+          "head": "A crash becomes a status",
+          "headmark": "status",
+          "headmark_at": "status"
+        },
+        {
+          "say": "When the model is busy, wait a little longer before each retry.",
+          "device": "card",
+          "label": "Busy model",
+          "head": "Back off, then retry",
+          "headmark": "Back off",
+          "headmark_at": "wait"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of control.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Ask before acting. Put limits in code. Plan for every failure.",
+          "device": "list",
+          "label": "Station 5",
+          "items": ["Ask before acting", "Limits in code", "Plan for failure"],
+          "items_at": ["Ask", "limits", "failure"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

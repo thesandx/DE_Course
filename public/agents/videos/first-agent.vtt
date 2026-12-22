@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.780
+You paste the rules into a chat window, and it works.
+
+2
+00:00:03.800 --> 00:00:07.615
+Then a guest asks about tax, or the bot gets the year wrong.
+
+3
+00:00:07.635 --> 00:00:09.540
+So today you build a real agent.
+
+4
+00:00:09.560 --> 00:00:11.915
+His name is Basil.
+
+5
+00:00:11.935 --> 00:00:15.325
+An agent is a model, an instruction, and a loop.
+
+6
+00:00:15.345 --> 00:00:17.037
+The model asks for a step.
+
+7
+00:00:17.057 --> 00:00:20.160
+ADK runs it, and gives the result back.
+
+8
+00:00:20.180 --> 00:00:23.120
+This repeats until the model has an answer.
+
+9
+00:00:23.140 --> 00:00:27.080
+A runner starts the loop, and sends you every step as an event.
+
+10
+00:00:27.100 --> 00:00:31.480
+A session is one conversation: its events and its state.
+
+11
+00:00:31.500 --> 00:00:34.115
+Write the instruction like a station card.
+
+12
+00:00:34.135 --> 00:00:38.700
+Who you are, today's date, your job, the hard rules, and what to do when unsure.
+
+13
+00:00:38.720 --> 00:00:40.225
+The model has no clock.
+
+14
+00:00:40.245 --> 00:00:43.325
+Without a date, this Friday is a guess.
+
+15
+00:00:43.345 --> 00:00:45.660
+Quick recap of your first agent.
+
+16
+00:00:45.680 --> 00:00:46.922
+A model in a loop.
+
+17
+00:00:46.942 --> 00:00:48.560
+A runner that shows events.
+
+18
+00:00:48.580 --> 00:00:51.145
+An instruction with a date and rules.
+
+19
+00:00:51.165 --> 00:00:54.265
+Now start the first lesson below.

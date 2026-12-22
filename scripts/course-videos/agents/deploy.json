@@ -1,0 +1,143 @@
+{
+  "station": "deploy",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Basil lives in your terminal, and runs as you.",
+          "device": "big",
+          "text": "Basil runs as you"
+        },
+        {
+          "say": "Guests cannot reach him there. And he can touch all that you can.",
+          "device": "card",
+          "label": "Two problems",
+          "head": "No guests, too much power",
+          "headmark": "too much",
+          "headmark_at": "all"
+        },
+        {
+          "say": "So give him a container, his own identity, and a locked door.",
+          "device": "list",
+          "label": "Station 9 · Open the doors",
+          "items": ["A container", "His own identity", "A locked door"],
+          "items_at": ["container", "identity", "locked"]
+        }
+      ]
+    },
+    {
+      "title": "One container",
+      "check": {
+        "prompt": "After a deploy, guests lose their chats. Why?",
+        "options": [
+          "The sessions were in the instance's memory",
+          "The model changed",
+          "The image was too large"
+        ],
+        "answer": 0,
+        "why": "A new instance starts empty. A shared session store survives the deploy."
+      },
+      "beats": [
+        {
+          "say": "The dev page is for developers. Leave it out of production.",
+          "device": "card",
+          "label": "Dev UI",
+          "head": "No dev page in production",
+          "headmark": "No",
+          "headmark_at": "Leave"
+        },
+        {
+          "say": "A small main file serves the agents as an API on Cloud Run.",
+          "device": "card",
+          "label": "main.py",
+          "head": "Your agents as an API",
+          "headmark": "API",
+          "headmark_at": "API"
+        },
+        {
+          "say": "By default, each new instance forgets every conversation.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Each instance forgets",
+          "mark": "forgets",
+          "mark_at": "forgets"
+        },
+        {
+          "say": "So keep sessions in a real database, or in Agent Runtime.",
+          "device": "card",
+          "label": "The fix",
+          "head": "Sessions in a shared store",
+          "headmark": "shared store",
+          "headmark_at": "database"
+        }
+      ]
+    },
+    {
+      "title": "Least privilege",
+      "beats": [
+        {
+          "say": "Now lock the doors, one by one.",
+          "device": "big",
+          "text": "Now lock the doors"
+        },
+        {
+          "say": "Basil gets his own service account, with one role.",
+          "device": "card",
+          "label": "Identity",
+          "head": "One account, one role",
+          "headmark": "one role",
+          "headmark_at": "one"
+        },
+        {
+          "say": "The key moves to Secret Manager, out of plain text.",
+          "device": "card",
+          "label": "Secrets",
+          "head": "The key in Secret Manager",
+          "headmark": "Secret Manager",
+          "headmark_at": "Secret"
+        },
+        {
+          "say": "The back office becomes private. Only Basil may call it.",
+          "device": "card",
+          "label": "Private service",
+          "head": "Only Basil may call it",
+          "headmark": "Only",
+          "headmark_at": "Only"
+        },
+        {
+          "say": "He shows a short-lived identity token at the door.",
+          "device": "card",
+          "label": "ID token",
+          "head": "A token opens the door",
+          "headmark": "token",
+          "headmark_at": "token"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of going live.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Own your container. Store sessions outside. Give one role. Keep services private.",
+          "device": "list",
+          "label": "Station 9",
+          "items": ["Own your container", "Sessions outside", "One role", "Private services"],
+          "items_at": ["container", "outside", "role", "private"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

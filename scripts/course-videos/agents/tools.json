@@ -1,0 +1,138 @@
+{
+  "station": "tools",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "A guest asks if the crab toast has eggs.",
+          "device": "big",
+          "text": "Does the crab toast have eggs?"
+        },
+        {
+          "say": "Basil has no menu. He can only offer a phone number.",
+          "device": "card",
+          "label": "The gap",
+          "head": "Basil cannot look anything up",
+          "headmark": "cannot",
+          "headmark_at": "no"
+        },
+        {
+          "say": "Tools give him hands. A tool is a Python function.",
+          "device": "card",
+          "label": "Station 2 · Tools",
+          "head": "A tool is a Python function",
+          "headmark": "function",
+          "headmark_at": "function"
+        }
+      ]
+    },
+    {
+      "title": "The docstring is the API",
+      "check": {
+        "prompt": "Basil sends the date as next Thursday. Where do you fix it?",
+        "options": ["In the docstring, with the date format", "In the web page", "In the database"],
+        "answer": 0,
+        "why": "The docstring tells the model the format of each argument."
+      },
+      "beats": [
+        {
+          "say": "The model never sees your code. It sees only a description of it.",
+          "device": "card",
+          "label": "What the model sees",
+          "head": "Not the code, a description",
+          "headmark": "description",
+          "headmark_at": "description"
+        },
+        {
+          "say": "That is the name, the type hints, and the docstring.",
+          "device": "list",
+          "label": "The description",
+          "items": ["The name", "The type hints", "The docstring"],
+          "items_at": ["name", "type", "docstring"]
+        },
+        {
+          "say": "So say when to use the tool, and the format of each argument.",
+          "device": "card",
+          "label": "Write",
+          "head": "When to use it, and the format",
+          "headmark": "format",
+          "headmark_at": "format"
+        },
+        {
+          "say": "A tool with a vague name is never called, or called with a bad date.",
+          "device": "card",
+          "label": "The trap",
+          "text": "A vague tool is never called",
+          "mark": "vague",
+          "mark_at": "vague"
+        }
+      ]
+    },
+    {
+      "title": "Fail well, and remember",
+      "beats": [
+        {
+          "say": "Now, the back office goes down.",
+          "device": "big",
+          "text": "The back office goes down"
+        },
+        {
+          "say": "Do not let the tool crash. Return a status that the model can use.",
+          "device": "card",
+          "label": "Return a status",
+          "head": "A status, not a crash",
+          "headmark": "status",
+          "headmark_at": "status"
+        },
+        {
+          "say": "Okay, not found, unavailable, or error.",
+          "device": "list",
+          "label": "Status",
+          "items": ["ok", "not found", "unavailable", "error"],
+          "items_at": ["Okay", "found", "unavailable", "error"]
+        },
+        {
+          "say": "A tool can also write to state, so the next turn remembers the booking.",
+          "device": "card",
+          "label": "Tool context",
+          "head": "Write to state, and remember",
+          "headmark": "remember",
+          "headmark_at": "remembers"
+        },
+        {
+          "say": "Write before the return. Code after it never runs.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Write before the return",
+          "mark": "before",
+          "mark_at": "before"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of tools.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Clear docstrings. A status for every result. State for what matters later.",
+          "device": "list",
+          "label": "Station 2",
+          "items": ["Clear docstrings", "Always a status", "State for later"],
+          "items_at": ["docstrings", "status", "State"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:04.505
+Priya told Basil about her sesame allergy on Tuesday.
+
+2
+00:00:04.525 --> 00:00:08.065
+On Friday she opens a new chat, and he has forgotten.
+
+3
+00:00:08.085 --> 00:00:13.515
+Basil needs three kinds of memory: state, sessions, and long-term memory.
+
+4
+00:00:13.535 --> 00:00:16.525
+State is a small notebook of keys and values.
+
+5
+00:00:16.545 --> 00:00:18.800
+The key's prefix decides who can read it:
+
+6
+00:00:18.820 --> 00:00:22.460
+this session, this user, the whole app, or one turn.
+
+7
+00:00:22.480 --> 00:00:26.885
+So her name goes under user, and tonight's specials go under app.
+
+8
+00:00:26.905 --> 00:00:29.148
+By default, sessions live in memory.
+
+9
+00:00:29.168 --> 00:00:31.020
+A restart wipes them.
+
+10
+00:00:31.040 --> 00:00:33.220
+One setting moves them to a database.
+
+11
+00:00:33.240 --> 00:00:35.630
+The agent code stays the same.
+
+12
+00:00:35.650 --> 00:00:37.793
+SQLite on Cloud Run is a trap.
+
+13
+00:00:37.813 --> 00:00:40.140
+Each instance has its own disk.
+
+14
+00:00:40.160 --> 00:00:44.325
+Last, a memory service searches old chats and adds what fits.
+
+15
+00:00:44.345 --> 00:00:48.100
+That is how the allergy comes back three weeks later.
+
+16
+00:00:48.120 --> 00:00:50.010
+Quick recap of memory.
+
+17
+00:00:50.030 --> 00:00:51.385
+Pick the right prefix.
+
+18
+00:00:51.405 --> 00:00:53.085
+Keep sessions in a database.
+
+19
+00:00:53.105 --> 00:00:55.395
+Search memory for old facts.
+
+20
+00:00:55.415 --> 00:00:58.515
+Now start the first lesson below.

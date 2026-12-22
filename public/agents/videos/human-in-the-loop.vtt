@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.605
+A guest says: the order was late, what can you do?
+
+2
+00:00:03.625 --> 00:00:05.392
+Basil refunds thirty pounds.
+
+3
+00:00:05.412 --> 00:00:07.240
+Nobody asked him to.
+
+4
+00:00:07.260 --> 00:00:11.840
+You need three layers: a yes, a limit, and a plan for failure.
+
+5
+00:00:11.860 --> 00:00:15.275
+First, the tool asks for confirmation, and it stops.
+
+6
+00:00:15.295 --> 00:00:17.800
+It runs only after the guest presses yes.
+
+7
+00:00:17.820 --> 00:00:19.935
+The model cannot fake that.
+
+8
+00:00:19.955 --> 00:00:22.970
+Second, a limit that nobody can talk around.
+
+9
+00:00:22.990 --> 00:00:24.957
+An instruction is a request.
+
+10
+00:00:24.977 --> 00:00:27.905
+A guard is code that runs before the tool.
+
+11
+00:00:27.925 --> 00:00:32.605
+If a refund is over twenty-five pounds, the guard skips the tool.
+
+12
+00:00:32.625 --> 00:00:35.715
+Now it is Saturday night, and everything is slow.
+
+13
+00:00:35.735 --> 00:00:39.425
+Give every call a timeout, so the guest never waits forever.
+
+14
+00:00:39.445 --> 00:00:43.260
+Turn a crash into a status, so the guest gets an apology.
+
+15
+00:00:43.280 --> 00:00:47.860
+When the model is busy, wait a little longer before each retry.
+
+16
+00:00:47.880 --> 00:00:49.895
+Quick recap of control.
+
+17
+00:00:49.915 --> 00:00:51.095
+Ask before acting.
+
+18
+00:00:51.115 --> 00:00:52.358
+Put limits in code.
+
+19
+00:00:52.378 --> 00:00:54.380
+Plan for every failure.
+
+20
+00:00:54.400 --> 00:00:57.500
+Now start the first lesson below.

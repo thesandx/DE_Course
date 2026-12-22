@@ -1,0 +1,130 @@
+{
+  "station": "first-agent",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "You paste the rules into a chat window, and it works.",
+          "device": "big",
+          "text": "Rules in a chat window"
+        },
+        {
+          "say": "Then a guest asks about tax, or the bot gets the year wrong.",
+          "device": "card",
+          "label": "Then",
+          "head": "Tax questions and wrong dates",
+          "headmark": "wrong dates",
+          "headmark_at": "wrong"
+        },
+        {
+          "say": "So today you build a real agent. His name is Basil.",
+          "device": "card",
+          "label": "Station 1 · First service",
+          "head": "Basil, the host agent",
+          "headmark": "host agent",
+          "headmark_at": "Basil"
+        }
+      ]
+    },
+    {
+      "title": "What an agent is",
+      "check": {
+        "prompt": "Who runs the tool that the model asks for?",
+        "options": ["ADK, in your process", "The model itself", "The guest's browser"],
+        "answer": 0,
+        "why": "The model only asks. ADK runs the code and sends the result back."
+      },
+      "beats": [
+        {
+          "say": "An agent is a model, an instruction, and a loop.",
+          "device": "list",
+          "label": "An agent",
+          "items": ["A model", "An instruction", "A loop"],
+          "items_at": ["model", "instruction", "loop"]
+        },
+        {
+          "say": "The model asks for a step. ADK runs it, and gives the result back.",
+          "device": "card",
+          "label": "The loop",
+          "head": "Ask, run, give back",
+          "headmark": "run",
+          "headmark_at": "runs"
+        },
+        {
+          "say": "This repeats until the model has an answer.",
+          "device": "card",
+          "label": "The end",
+          "head": "Repeat until there is an answer",
+          "headmark": "answer",
+          "headmark_at": "answer"
+        },
+        {
+          "say": "A runner starts the loop, and sends you every step as an event.",
+          "device": "card",
+          "label": "Runner",
+          "head": "Every step is an event",
+          "headmark": "event",
+          "headmark_at": "event"
+        },
+        {
+          "say": "A session is one conversation: its events and its state.",
+          "device": "card",
+          "label": "Session",
+          "head": "One conversation, with state",
+          "headmark": "One conversation",
+          "headmark_at": "one"
+        }
+      ]
+    },
+    {
+      "title": "A strong instruction",
+      "beats": [
+        {
+          "say": "Write the instruction like a station card.",
+          "device": "big",
+          "text": "Write it like a station card"
+        },
+        {
+          "say": "Who you are, today's date, your job, the hard rules, and what to do when unsure.",
+          "device": "list",
+          "label": "The card",
+          "items": ["Who you are", "Today's date", "Your job", "Hard rules", "When unsure"],
+          "items_at": ["Who", "date", "job", "rules", "unsure"]
+        },
+        {
+          "say": "The model has no clock. Without a date, this Friday is a guess.",
+          "device": "card",
+          "label": "The trap",
+          "text": "The model has no clock",
+          "mark": "no clock",
+          "mark_at": "clock"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of your first agent.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "A model in a loop. A runner that shows events. An instruction with a date and rules.",
+          "device": "list",
+          "label": "Station 1",
+          "items": ["A model in a loop", "A runner with events", "A date and hard rules"],
+          "items_at": ["loop", "events", "date"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

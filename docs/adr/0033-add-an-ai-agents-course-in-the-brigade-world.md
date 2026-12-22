@@ -5,6 +5,8 @@
 - **Deciders:** repository owner
 - **Extends:** [ADR-0008](./0008-host-several-courses-with-one-learner-document.md) and [ADR-0029](./0029-give-each-course-its-own-world.md).
 
+> **Note, 2026-12-22.** Each station now has one explainer video, built and hosted as [ADR-0013](./0013-make-station-videos-with-simcraft-and-keep-them-in-the-bucket.md) describes. Its course folder is `agents`.
+
 ## Context
 
 The owner built "Brigade", a single-page course on AI agents with the Google Agent Development Kit (ADK). A single page keeps progress in one browser. It has no account, no shared notes, no search and no Pip. The owner asked for the course on this platform.

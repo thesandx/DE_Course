@@ -1,12 +1,13 @@
 /**
  * The explainer videos of the courses. The GCP and Cloud Architect courses
  * have one video per station, the DE course has one per track, the
- * Kubernetes course has one per port, and Spotlight has one per act. The rules are in
+ * Kubernetes course has one per port, Spotlight has one per act, and the AI
+ * agents course has one per station. The rules are in
  * `lib/course/README.md` > Explainer videos.
  */
 
 /** The courses that have explainer videos. Also the folder name in the bucket and in `public/`. */
-export type VideoCourse = 'gcp' | 'de' | 'k8s' | 'spotlight' | 'gcp-architect';
+export type VideoCourse = 'gcp' | 'de' | 'k8s' | 'spotlight' | 'gcp-architect' | 'agents';
 
 /** A chapter of a video. The player lists the chapters and jumps to one on a tap. */
 export interface VideoChapter {
@@ -43,7 +44,7 @@ export interface VideoCheck {
  * `scripts/course-videos/` builds the file and this data from one script.
  */
 export interface CourseVideo {
-  /** The station slug (GCP) or the track slug (DE). */
+  /** The slug of the station, track, port or act. */
   slug: string;
   /** Seconds. */
   duration: number;
