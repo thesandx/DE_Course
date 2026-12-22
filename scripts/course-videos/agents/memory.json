@@ -1,0 +1,135 @@
+{
+  "station": "memory",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Priya told Basil about her sesame allergy on Tuesday.",
+          "device": "big",
+          "text": "Priya has a sesame allergy"
+        },
+        {
+          "say": "On Friday she opens a new chat, and he has forgotten.",
+          "device": "card",
+          "label": "Friday",
+          "head": "A new chat, and it is forgotten",
+          "headmark": "forgotten",
+          "headmark_at": "forgotten"
+        },
+        {
+          "say": "Basil needs three kinds of memory: state, sessions, and long-term memory.",
+          "device": "list",
+          "label": "Station 4 · Memory",
+          "items": ["State", "Sessions", "Long-term memory"],
+          "items_at": ["state", "sessions", "long-term"]
+        }
+      ]
+    },
+    {
+      "title": "State and its scopes",
+      "check": {
+        "prompt": "Tonight's specials must show for every guest. Which prefix?",
+        "options": ["app:", "user:", "temp:"],
+        "answer": 0,
+        "why": "The app prefix is shared by every session of every user."
+      },
+      "beats": [
+        {
+          "say": "State is a small notebook of keys and values.",
+          "device": "big",
+          "text": "State is a small notebook"
+        },
+        {
+          "say": "The key's prefix decides who can read it: this session, this user, the whole app, or one turn.",
+          "device": "list",
+          "label": "Prefix",
+          "items": [
+            "none: this session",
+            "user: this guest",
+            "app: every guest",
+            "temp: this turn"
+          ],
+          "items_at": ["session", "user", "app", "turn"]
+        },
+        {
+          "say": "So her name goes under user, and tonight's specials go under app.",
+          "device": "card",
+          "label": "Examples",
+          "head": "Name: user. Specials: app",
+          "headmark": "Specials",
+          "headmark_at": "specials"
+        }
+      ]
+    },
+    {
+      "title": "Sessions and long-term memory",
+      "beats": [
+        {
+          "say": "By default, sessions live in memory. A restart wipes them.",
+          "device": "card",
+          "label": "The default",
+          "head": "A restart wipes everything",
+          "headmark": "wipes",
+          "headmark_at": "wipes"
+        },
+        {
+          "say": "One setting moves them to a database. The agent code stays the same.",
+          "device": "card",
+          "label": "Session service",
+          "head": "Same code, real database",
+          "headmark": "database",
+          "headmark_at": "database"
+        },
+        {
+          "say": "SQLite on Cloud Run is a trap. Each instance has its own disk.",
+          "device": "card",
+          "label": "The trap",
+          "text": "SQLite on Cloud Run",
+          "mark": "SQLite",
+          "mark_at": "trap"
+        },
+        {
+          "say": "Last, a memory service searches old chats and adds what fits.",
+          "device": "card",
+          "label": "Long-term memory",
+          "head": "Search old chats, add what fits",
+          "headmark": "old chats",
+          "headmark_at": "old"
+        },
+        {
+          "say": "That is how the allergy comes back three weeks later.",
+          "device": "card",
+          "label": "The result",
+          "head": "The allergy comes back",
+          "headmark": "comes back",
+          "headmark_at": "comes"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of memory.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Pick the right prefix. Keep sessions in a database. Search memory for old facts.",
+          "device": "list",
+          "label": "Station 4",
+          "items": ["The right prefix", "Sessions in a database", "Memory for old facts"],
+          "items_at": ["prefix", "database", "memory"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

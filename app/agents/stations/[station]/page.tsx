@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { StationRail } from '@/components/agents/StationRail';
+import { CourseVideo } from '@/components/course/CourseVideo';
 import { InlineText } from '@/components/course/InlineText';
 import { ProgressRing } from '@/components/course/ProgressRing';
 import { AppShell } from '@/components/layout/AppShell';
@@ -22,7 +23,9 @@ import {
 import { LAB_ROOT } from '@/lib/course/agents/lab';
 import { hueStyle } from '@/lib/course/hue';
 import { stripInline } from '@/lib/course/markdown';
+import { courseVideo, videoCaptionsHref, videoPosterHref } from '@/lib/course/videos';
 import { cn } from '@/lib/utils';
+import { getCourseVideoUrl } from '@/services/course-video.service';
 import { requireAgentsLearner } from '@/services/learner.service';
 
 interface Props {
@@ -42,12 +45,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const dynamic = 'force-dynamic';
 
 /** One station: the day at work that frames it, then its lessons, mission and incident drill. */
-export default async function AgentsPortPage({ params }: Props) {
+export default async function AgentsStationPage({ params }: Props) {
   const { station: slug } = await params;
   const station = getStation(slug);
   if (station === undefined) notFound();
 
   const { progress, shell } = await requireAgentsLearner(`/agents/stations/${slug}`);
+  // The video is optional: with no file in the bucket the URL is null, and the
+  // page shows the station without a player.
+  const video = courseVideo('agents', slug);
+  const videoUrl = video === undefined ? null : await getCourseVideoUrl('agents', slug);
   const stats = stationProgress(station, progress.done);
   const next = station.lessons.find(
     (lesson) => progress.done[lessonId(station.slug, lesson.slug)] === undefined,
@@ -111,6 +118,16 @@ export default async function AgentsPortPage({ params }: Props) {
             </span>
           </ProgressRing>
         </header>
+
+        {video !== undefined && videoUrl !== null && (
+          <CourseVideo
+            video={video}
+            title="The station in one video"
+            src={videoUrl}
+            poster={videoPosterHref('agents', slug)}
+            captionsSrc={videoCaptionsHref('agents', slug)}
+          />
+        )}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <section aria-labelledby="route-heading" className="flex flex-col gap-3 lg:col-span-8">

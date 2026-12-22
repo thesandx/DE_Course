@@ -1,0 +1,137 @@
+{
+  "station": "setup",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "The agent works on a friend's Mac, and fails on yours.",
+          "device": "big",
+          "text": "Works there, fails here"
+        },
+        {
+          "say": "Nobody knows which version, or which login, it uses.",
+          "device": "card",
+          "label": "The cause",
+          "head": "Unknown version, unknown login",
+          "headmark": "Unknown",
+          "headmark_at": "Nobody"
+        },
+        {
+          "say": "Today you lay out your station: a workspace, a login, and a back office.",
+          "device": "list",
+          "label": "Station 0 · Mise en place",
+          "items": ["A workspace", "A login", "A back office"],
+          "items_at": ["workspace", "login", "back"]
+        }
+      ]
+    },
+    {
+      "title": "Workspace and login",
+      "check": {
+        "prompt": "Commands work in the terminal, but your Python agent has no credentials. What is missing?",
+        "options": ["Application Default Credentials", "gcloud auth login", "A new project"],
+        "answer": 0,
+        "why": "Python client libraries read Application Default Credentials, not the login of the gcloud command."
+      },
+      "beats": [
+        {
+          "say": "Use one folder in WSL, and a virtual environment with pinned packages.",
+          "device": "card",
+          "label": "Workspace",
+          "head": "One folder, pinned packages",
+          "headmark": "pinned",
+          "headmark_at": "pinned"
+        },
+        {
+          "say": "Now the login. Two of them look the same.",
+          "device": "big",
+          "text": "Two logins look the same"
+        },
+        {
+          "say": "gcloud auth login is for the commands that you type.",
+          "device": "card",
+          "label": "Login one",
+          "head": "gcloud auth login: your commands",
+          "headmark": "your commands",
+          "headmark_at": "commands"
+        },
+        {
+          "say": "Application Default Credentials are for your Python code.",
+          "device": "card",
+          "label": "Login two",
+          "head": "Default credentials: your code",
+          "headmark": "your code",
+          "headmark_at": "code"
+        },
+        {
+          "say": "Mix them up, and the terminal works, but the agent does not.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Terminal works, agent fails",
+          "mark": "agent fails",
+          "mark_at": "agent"
+        }
+      ]
+    },
+    {
+      "title": "A back office and a switch",
+      "beats": [
+        {
+          "say": "The Pass is a small API for the restaurant. The agent will call it.",
+          "device": "card",
+          "label": "The Pass",
+          "head": "A small API to practise on",
+          "headmark": "practise",
+          "headmark_at": "restaurant"
+        },
+        {
+          "say": "It can be slow, flaky or down, on purpose.",
+          "device": "list",
+          "label": "Chaos switch",
+          "items": ["Slow", "Flaky", "Down"],
+          "items_at": ["slow", "flaky", "down"]
+        },
+        {
+          "say": "Last, put the model choice in one function.",
+          "device": "card",
+          "label": "pick_model",
+          "head": "One place to choose the model",
+          "headmark": "One place",
+          "headmark_at": "one"
+        },
+        {
+          "say": "Then one setting switches between Vertex AI and OpenRouter.",
+          "device": "list",
+          "label": "One switch",
+          "items": ["Gemini on Vertex AI", "Any model on OpenRouter"],
+          "items_at": ["Vertex", "OpenRouter"]
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of your station.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Pin your packages. Know your two logins. Choose the model in one place.",
+          "device": "list",
+          "label": "Station 0",
+          "items": ["Pin your packages", "Know the two logins", "One model switch"],
+          "items_at": ["Pin", "logins", "model"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

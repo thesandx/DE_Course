@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:04.030
+The agent works on a friend's Mac, and fails on yours.
+
+2
+00:00:04.050 --> 00:00:07.640
+Nobody knows which version, or which login, it uses.
+
+3
+00:00:07.660 --> 00:00:12.890
+Today you lay out your station: a workspace, a login, and a back office.
+
+4
+00:00:12.910 --> 00:00:18.000
+Use one folder in WSL, and a virtual environment with pinned packages.
+
+5
+00:00:18.020 --> 00:00:18.988
+Now the login.
+
+6
+00:00:19.008 --> 00:00:20.785
+Two of them look the same.
+
+7
+00:00:20.805 --> 00:00:24.270
+gcloud auth login is for the commands that you type.
+
+8
+00:00:24.290 --> 00:00:28.230
+Application Default Credentials are for your Python code.
+
+9
+00:00:28.250 --> 00:00:32.480
+Mix them up, and the terminal works, but the agent does not.
+
+10
+00:00:32.500 --> 00:00:35.180
+The Pass is a small API for the restaurant.
+
+11
+00:00:35.200 --> 00:00:37.015
+The agent will call it.
+
+12
+00:00:37.035 --> 00:00:40.125
+It can be slow, flaky or down, on purpose.
+
+13
+00:00:40.145 --> 00:00:42.985
+Last, put the model choice in one function.
+
+14
+00:00:43.005 --> 00:00:47.660
+Then one setting switches between Vertex AI and OpenRouter.
+
+15
+00:00:47.680 --> 00:00:49.745
+Quick recap of your station.
+
+16
+00:00:49.765 --> 00:00:50.983
+Pin your packages.
+
+17
+00:00:51.003 --> 00:00:52.320
+Know your two logins.
+
+18
+00:00:52.340 --> 00:00:54.455
+Choose the model in one place.
+
+19
+00:00:54.475 --> 00:00:57.575
+Now start the first lesson below.

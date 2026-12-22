@@ -1,0 +1,151 @@
+{
+  "station": "suppliers",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Two suppliers want to work with Basil.",
+          "device": "big",
+          "text": "Two suppliers, no shared code"
+        },
+        {
+          "say": "A wine merchant has tools. A courier has its own agent.",
+          "device": "card",
+          "label": "The suppliers",
+          "head": "One has tools, one has an agent",
+          "headmark": "agent",
+          "headmark_at": "agent"
+        },
+        {
+          "say": "Neither will give you its code. So you connect over the wire.",
+          "device": "card",
+          "label": "Station 10 · Suppliers",
+          "head": "Connect over the wire",
+          "headmark": "wire",
+          "headmark_at": "wire"
+        }
+      ]
+    },
+    {
+      "title": "Tools from outside",
+      "check": {
+        "prompt": "A supplier offers thirty tools, and you need two. What do you do?",
+        "options": ["Filter to the two you need", "Load all thirty", "Copy their code"],
+        "answer": 0,
+        "why": "Fewer tools means fewer wrong calls and less risk."
+      },
+      "beats": [
+        {
+          "say": "The wine merchant runs an MCP server.",
+          "device": "card",
+          "label": "MCP",
+          "head": "A server that offers tools",
+          "headmark": "tools",
+          "headmark_at": "server"
+        },
+        {
+          "say": "ADK asks for the list of tools, and Basil can use them like his own.",
+          "device": "card",
+          "label": "Connect",
+          "head": "Their tools, used like yours",
+          "headmark": "like yours",
+          "headmark_at": "like"
+        },
+        {
+          "say": "When they change a wine, you deploy nothing.",
+          "device": "card",
+          "label": "The gain",
+          "head": "They update, you do nothing",
+          "headmark": "nothing",
+          "headmark_at": "nothing"
+        },
+        {
+          "say": "Show the agent only the few tools that it needs.",
+          "device": "card",
+          "label": "Tool filter",
+          "head": "Only the tools it needs",
+          "headmark": "Only",
+          "headmark_at": "only"
+        },
+        {
+          "say": "Their answers are outside text. Screen them like the reviews.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Outside text is untrusted",
+          "mark": "untrusted",
+          "mark_at": "outside"
+        }
+      ]
+    },
+    {
+      "title": "An agent from outside",
+      "beats": [
+        {
+          "say": "The courier does not offer tools. It offers a whole agent.",
+          "device": "card",
+          "label": "A2A",
+          "head": "A whole agent, not a tool",
+          "headmark": "agent",
+          "headmark_at": "agent"
+        },
+        {
+          "say": "Its agent card says who it is, and what it can do.",
+          "device": "card",
+          "label": "Agent card",
+          "head": "Who it is, what it can do",
+          "headmark": "what",
+          "headmark_at": "what"
+        },
+        {
+          "say": "To Basil's team, it looks like one more desk.",
+          "device": "card",
+          "label": "Remote agent",
+          "head": "It looks like one more desk",
+          "headmark": "one more desk",
+          "headmark_at": "one"
+        },
+        {
+          "say": "But it receives the conversation, not just the last question.",
+          "device": "card",
+          "label": "The trap",
+          "text": "The partner sees the chat",
+          "mark": "sees",
+          "mark_at": "conversation"
+        },
+        {
+          "say": "So decide what a partner may see before you connect it.",
+          "device": "card",
+          "label": "Privacy",
+          "head": "Decide what they may see",
+          "headmark": "Decide",
+          "headmark_at": "decide"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of suppliers.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "MCP for tools. An agent card for agents. And be careful what you share.",
+          "device": "list",
+          "label": "Station 10",
+          "items": ["MCP: their tools", "A2A: their agent", "Careful what you share"],
+          "items_at": ["tools", "card", "careful"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

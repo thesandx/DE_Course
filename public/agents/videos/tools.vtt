@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.205
+A guest asks if the crab toast has eggs.
+
+2
+00:00:03.225 --> 00:00:04.580
+Basil has no menu.
+
+3
+00:00:04.600 --> 00:00:06.915
+He can only offer a phone number.
+
+4
+00:00:06.935 --> 00:00:08.302
+Tools give him hands.
+
+5
+00:00:08.322 --> 00:00:11.115
+A tool is a Python function.
+
+6
+00:00:11.135 --> 00:00:12.915
+The model never sees your code.
+
+7
+00:00:12.935 --> 00:00:15.200
+It sees only a description of it.
+
+8
+00:00:15.220 --> 00:00:18.335
+That is the name, the type hints, and the docstring.
+
+9
+00:00:18.355 --> 00:00:22.270
+So say when to use the tool, and the format of each argument.
+
+10
+00:00:22.290 --> 00:00:26.995
+A tool with a vague name is never called, or called with a bad date.
+
+11
+00:00:27.015 --> 00:00:29.205
+Now, the back office goes down.
+
+12
+00:00:29.225 --> 00:00:30.780
+Do not let the tool crash.
+
+13
+00:00:30.800 --> 00:00:33.490
+Return a status that the model can use.
+
+14
+00:00:33.510 --> 00:00:36.575
+Okay, not found, unavailable, or error.
+
+15
+00:00:36.595 --> 00:00:40.935
+A tool can also write to state, so the next turn remembers the booking.
+
+16
+00:00:40.955 --> 00:00:42.322
+Write before the return.
+
+17
+00:00:42.342 --> 00:00:44.810
+Code after it never runs.
+
+18
+00:00:44.830 --> 00:00:46.695
+Quick recap of tools.
+
+19
+00:00:46.715 --> 00:00:47.895
+Clear docstrings.
+
+20
+00:00:47.915 --> 00:00:49.645
+A status for every result.
+
+21
+00:00:49.665 --> 00:00:51.805
+State for what matters later.
+
+22
+00:00:51.825 --> 00:00:54.925
+Now start the first lesson below.

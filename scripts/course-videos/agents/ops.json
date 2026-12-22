@@ -1,0 +1,138 @@
+{
+  "station": "ops",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Basil is live. The owner has three questions.",
+          "device": "big",
+          "text": "Three questions you can't answer"
+        },
+        {
+          "say": "How long do guests wait? How often do tools fail? What does a chat cost?",
+          "device": "list",
+          "label": "The owner asks",
+          "items": ["How long is the wait?", "How often do tools fail?", "What does it cost?"],
+          "items_at": ["wait", "fail", "cost"]
+        },
+        {
+          "say": "You cannot answer from request logs alone.",
+          "device": "card",
+          "label": "Station 11 · Front of house",
+          "head": "Request logs are not enough",
+          "headmark": "not enough",
+          "headmark_at": "alone"
+        }
+      ]
+    },
+    {
+      "title": "One line per event",
+      "check": {
+        "prompt": "Which of these must stay out of the logs?",
+        "options": ["The guest's message", "The token count", "The time taken"],
+        "answer": 0,
+        "why": "Messages can hold private data. Ids and numbers are enough for metrics."
+      },
+      "beats": [
+        {
+          "say": "A plugin writes one line for each tool result, and one for each turn.",
+          "device": "card",
+          "label": "Telemetry",
+          "head": "One line per tool and turn",
+          "headmark": "One line",
+          "headmark_at": "one"
+        },
+        {
+          "say": "The turn line has the time, the tokens, and the session.",
+          "device": "list",
+          "label": "The turn line",
+          "items": ["Time taken", "Tokens used", "Session id"],
+          "items_at": ["time", "tokens", "session"]
+        },
+        {
+          "say": "Cloud Logging turns those lines into metrics and alerts.",
+          "device": "card",
+          "label": "Metrics",
+          "head": "Lines become metrics",
+          "headmark": "metrics",
+          "headmark_at": "metrics"
+        },
+        {
+          "say": "Logs say that it is slow. A trace says which step.",
+          "device": "card",
+          "label": "Traces",
+          "head": "A trace shows which step",
+          "headmark": "which step",
+          "headmark_at": "which"
+        },
+        {
+          "say": "Never log what the guest wrote. Numbers and ids are enough.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Never log guest messages",
+          "mark": "Never",
+          "mark_at": "Never"
+        }
+      ]
+    },
+    {
+      "title": "Ship without keys",
+      "beats": [
+        {
+          "say": "Now stop deploying from your laptop.",
+          "device": "big",
+          "text": "Stop deploying by hand"
+        },
+        {
+          "say": "The usual shortcut is a key file in GitHub. It never expires.",
+          "device": "card",
+          "label": "The shortcut",
+          "head": "A key that never expires",
+          "headmark": "never expires",
+          "headmark_at": "never"
+        },
+        {
+          "say": "Instead, GitHub shows a short-lived token, and Google trusts only your repository.",
+          "device": "card",
+          "label": "No key",
+          "head": "A short token, your repo only",
+          "headmark": "your repo",
+          "headmark_at": "repository"
+        },
+        {
+          "say": "Tests run on every pull request. Deploys run after the merge.",
+          "device": "card",
+          "label": "Pipeline",
+          "head": "Test first, then deploy",
+          "headmark": "Test",
+          "headmark_at": "Tests"
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of operations.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Log one line per turn. Keep messages out. Deploy with no stored key.",
+          "device": "list",
+          "label": "Station 11",
+          "items": ["One line per turn", "Keep messages out", "No stored key"],
+          "items_at": ["line", "messages", "key"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "station": "brigade",
+  "chapters": [
+    {
+      "title": "The problem",
+      "beats": [
+        {
+          "say": "Basil now has seven tools and forty lines of rules.",
+          "device": "big",
+          "text": "Seven tools, forty rules"
+        },
+        {
+          "say": "Fix the refunds, and the allergy rule breaks.",
+          "device": "card",
+          "label": "One big agent",
+          "head": "Fix one thing, break another",
+          "headmark": "break",
+          "headmark_at": "breaks"
+        },
+        {
+          "say": "A real kitchen has specialists. So will you.",
+          "device": "card",
+          "label": "Station 6 · The brigade",
+          "head": "Split the work into specialists",
+          "headmark": "specialists",
+          "headmark_at": "specialists"
+        }
+      ]
+    },
+    {
+      "title": "Route by description",
+      "check": {
+        "prompt": "Wine questions go to the bookings desk. What do you check first?",
+        "options": ["The descriptions of the desks", "The size of the model", "The database"],
+        "answer": 0,
+        "why": "The model routes on the descriptions, so a vague one sends guests to the wrong desk."
+      },
+      "beats": [
+        {
+          "say": "Basil greets the guest. Kitchen, bookings and orders do the work.",
+          "device": "list",
+          "label": "The brigade",
+          "items": ["Kitchen", "Bookings", "Orders"],
+          "items_at": ["Kitchen", "bookings", "orders"]
+        },
+        {
+          "say": "Basil chooses by reading each specialist's description.",
+          "device": "card",
+          "label": "The routing key",
+          "head": "The description decides",
+          "headmark": "description",
+          "headmark_at": "description"
+        },
+        {
+          "say": "If the descriptions are vague, guests land at the wrong desk.",
+          "device": "card",
+          "label": "The trap",
+          "text": "Vague words, wrong desk",
+          "mark": "wrong desk",
+          "mark_at": "wrong"
+        },
+        {
+          "say": "After a transfer, the specialist keeps the conversation.",
+          "device": "card",
+          "label": "Transfer",
+          "head": "The specialist keeps talking",
+          "headmark": "keeps",
+          "headmark_at": "keeps"
+        }
+      ]
+    },
+    {
+      "title": "Three ways to connect",
+      "beats": [
+        {
+          "say": "There are three ways to wire agents.",
+          "device": "big",
+          "text": "Three ways to wire agents"
+        },
+        {
+          "say": "A sub-agent takes over the guest.",
+          "device": "card",
+          "label": "Sub-agent",
+          "head": "It takes over the guest",
+          "headmark": "takes over",
+          "headmark_at": "takes"
+        },
+        {
+          "say": "An agent tool does one job, and returns the answer.",
+          "device": "card",
+          "label": "Agent tool",
+          "head": "One job, then it returns",
+          "headmark": "returns",
+          "headmark_at": "returns"
+        },
+        {
+          "say": "A workflow runs fixed steps, in a fixed order.",
+          "device": "card",
+          "label": "Workflow",
+          "head": "Fixed steps, fixed order",
+          "headmark": "order",
+          "headmark_at": "order"
+        },
+        {
+          "say": "So ask: who talks next? Is it one check? Is the order known?",
+          "device": "list",
+          "label": "Choose",
+          "items": ["Who talks: sub-agent", "One check: agent tool", "Known order: workflow"],
+          "items_at": ["talks", "check", "order"]
+        }
+      ]
+    },
+    {
+      "title": "Recap",
+      "beats": [
+        {
+          "say": "Quick recap of the brigade.",
+          "device": "big",
+          "text": "Recap: what to remember"
+        },
+        {
+          "say": "Small specialists. Clear descriptions. The wiring that fits the job.",
+          "device": "list",
+          "label": "Station 6",
+          "items": ["Small specialists", "Clear descriptions", "Wiring that fits"],
+          "items_at": ["specialists", "descriptions", "wiring"]
+        },
+        {
+          "say": "Now start the first lesson below.",
+          "device": "big",
+          "text": "Now your turn",
+          "sub": "Start the first lesson below.",
+          "submark": "first lesson"
+        }
+      ]
+    }
+  ]
+}

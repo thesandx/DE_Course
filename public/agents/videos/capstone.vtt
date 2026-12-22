@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.490 --> 00:00:03.405
+It is Friday night, and the kitchen is full.
+
+2
+00:00:03.425 --> 00:00:07.415
+The owner writes: Basil says that the menu is unavailable.
+
+3
+00:00:07.435 --> 00:00:10.590
+Find it, fix it, prove it, and ship it.
+
+4
+00:00:10.610 --> 00:00:11.415
+Do not guess.
+
+5
+00:00:11.435 --> 00:00:12.875
+Read the lines.
+
+6
+00:00:12.895 --> 00:00:17.185
+The menu tool fails twice, then the turn takes twenty-six seconds.
+
+7
+00:00:17.205 --> 00:00:21.170
+So the back office is slow, and the timeout is too short for it.
+
+8
+00:00:21.190 --> 00:00:25.155
+If half the calls fail at random, retry with a growing wait.
+
+9
+00:00:25.175 --> 00:00:26.667
+Retry only reads.
+
+10
+00:00:26.687 --> 00:00:29.830
+A refund that runs twice pays twice.
+
+11
+00:00:29.850 --> 00:00:32.715
+Next: what does one conversation cost?
+
+12
+00:00:32.735 --> 00:00:35.228
+Count input tokens, and output tokens.
+
+13
+00:00:35.248 --> 00:00:37.225
+Thinking counts as output.
+
+14
+00:00:37.245 --> 00:00:41.910
+One refusal that thinks a lot costs more than a refund with three tools.
+
+15
+00:00:41.930 --> 00:00:45.120
+So lower the thinking level where the job is simple.
+
+16
+00:00:45.140 --> 00:00:49.320
+Then run the tasting menu again, and ship through the pipeline.
+
+17
+00:00:49.340 --> 00:00:51.630
+Quick recap of the last service.
+
+18
+00:00:51.650 --> 00:00:52.505
+Read the lines.
+
+19
+00:00:52.525 --> 00:00:53.668
+Fix the right layer.
+
+20
+00:00:53.688 --> 00:00:54.867
+Never retry a payment.
+
+21
+00:00:54.887 --> 00:00:56.290
+Know your cost.
+
+22
+00:00:56.310 --> 00:00:59.410
+Now start the first lesson below.
