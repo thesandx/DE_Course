@@ -492,6 +492,7 @@ Recorded in [`docs/adr/`](./docs/adr/). Read before proposing a change to any of
 | [0030](./docs/adr/0030-give-cloud-architect-the-drawing-office-world.md)                 | The Cloud Architect course gets the drawing office world (blueprint blue, a grid, safety yellow) on the shared metro screens — over own screens                               |
 | [0031](./docs/adr/0031-write-an-interviewer-packet-after-each-mock.md)                   | After each mock, an interviewer packet: a draft from the run's facts, and Pip's quoted notes on request; ratings stay the scorecard's — over a packet Pip rates               |
 | [0032](./docs/adr/0032-draw-the-logo-as-a-sticker-mascot.md)                             | The logo is Dino, a baby dinosaur mascot (a cut-out picture) with a dark outline and a white rim — over the Mochi face on `brand`, which vanished where `brand` matched `ink` |
+| [0033](./docs/adr/0033-add-an-ai-agents-course-in-the-brigade-world.md)                  | The AI agents course (Google ADK) at `/agents`: labs on the learner's machine, simulators that call no model, the brigade world — over a link to the owner's page             |
 
 Add an ADR when a decision is expensive to reverse, affects how everyone works, or rejects an obvious alternative. Never edit an accepted ADR to change its decision — write a new one that supersedes it, and link both ways.
 

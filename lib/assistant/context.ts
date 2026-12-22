@@ -9,6 +9,7 @@
  * Pure: no I/O. It imports the whole catalogue, so only the route handler uses it.
  */
 
+import { getLesson as getAgentsLesson, getStation, stationCode } from '@/lib/course/agents/catalog';
 import {
   getCompany,
   getLesson,
@@ -347,6 +348,67 @@ function spotlightContext(segments: readonly string[]): PageContext {
   };
 }
 
+const AGENTS_COURSE =
+  'the course on building AI agents with the Google Agent Development Kit (ADK) in Python, where the learner builds Basil, the host agent of a restaurant called Larder & Line';
+
+function agentsContext(segments: readonly string[]): PageContext {
+  const [section, first, second] = segments;
+  const station = section === 'stations' && first !== undefined ? getStation(first) : undefined;
+
+  if (station !== undefined && second === 'mission') {
+    return {
+      label: `Mission: ${station.mission.title}`,
+      text: cap(
+        `The learner is doing the mission at the end of ${stationCode(station)} (${station.title}) in ${AGENTS_COURSE}. ` +
+          `They must do it without step-by-step help, so give hints before answers.\n` +
+          `${station.mission.brief}\n\nTASKS:\n${bullets(station.mission.tasks)}`,
+      ),
+    };
+  }
+
+  if (station !== undefined && second !== undefined && second !== 'drill') {
+    const found = getAgentsLesson(station.slug, second);
+    if (found !== undefined) {
+      const { lesson } = found;
+      const files = lesson.files.map((file) => `FILE ${file.name}:\n${file.code}`);
+      const steps = lesson.lab.map((step, index) =>
+        [
+          `Step ${index + 1}: ${step.text}`,
+          step.code === undefined ? '' : step.code,
+          step.output === undefined ? '' : `Expected output:\n${step.output}`,
+        ]
+          .filter((part) => part !== '')
+          .join('\n'),
+      );
+      return {
+        label: `Lesson: ${lesson.title}`,
+        text: cap(
+          `The learner is studying a lesson in ${AGENTS_COURSE}. The labs run in the WSL terminal, in the folder ~/brigade.\n` +
+            `${stationCode(station)}: ${station.title}. Lesson: ${lesson.title}.\n` +
+            `Problem: ${lesson.pain}\nFix: ${lesson.fix}\n\n${lesson.body}\n\n` +
+            `${files.join('\n\n')}\n\nLAB:\n${steps.join('\n\n')}`,
+        ),
+      };
+    }
+  }
+
+  if (station !== undefined) {
+    return {
+      label: `${stationCode(station)}: ${station.title}`,
+      text: cap(
+        `The learner is at ${stationCode(station)} (${station.title}: ${station.tag}) in ${AGENTS_COURSE}.\n${station.story}\n\nLessons:\n${bullets(
+          station.lessons.map((lesson) => `${lesson.title}: ${lesson.pain}`),
+        )}`,
+      ),
+    };
+  }
+
+  return {
+    label: 'ADK course',
+    text: `The learner is in ${AGENTS_COURSE}, on a list, practice or dashboard page. It covers prompts and models, tools, grounding, sessions and memory, human approval, multi-agent teams, safety guards, evaluation, deployment on Cloud Run, MCP and A2A, and operations.`,
+  };
+}
+
 function decode(segment: string): string {
   try {
     return decodeURIComponent(segment);
@@ -368,8 +430,9 @@ export function contextForPath(path: string): PageContext {
   if (metro !== undefined) return metroContext(metro, rest);
   if (course === 'k8s') return k8sContext(rest);
   if (course === 'spotlight') return spotlightContext(rest);
+  if (course === 'agents') return agentsContext(rest);
   return {
     label: 'Loop Ready',
-    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam, the GCP Professional Cloud Architect exam, Kubernetes for data engineers and Spotlight, a course on speaking simple English on global tech stages.',
+    text: 'The learner is on the course hub or their profile. The courses are data engineering interview prep, the GCP Professional Data Engineer exam, the GCP Professional Cloud Architect exam, Kubernetes for data engineers, building AI agents with Google ADK, and Spotlight, a course on speaking simple English on global tech stages.',
   };
 }

@@ -3,25 +3,38 @@
 import { useState } from 'react';
 
 import { CopyButton } from '@/components/gcp/CopyButton';
-import type { CheatGroup, RosettaRow } from '@/types/k8s';
+import type { CheatGroup } from '@/types/k8s';
+
+/** An idea the learner knows, beside its match in the course. */
+export interface CheatPair {
+  from: string;
+  to: string;
+  note: string;
+}
 
 export interface CheatsheetProps {
-  rosetta: readonly RosettaRow[];
+  /** The heading over the pairs, such as "Docker to Kubernetes". */
+  title: string;
+  /** The label of the side the learner knows, then the label of the new side. */
+  from: string;
+  to: string;
+  placeholder: string;
+  rosetta: readonly CheatPair[];
   groups: readonly CheatGroup[];
 }
 
 /**
- * The cheatsheet: Docker commands beside their Kubernetes match, then the
- * kubectl commands of the labs, grouped by job. The search box filters both
+ * The cheatsheet: what the learner knows beside its match in the course, then
+ * the commands of the labs, grouped by job. The search box filters both
  * as the learner types.
  */
-export function Cheatsheet({ rosetta, groups }: CheatsheetProps) {
+export function Cheatsheet({ title, from, to, placeholder, rosetta, groups }: CheatsheetProps) {
   const [query, setQuery] = useState('');
   const term = query.trim().toLowerCase();
   const hit = (...texts: readonly string[]): boolean =>
     term === '' || texts.join(' ').toLowerCase().includes(term);
 
-  const rows = rosetta.filter((row) => hit(row.docker, row.kubernetes, row.note));
+  const rows = rosetta.filter((row) => hit(row.from, row.to, row.note));
   const shown = groups
     .map((group) => ({
       ...group,
@@ -37,7 +50,7 @@ export function Cheatsheet({ rosetta, groups }: CheatsheetProps) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search: logs, rollout, secret, port-forward"
+          placeholder={placeholder}
           className="text-body placeholder:text-ink-faint min-w-0 flex-1 bg-transparent outline-none"
         />
       </label>
@@ -45,22 +58,22 @@ export function Cheatsheet({ rosetta, groups }: CheatsheetProps) {
       {rows.length > 0 && (
         <section aria-labelledby="rosetta-heading" className="flex flex-col gap-3">
           <h2 id="rosetta-heading" className="text-title">
-            Docker to Kubernetes
+            {title}
           </h2>
           <ul className="grid gap-3 md:grid-cols-2">
             {rows.map((row) => (
               <li
-                key={row.docker}
+                key={row.from}
                 className="bg-surface border-line rounded-card shadow-card flex min-w-0 flex-col gap-2 border p-4"
               >
                 <p className="flex flex-col gap-0.5">
-                  <span className="eyebrow text-ink-faint">Docker</span>
-                  <code className="text-small font-mono break-words">{row.docker}</code>
+                  <span className="eyebrow text-ink-faint">{from}</span>
+                  <code className="text-small font-mono break-words">{row.from}</code>
                 </p>
                 <p className="flex flex-col gap-0.5">
-                  <span className="eyebrow text-brand-deep">Kubernetes</span>
+                  <span className="eyebrow text-brand-deep">{to}</span>
                   <code className="text-small text-brand-deep font-mono font-semibold break-words">
-                    {row.kubernetes}
+                    {row.to}
                   </code>
                 </p>
                 {row.note !== '' && <p className="text-small text-ink-soft">{row.note}</p>}

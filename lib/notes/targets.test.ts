@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { allLessons as allAgentsLessons } from '@/lib/course/agents/catalog';
 import { PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { getLab } from '@/lib/course/gcp/catalog';
 import { allStations } from '@/lib/course/gcp/catalog';
@@ -25,6 +26,7 @@ describe('noteTarget', () => {
       ...allSpotlightLessons().map((ref) =>
         noteKeys.spotlightLesson(ref.act.slug, ref.lesson.slug),
       ),
+      ...allAgentsLessons().map((ref) => noteKeys.agentsLesson(ref.station.slug, ref.lesson.slug)),
     ];
     const missing = keys.filter((key) => noteTarget(key) === undefined);
     expect(missing).toEqual([]);
@@ -114,6 +116,14 @@ describe('noteKeyForPath', () => {
     });
     expect(noteKeyForPath('/spotlight/acts/voice/drill')).toBeUndefined();
     expect(noteKeyForPath('/spotlight/studio/mic')).toBeUndefined();
+    const agents = allAgentsLessons()[0];
+    if (agents === undefined) throw new Error('No agents lesson');
+    const agentsPath = `/agents/stations/${agents.station.slug}/${agents.lesson.slug}`;
+    expect(noteTarget(noteKeyForPath(agentsPath) ?? '')).toMatchObject({
+      course: 'agents',
+      href: agentsPath,
+    });
+    expect(noteKeyForPath(`/agents/stations/${agents.station.slug}/mission`)).toBeUndefined();
   });
 
   it('gives pages without notes no key', () => {

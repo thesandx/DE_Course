@@ -3,8 +3,8 @@
  *
  * A note belongs to one chapter: a DE lesson, a DE problem, a DE track's home
  * page, a DE Docker lab, a station or lab of a metro course (GCP or Cloud
- * Architect), a Cloud Architect case study, a Kubernetes lesson or a Spotlight lesson. Its key
- * names the chapter, such as `de:lesson:sql:window-functions`, and is the
+ * Architect), a Cloud Architect case study, or a lesson of the Kubernetes,
+ * Spotlight or AI agents course. Its key names the chapter, such as `de:lesson:sql:window-functions`, and is the
  * Firestore document id under the learner's notebook. The server
  * accepts only keys that resolve here, so a learner has at most one note per
  * chapter and the notebook stays bounded by the catalogue.
@@ -13,6 +13,11 @@
  * components receive the key and title as props.
  */
 
+import {
+  getLesson as getAgentsLesson,
+  lessonHref as agentsLessonHref,
+  stationCode,
+} from '@/lib/course/agents/catalog';
 import { getLesson, getProblem, getTrack } from '@/lib/course/catalog';
 import type { CourseSlug } from '@/lib/course/courses';
 import { caseStudyHref, getCaseStudy } from '@/lib/course/gcp-architect/catalog';
@@ -165,6 +170,18 @@ export function noteTarget(key: string): NoteTarget | undefined {
       href: spotlightLessonHref(first, second),
     };
   }
+  if (course === 'agents' && kind === 'lesson' && second !== undefined) {
+    const found = getAgentsLesson(first, second);
+    if (found === undefined) return undefined;
+    return {
+      key,
+      course: 'agents',
+      kind: 'lesson',
+      title: found.lesson.title,
+      group: `${stationCode(found.station)} · ${found.station.title}`,
+      href: agentsLessonHref(first, second),
+    };
+  }
   return undefined;
 }
 
@@ -208,6 +225,13 @@ export function noteKeyForPath(path: string): string | undefined {
     second !== 'drill'
   ) {
     key = `spotlight:lesson:${first}:${second}`;
+  } else if (
+    course === 'agents' &&
+    section === 'stations' &&
+    first !== undefined &&
+    second !== undefined
+  ) {
+    key = `agents:lesson:${first}:${second}`;
   }
   return key !== undefined && noteTarget(key) !== undefined ? key : undefined;
 }
@@ -223,4 +247,5 @@ export const noteKeys = {
   caseStudy: (slug: string): string => `gcp-architect:case:${slug}`,
   k8sLesson: (port: string, lesson: string): string => `k8s:lesson:${port}:${lesson}`,
   spotlightLesson: (act: string, lesson: string): string => `spotlight:lesson:${act}:${lesson}`,
+  agentsLesson: (station: string, lesson: string): string => `agents:lesson:${station}:${lesson}`,
 };

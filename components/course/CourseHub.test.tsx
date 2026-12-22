@@ -24,7 +24,7 @@ describe('CourseHub', () => {
   it('offers every open course to a new learner', () => {
     render(<CourseHub name="Sandeep" joined={[]} activity={NO_ACTIVITY} today="2026-11-01" />);
     expect(screen.getByRole('heading', { name: 'Choose a course' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(5);
+    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(6);
     expect(screen.getByText('GCP Professional Cloud Architect')).toBeInTheDocument();
     // Every course is open, so no card says it opens later.
     expect(screen.queryByText('Opening later')).not.toBeInTheDocument();
@@ -49,7 +49,7 @@ describe('CourseHub', () => {
       'href',
       '/gcp',
     );
-    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(4);
+    expect(screen.getAllByRole('button', { name: 'Join course' })).toHaveLength(5);
     expect(screen.getByText('Study streak')).toBeInTheDocument();
   });
 

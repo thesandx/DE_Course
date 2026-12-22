@@ -24,7 +24,14 @@ export default async function K8sCheatsheetPage() {
           What you know from Docker, and what to type in Kubernetes. Keep this page open beside your
           terminal.
         </PageHeading>
-        <Cheatsheet rosetta={ROSETTA} groups={KUBECTL} />
+        <Cheatsheet
+          title="Docker to Kubernetes"
+          from="Docker"
+          to="Kubernetes"
+          placeholder="Search: logs, rollout, secret, port-forward"
+          rosetta={ROSETTA.map((row) => ({ from: row.docker, to: row.kubernetes, note: row.note }))}
+          groups={KUBECTL}
+        />
       </main>
     </AppShell>
   );

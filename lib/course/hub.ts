@@ -4,6 +4,14 @@
  * step. Pure: derived from the learner record and each catalogue.
  */
 
+import {
+  courseProgress as agentsProgress,
+  lessonHref as agentsLessonHref,
+  lessonXp as agentsLessonXp,
+  nextLesson as nextAgentsLesson,
+  stationCode,
+} from '@/lib/course/agents/catalog';
+import { summarizeAgents } from '@/lib/course/agents/summary';
 import { isKnownItem, nextLesson, PROBLEMS, TRACKS } from '@/lib/course/catalog';
 import { type CourseSlug } from '@/lib/course/courses';
 import {
@@ -102,6 +110,27 @@ export function hubStats(record: LearnerRecord, course: CourseSlug, today: strin
           ? '/spotlight/studio/exam'
           : spotlightLessonHref(next.act.slug, next.lesson.slug),
       nextXp: next === undefined ? null : spotlightLessonXp(next.lesson),
+    };
+  }
+  if (course === 'agents') {
+    const summary = summarizeAgents(progress, today);
+    const next = nextAgentsLesson(progress.done);
+    return {
+      course,
+      xp: summary.xp,
+      levelLine: `Rank ${summary.rank.number} · ${summary.rank.title}`,
+      streak: summary.streak,
+      ratio: agentsProgress(progress.done),
+      ratioLabel: 'Kitchen progress',
+      nextLabel:
+        next === undefined
+          ? 'Sit the final exam'
+          : `${stationCode(next.station)}: ${next.lesson.title}`,
+      nextHref:
+        next === undefined
+          ? '/agents/practice/exam'
+          : agentsLessonHref(next.station.slug, next.lesson.slug),
+      nextXp: next === undefined ? null : agentsLessonXp(next.lesson),
     };
   }
   const summary = summarize(progress, today);

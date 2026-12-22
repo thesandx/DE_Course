@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import type { SearchEntry } from '@/types/search';
 
+import {
+  getLesson as getAgentsLesson,
+  getStation,
+  hasDrill as hasAgentsDrill,
+} from './agents/catalog';
 import { getCompany, getLesson, getProblem, getTrack } from './catalog';
 import { COURSE_SLUGS } from './courses';
 import { getCaseStudy } from './gcp-architect/catalog';
@@ -63,6 +68,19 @@ function resolves(href: string): boolean {
     if (section === 'ports' && b === 'drill') return hasDrill(a);
     if (section === 'ports' && parts.length === 4) {
       const lesson = getK8sLesson(a, b)?.lesson;
+      if (lesson === undefined) return false;
+      return fragment === undefined || (fragment === 'lab' && lesson.lab.length > 0);
+    }
+  }
+  if (course === 'agents') {
+    if (section === 'practice') {
+      return ['flashcards', 'sprint', 'dojo', 'cheatsheet', 'exam'].includes(a);
+    }
+    if (section === 'stations' && parts.length === 3) return getStation(a) !== undefined;
+    if (section === 'stations' && b === 'mission') return getStation(a) !== undefined;
+    if (section === 'stations' && b === 'drill') return hasAgentsDrill(a);
+    if (section === 'stations' && parts.length === 4) {
+      const lesson = getAgentsLesson(a, b)?.lesson;
       if (lesson === undefined) return false;
       return fragment === undefined || (fragment === 'lab' && lesson.lab.length > 0);
     }

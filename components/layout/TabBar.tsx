@@ -80,21 +80,21 @@ export function TabBar({ className }: TabBarProps) {
     <nav
       aria-label="Main"
       className={cn(
-        'fixed inset-x-3 bottom-3 z-30 mx-auto max-w-sm pb-[env(safe-area-inset-bottom)] md:hidden',
+        'fixed inset-x-2 bottom-3 z-30 mx-auto max-w-sm pb-[env(safe-area-inset-bottom)] md:hidden',
         className,
       )}
     >
-      <ul className="bg-surface border-line shadow-raised rounded-pill relative flex border p-1.5">
+      <ul className="bg-surface border-line shadow-raised rounded-pill relative flex border p-1">
         <span
           aria-hidden="true"
           className={cn(
-            'bg-ink shadow-card rounded-pill absolute top-1.5 bottom-1.5 left-1.5',
+            'bg-ink shadow-card rounded-pill absolute top-1 bottom-1 left-1',
             'ease-spring transition-[transform,opacity] duration-300',
             activeIndex === -1 && 'opacity-0',
           )}
           style={{
-            // 0.75rem is the ul's padding on both sides, p-1.5 twice.
-            width: `calc((100% - 0.75rem) / ${tabs.length})`,
+            // 0.5rem is the ul's padding on both sides, p-1 twice.
+            width: `calc((100% - 0.5rem) / ${tabs.length})`,
             transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
           }}
         />
@@ -113,7 +113,7 @@ export function TabBar({ className }: TabBarProps) {
                   if (!newTab && event.button === 0) setPressed(tab.href);
                 }}
                 className={cn(
-                  'press rounded-pill flex min-h-13 flex-col items-center justify-center gap-0.5 px-1',
+                  'press rounded-pill flex min-h-13 flex-col items-center justify-center gap-0.5',
                   'text-small font-medium transition-colors duration-200',
                   active ? 'text-on-ink' : 'text-ink-soft hover:text-ink',
                 )}

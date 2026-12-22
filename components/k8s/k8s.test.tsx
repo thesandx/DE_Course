@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LabProgress } from '@/components/gcp/LabProgress';
 import { DOJO, dojoId, getLesson, getPort, lessonId, missionId } from '@/lib/course/k8s/catalog';
 import { KUBECTL, ROSETTA } from '@/lib/course/k8s/cheatsheet';
+import { KUBECTL_ALIASES } from '@/lib/course/k8s/dojo-check';
 import { summarizeK8s } from '@/lib/course/k8s/summary';
 import { EMPTY_PROGRESS, type ProgressRecord } from '@/lib/course/progress';
 import { k8sShellStats } from '@/lib/course/shell-stats';
@@ -214,7 +215,18 @@ describe('CommandDojo', () => {
     if (first === undefined) throw new Error('no task');
     const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
-    render(<CommandDojo tasks={DOJO} ids={ids} solved={[]} xpPerTask={5} />);
+    render(
+      <CommandDojo
+        course="k8s"
+        shell="kind-kq"
+        aliases={KUBECTL_ALIASES}
+        nudge="Check the flags."
+        tasks={DOJO}
+        ids={ids}
+        solved={[]}
+        xpPerTask={5}
+      />,
+    );
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(first.task);
     const input = screen.getByRole('textbox');
 
@@ -237,7 +249,18 @@ describe('CommandDojo', () => {
 
   it('starts at the first unsolved task, shows an answer on request and skips', () => {
     if (first === undefined) throw new Error('no task');
-    render(<CommandDojo tasks={DOJO} ids={ids} solved={[dojoId(0)]} xpPerTask={5} />);
+    render(
+      <CommandDojo
+        course="k8s"
+        shell="kind-kq"
+        aliases={KUBECTL_ALIASES}
+        nudge="Check the flags."
+        tasks={DOJO}
+        ids={ids}
+        solved={[dojoId(0)]}
+        xpPerTask={5}
+      />,
+    );
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(DOJO[1]?.task ?? '');
     fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
     expect(screen.getByText(DOJO[1]?.answer ?? '')).toBeInTheDocument();
@@ -248,7 +271,16 @@ describe('CommandDojo', () => {
 
 describe('Cheatsheet', () => {
   it('filters both lists as the learner types', () => {
-    render(<Cheatsheet rosetta={ROSETTA} groups={KUBECTL} />);
+    render(
+      <Cheatsheet
+        title="Docker to Kubernetes"
+        from="Docker"
+        to="Kubernetes"
+        placeholder="Search"
+        rosetta={ROSETTA.map((row) => ({ from: row.docker, to: row.kubernetes, note: row.note }))}
+        groups={KUBECTL}
+      />,
+    );
     expect(screen.getByRole('heading', { name: 'Docker to Kubernetes' })).toBeInTheDocument();
     const before = screen.getAllByRole('listitem').length;
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'rollout' } });

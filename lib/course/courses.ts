@@ -14,7 +14,7 @@
  */
 
 /** The courses a learner can enroll in. Each one keeps its own tracker. */
-export const COURSE_SLUGS = ['de', 'gcp', 'k8s', 'spotlight', 'gcp-architect'] as const;
+export const COURSE_SLUGS = ['de', 'gcp', 'k8s', 'spotlight', 'gcp-architect', 'agents'] as const;
 
 export type CourseSlug = (typeof COURSE_SLUGS)[number];
 
@@ -121,6 +121,20 @@ export const COURSES: readonly CourseInfo[] = [
     learn: { href: '/gcp-architect/lines', label: 'Lines' },
     practice: { href: '/gcp-architect/practice', label: 'Drills' },
     facts: ['6 lines', '22 stations', '4 case studies', '330 exam questions'],
+  },
+  {
+    slug: 'agents',
+    title: 'Build AI agents with Google ADK',
+    short: 'ADK',
+    tagline: 'From one prompt to a brigade in production',
+    summary:
+      'Run a restaurant kitchen of AI agents. Build one agent with the Agent Development Kit, then give it tools, documents, memory, human approval, teammates, guards, evals and a Cloud Run home. Every lesson has a lab in your own terminal, and the last station is a full service.',
+    status: 'open',
+    hue: 8,
+    href: '/agents',
+    learn: { href: '/agents/stations', label: 'Stations' },
+    practice: { href: '/agents/practice', label: 'Drills' },
+    facts: ['13 stations', '33 lessons', '65 incidents'],
   },
 ];
 

@@ -1,6 +1,6 @@
 import { InlineText } from '@/components/course/InlineText';
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { type Block, type CalloutKind, parseMarkdown } from '@/lib/course/markdown';
+import { type Block, type CalloutKind, parseMarkdown, stripInline } from '@/lib/course/markdown';
 import { sectionAnchor } from '@/lib/course/search';
 import { cn } from '@/lib/utils';
 
@@ -12,6 +12,8 @@ export interface ProseProps {
    * with its own hue on the number and the left rail. The lesson page uses it.
    */
   sectioned?: boolean;
+  /** On a phone, shows each table row as a block with its column names. */
+  stackTables?: boolean;
   className?: string;
 }
 
@@ -53,9 +55,11 @@ function toSections(blocks: readonly Block[]): Section[] {
  *
  * Code blocks and tables scroll inside their own box, so a long line never
  * makes the page scroll sideways on a phone. Table cells wrap their text, so
- * a table fits a phone and scrolls only when one word is too wide.
+ * a table fits a phone and scrolls only when one word is too wide. With
+ * `stackTables`, a phone shows each row as a block with its column names, for
+ * a course whose tables hold long code names.
  */
-export function Prose({ source, sectioned = false, className }: ProseProps) {
+export function Prose({ source, sectioned = false, stackTables = false, className }: ProseProps) {
   const blocks = parseMarkdown(source);
   if (sectioned) {
     return (
@@ -68,7 +72,7 @@ export function Prose({ source, sectioned = false, className }: ProseProps) {
                 className="bg-surface border-line rounded-card shadow-card flex min-w-0 flex-col gap-4 border p-5 sm:p-6"
               >
                 {section.blocks.map((block, blockIndex) => (
-                  <BlockView key={blockIndex} block={block} />
+                  <BlockView key={blockIndex} block={block} stackTables={stackTables} />
                 ))}
               </div>
             );
@@ -99,7 +103,7 @@ export function Prose({ source, sectioned = false, className }: ProseProps) {
                 </span>
               </h2>
               {section.blocks.map((block, blockIndex) => (
-                <BlockView key={blockIndex} block={block} />
+                <BlockView key={blockIndex} block={block} stackTables={stackTables} />
               ))}
             </section>
           );
@@ -110,7 +114,7 @@ export function Prose({ source, sectioned = false, className }: ProseProps) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-4', className)}>
       {blocks.map((block, index) => (
-        <BlockView key={index} block={block} />
+        <BlockView key={index} block={block} stackTables={stackTables} />
       ))}
     </div>
   );
@@ -144,7 +148,7 @@ const CALLOUT_STYLE: Record<CalloutKind, { label: string; className: string; acc
   },
 };
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, stackTables }: { block: Block; stackTables: boolean }) {
   switch (block.kind) {
     case 'heading':
       return block.level === 2 ? (
@@ -183,7 +187,12 @@ function BlockView({ block }: { block: Block }) {
       return <CodeBlock code={block.code.replace(/^\s*\n/, '')} lang={block.lang} />;
     case 'table':
       return (
-        <div className="border-line rounded-input overflow-x-auto border">
+        <div
+          className={cn(
+            'border-line rounded-input overflow-x-auto border',
+            stackTables && 'stack-table',
+          )}
+        >
           <table className="text-small w-full border-collapse text-left">
             <thead className="bg-sunken text-ink-faint">
               <tr>
@@ -200,6 +209,7 @@ function BlockView({ block }: { block: Block }) {
                   {row.map((cell, index) => (
                     <td
                       key={index}
+                      data-label={stripInline(block.head[index] ?? '')}
                       className={cn(
                         'border-line border-t px-3 py-2.5 align-top',
                         index === 0 && 'font-semibold',

@@ -10,6 +10,7 @@ describe('worldForPath', () => {
     expect(worldForPath('/gcp-architect/case-studies/ehr-healthcare')).toBe('gcp-architect');
     expect(worldForPath('/k8s/ports')).toBe('k8s');
     expect(worldForPath('/spotlight/studio/mic')).toBe('spotlight');
+    expect(worldForPath('/agents/stations')).toBe('agents');
   });
 
   it('keeps the hub, the profile and the design page on the campus', () => {
